@@ -2,6 +2,9 @@
 # Python runs from the venv when it exists (python3 -m venv .venv && .venv/bin/pip install -r requirements.txt)
 PY := $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 R  := Rscript
+# fixed timestamps in PDF files (matplotlib, cairo, pdfTeX), so re-runs give identical bytes
+export SOURCE_DATE_EPOCH := 1795564800
+export FORCE_SOURCE_DATE := 1
 
 .PHONY: all screen import analysis figures paper site check clean
 
