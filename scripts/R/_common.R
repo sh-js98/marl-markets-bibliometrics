@@ -8,6 +8,12 @@ suppressPackageStartupMessages({
   library(igraph)
 })
 
+# Scopus records contain accented names (Martínez, Fratrič). In a non-UTF-8 locale R writes them as
+# "<U+00ED>" escapes, so force a UTF-8 character locale (Windows R >= 4.2 is UTF-8 already).
+if (!isTRUE(l10n_info()$`UTF-8`)) {
+  for (loc in c("C.UTF-8", "en_US.UTF-8", "English_United States.utf8")) if (nzchar(suppressWarnings(Sys.setlocale("LC_CTYPE", loc)))) break
+}
+
 P <- yaml::read_yaml(here("config/params.yml"))
 
 dir_proc <- here("data/processed")
