@@ -1,0 +1,19 @@
+/*-- scss:defaults --*/
+$primary: #2a78d6;
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+$link-color: #1c5cab;
+$navbar-bg: #ffffff;
+$navbar-fg: #222222;
+$navbar-hl: #2a78d6;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 1px solid #e5e5e2; }
+.lead-box { background: #f3f7fd; border-left: 4px solid #2a78d6; padding: 0.9rem 1.1rem; margin: 1rem 0 1.4rem; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.8rem; margin: 1.2rem 0 1.6rem; }
+.kpi { border: 1px solid #e5e5e2; border-radius: 6px; padding: 0.7rem 0.9rem; }
+.kpi .v { font-size: 1.6rem; font-weight: 600; color: #222; line-height: 1.1; }
+.kpi .l { font-size: 0.85rem; color: #666; }
+table { font-size: 0.9rem; }
+pre.query { white-space: pre-wrap; font-size: 0.8rem; }
+figure img, .quarto-figure img { border: 1px solid #eeeeec; border-radius: 4px; }
+.callout pre, .callout pre code, pre code { white-space: pre-wrap; word-break: break-word; }

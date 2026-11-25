@@ -1,0 +1,31 @@
+% thematic_map: \input by paper/main.tex and by paper/tikz/standalone.tex
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=0.86\columnwidth,
+  xlabel={Relevance degree (Callon centrality)}, ylabel={Development degree (Callon density)},
+  xmin=-0.05, xmax=1.0, ymin=24, ymax=72, axis lines=left, clip=false,
+  xtick={0,0.2,0.4,0.6,0.8}, ytick={30,40,50,60,70}]
+  \fill[cBlue!5] (axis cs:0.3917,43.14) rectangle (axis cs:1.0,72);
+  \draw[cMuted, dashed, thin] (axis cs:0.3917,24) -- (axis cs:0.3917,72);
+  \draw[cMuted, dashed, thin] (axis cs:-0.05,43.14) -- (axis cs:1.0,43.14);
+  \node[font=\scriptsize\itshape, text=cMuted, anchor=north east] at (axis cs:0.99,71.5) {Motor themes};
+  \node[font=\scriptsize\itshape, text=cMuted, anchor=north west] at (axis cs:-0.04,71.5) {Niche themes};
+  \node[font=\scriptsize\itshape, text=cMuted, anchor=south west] at (axis cs:-0.04,24.3) {Emerging or declining};
+  \node[font=\scriptsize\itshape, text=cMuted, anchor=south east] at (axis cs:0.99,24.3) {Basic themes};
+  \addplot[scatter, only marks, mark=*, fill opacity=0.55, draw opacity=0.9,
+    scatter/use mapped color={draw=cBlue, fill=cBlue},
+    visualization depends on={sqrt(\thisrow{freq})*1.6 \as \msize},
+    scatter/@pre marker code/.append style={/tikz/mark size=\msize},
+    ]
+    table[col sep=tab, x=centrality, y=density] {\pgfdatadir/thematic.dat};
+  \begin{scope}[font=\scriptsize, text=cInk, every node/.append style={fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt}]
+  \node[anchor=south] at (axis cs:0.827,39.8) [yshift=15pt] {agent-based model};
+  \node[anchor=east] at (axis cs:0.621,41.29) [xshift=-15pt, yshift=-5pt] {reinforcement learning};
+  \node[anchor=east] at (axis cs:0.695,33.48) [xshift=-11pt] {deep reinforcement learning};
+  \node[anchor=south] at (axis cs:0.193,51.53) [yshift=9pt] {behavioral finance};
+  \node[anchor=south west] at (axis cs:0.410,45.48) [xshift=4pt, yshift=5pt] {bounded rationality};
+  \node[anchor=west] at (axis cs:0.374,65.43) [xshift=9pt] {market microstructure};
+  \node[anchor=south west] at (axis cs:0.056,45.0) [xshift=2pt, yshift=6pt] {artificial stock market};
+  \node[anchor=north] at (axis cs:0.167,33.33) [yshift=-4pt] {heterogeneous agent model};
+  \end{scope}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+"item","freq","year_q1","year_med","year_q3"
+"behavioral finance",14,2016,2018,2020
+"artificial stock market",6,2015,2018,2021
+"asset pricing",3,2018,2018,2019
+"financial markets",11,2017,2019,2022
+"bounded rationality",7,2017,2019,2021
+"stylized facts",5,2018,2019,2020
+"heterogeneous agent model",3,2018,2019,2021
+"agent-based model",46,2018,2020,2023
+"trading agents",6,2019,2020,2022
+"market manipulation",9,2020,2021,2022
+"market making",7,2021,2021,2022
+"spoofing",6,2018,2021,2022
+"stock markets",5,2018,2021,2021
+"reinforcement learning",32,2021,2022,2024
+"multi-agent systems",22,2021,2022,2023
+"market microstructure",7,2019,2022,2024
+"limit order book",4,2021,2022,2023
+"deep reinforcement learning",14,2021,2023,2024
+"algorithmic trading",12,2022,2023,2023
+"multi-agent reinforcement learning",11,2022,2023,2024
+"market simulation",5,2023,2023,2024

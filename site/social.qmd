@@ -1,0 +1,65 @@
+---
+title: "Research fronts and social structure (RQ4)"
+description: "Bibliographic coupling of documents, collaboration network of authors, countries."
+---
+
+```{r}
+source("site/_setup.R")
+```
+
+## Research fronts: bibliographic coupling
+
+Documents that cite the same works are coupled (Kessler, 1963). The coupling map groups the corpus into
+research fronts and places them by centrality and by local citation impact.
+
+![Coupling map of documents (cited references, local impact, Louvain). Bubble area: number of documents in the front. Redrawn in pgfplots.](../outputs/figures/tikz_coupling_map.png){#fig-coupling width=70%}
+
+```{r}
+#| label: tbl-fronts
+#| tbl-cap: "Research fronts. Central documents are the members with the highest normalised local citation score."
+cpl <- read.csv("outputs/pgfplots/coupling.dat", sep = "\t")
+cd <- ex("coupling_docs.csv")
+top <- sapply(cpl$group, function(g) { d <- cd[cd$Cluster == g, ]; d <- d[order(-d$NormalizedLocalCitationScore), ]
+  paste(tools::toTitleCase(tolower(sub(",.*?, (\\d{4}),.*", " \\1", head(d$documents, 4)))), collapse = "; ") })
+kable(data.frame(Front = cpl$label, Documents = cpl$freq, Centrality = cpl$centrality, Impact = cpl$impact, `Central documents` = top, check.names = FALSE),
+      digits = 2, row.names = FALSE)
+```
+
+**Findings.** C1 *MARL trading and portfolios* is the largest front with high impact. C2 *behavioural ABMs* is
+central but has the lowest impact of the large fronts. C3 *manipulation and spoofing* is the Michigan front.
+**C4 *cognitive RL market models*** (Lussange, Gutkin and colleagues) is small, seven documents, but has the highest
+impact and centrality: learning agents with a cognitive grounding, studied at the level of the whole market.
+It is the closest existing front to the planned research; Cont and Xiong (2024) and Cartea et al. (2022) provide
+the collusion side.
+
+## Collaboration network
+
+![Collaboration network of the most productive authors (Louvain, modularity 0.778). Groups are named after their two most connected authors.](../outputs/figures/fig_collab.png){#fig-collab}
+
+```{r}
+#| label: tbl-groups
+#| tbl-cap: "Research groups (communities of the co-authorship network)."
+a <- ex("collab_authors_nodes.csv")
+g <- do.call(rbind, lapply(split(a, a$community), function(d) { d <- d[order(-d$deg), ]
+  data.frame(Group = d$community[1], Authors = nrow(d), Members = paste(tools::toTitleCase(d$name), collapse = ", ")) }))
+kable(g, row.names = FALSE)
+```
+
+The network breaks into eight groups with a very high modularity: the field is made of separate teams that
+rarely write together. The collusion and cognition themes are each carried by one or two of these teams,
+which explains why the niche themes stay isolated in the conceptual maps.
+
+## Countries
+
+![Countries' scientific production and international co-authorship links.](../outputs/figures/fig_worldmap.png){#fig-world width=85%}
+
+```{r}
+#| label: tbl-countries
+#| tbl-cap: "Documents per country (corresponding and co-authors), top 12."
+co <- ex("country_docs.csv"); co <- head(co[order(-co$docs), ], 12)
+kable(data.frame(Country = country_name(co$country), Documents = co$docs), row.names = FALSE)
+```
+
+The USA, the United Kingdom and China are the main producers; international links mostly run from the USA and
+the UK to China and to other European countries (`r mi["International co-authorships %"]` % internationally
+co-authored documents).

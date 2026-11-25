@@ -1,0 +1,15 @@
+quantity,file,selector,expected
+documents in the corpus,outputs/tables/main_info.csv,Documents,140
+sources,outputs/tables/main_info.csv,"Sources (Journals, Books, etc)",91
+annual growth rate %,outputs/tables/main_info.csv,Annual Growth Rate %,12.56
+authors,outputs/tables/main_info.csv,Authors,334
+co-authors per document,outputs/tables/main_info.csv,Co-Authors per Doc,3.09
+international co-authorship %,outputs/tables/main_info.csv,International co-authorships %,17.14
+distinct cited references after matching,outputs/tables/reference_matching.csv,after matching and cleaning,4132
+records screened (unique),outputs/tables/prisma_counts.csv,"Records screened (title and abstract, unique)",303
+records retained after screening,outputs/tables/prisma_counts.csv,Records retained after screening (unique EID),141
+keyword co-occurrence modularity,outputs/tables/network_summary.csv,cooc,0.327
+reference co-citation modularity,outputs/tables/network_summary.csv,cocit_refs,0.199
+author collaboration modularity,outputs/tables/network_summary.csv,collab_authors,0.778
+themes in the thematic map,outputs/exports/thematic_clusters.csv,rows,8
+research fronts in the coupling map,outputs/exports/coupling_clusters.csv,rows,7

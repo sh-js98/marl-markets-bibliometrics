@@ -1,0 +1,81 @@
+---
+title: "Intellectual structure (RQ3)"
+description: "What the field builds on: RPYS, co-citation of references and sources, historiograph."
+---
+
+```{r}
+source("site/_setup.R")
+```
+
+## Reference publication year spectroscopy (RPYS)
+
+RPYS counts the cited references by publication year and highlights the years whose count exceeds the
+five-year median (Marx et al., 2014). The peaks point to the works that founded a field.
+
+![RPYS, 1960–2015 (later years always exceed the median and are left out). Top: cited references per year. Bottom: deviation from the five-year median, with the landmark works behind each peak.](../outputs/figures/tikz_rpys.png){#fig-rpys}
+
+```{r}
+#| label: tbl-rpys
+#| tbl-cap: "Most cited works of the peak years (from `rpys_refs.csv`)."
+rr <- ex("rpys_refs.csv")
+peaks <- c(1970, 1985, 1993, 1998, 2001, 2006, 2009)
+x <- rr[rr$Year %in% peaks, ]
+x <- do.call(rbind, lapply(split(x, x$Year), function(d) head(d[order(-d$Freq), ], 2)))
+x$Reference <- substr(x$Reference, 1, 110)
+kable(x[, c("Year", "Reference", "Freq")], row.names = FALSE, col.names = c("Year", "Reference (truncated)", "Citations"))
+```
+
+The roots of the field are financial economics and agent-based modelling: Fama's efficient markets (1970),
+Kyle and Glosten–Milgrom on market microstructure (1985), Gode and Sunder's zero-intelligence traders (1993),
+Brock and Hommes' heterogeneous beliefs (1998), Cont's stylised facts (2001), LeBaron's review of agent-based
+computational finance (2006) and Farmer and Foley's call for agent-based models of the economy (2009).
+Reinforcement learning enters the knowledge base only as a method, through Sutton and Barto and deep RL.
+
+## Co-citation of references
+
+![Co-citation network of the 40 most cited references (Louvain, modularity 0.199).](../outputs/figures/fig_cocit.png){#fig-cocit}
+
+```{r}
+#| label: tbl-cocit
+#| tbl-cap: "The two schools of the co-citation network, references ordered by co-citation degree."
+v <- ex("cocit_refs_nodes.csv")
+lab <- function(s) { s <- sub("-\\d+$", "", s); tools::toTitleCase(s) }
+cl <- do.call(rbind, lapply(split(v, v$community), function(d) {
+  d <- d[order(-d$deg), ]; data.frame(Cluster = d$community[1], References = nrow(d), `Most co-cited` = paste(lab(head(d$name, 12)), collapse = "; "), check.names = FALSE) }))
+cl$Cluster <- c("1 ABM foundations, stylised facts, RL methods", "2 Heterogeneous-agent (chartist–fundamentalist) models")[cl$Cluster]
+kable(cl, row.names = FALSE)
+```
+
+Cluster 1 combines the agent-based foundations with the RL methods, and also contains two works on how humans
+learn from rewards (Lefebvre et al. 2017; Momennejad et al. 2017), brought in by the Lussange et al. papers,
+the only line that grounds trading agents in models of human learning. Cluster 2 is the classic
+heterogeneous-agent school (Chiarella, Brock and Hommes, Levy, Lux, Beja and Goldman, Grossman and Stiglitz).
+
+## Co-cited sources
+
+```{r}
+#| label: tbl-sources
+#| tbl-cap: "Most co-cited sources (degree in the co-citation network of sources)."
+s <- ex("cocit_sources_nodes.csv"); s <- s[order(-s$deg), ][1:15, ]
+kable(data.frame(Source = tools::toTitleCase(s$name), Degree = s$deg), row.names = FALSE)
+```
+
+Name variants of the same journal (*journal of economic dynamics and control* and *j. econ. dyn. control*)
+remain separate nodes, a limitation of source extraction from Scopus references.
+
+## Historiograph
+
+![Historiograph: documents with at least two local citations and the documents citing them; arrows from citing to cited; colour gives the query set.](../outputs/figures/fig_hist.png){#fig-hist}
+
+```{r}
+#| label: tbl-lcs
+#| tbl-cap: "Most locally cited documents. LCS: citations from inside the corpus; GCS: Scopus citations."
+lc <- tab("local_cited_docs.csv"); lc <- head(lc[order(-lc$LCS, -lc$GCS), ], 15)
+kable(data.frame(Document = lc$Paper, Title = clean_title(lc$Title), LCS = lc$LCS, GCS = lc$GCS), row.names = FALSE)
+```
+
+Two lineages dominate. The **manipulation line** starts with Wang and Wellman's spoofing model (2017) and runs
+through strategic spoofing, adversarial detection and Mizuta's learning manipulator to the 2023–2024 benchmark
+manipulation studies. The **simulator line** runs from Karpe et al. (2020) and Lee et al. (2020) to ABIDES-Gym,
+RL-based market simulators and Lussange et al. (2021), the most locally cited document (9 local citations).
+The cognition set (Q2) contributes only two nodes, neither cited by the simulator line.

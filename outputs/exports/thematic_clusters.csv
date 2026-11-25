@@ -1,0 +1,73 @@
+"groups","words","name_full","n","centrality","density","rcentrality","rdensity","name","color","freq"
+1,"agent-based model 22.3
+financial markets 5.4
+market manipulation 4.4
+spoofing 3
+trading agents 2.9
+cryptocurrency 1.4
+liquidity 1
+zero-intelligence traders 1
+fundamental value 1
+market simulations 1","agent-based model
+financial markets
+market manipulation
+spoofing",11,0.827158555011816,39.8001756697409,8,3,"agent-based model","#E41A1C80",91
+2,"reinforcement learning 15.8
+multi-agent systems 10.9
+stock markets 2.5
+market simulation 2.5
+deep learning 2
+financial trading 1.5
+parameter tuning 1.5
+simulation 1.1
+bayesian optimization 1.1
+stock 1","reinforcement learning
+multi-agent systems
+stock markets
+market simulation",11,0.621036214416896,41.2865874655647,6,4,"reinforcement learning","#377EB880",82
+3,"behavioral finance 14.9
+high-frequency trading 4.4
+limit order book 4.3
+market efficiency 2.3
+herding behavior 2.3
+financial bubbles 2.1
+complex networks 2.1","behavioral finance
+high-frequency trading
+limit order book
+market efficiency",7,0.192888064316636,51.530612244898,3,7,"behavioral finance","#4DAF4A80",30
+4,"deep reinforcement learning 11
+algorithmic trading 9.6
+multi-agent reinforcement learning 8.7
+q-learning 1.6
+robustness 1.6
+quantitative trading 1.6","deep reinforcement learning
+algorithmic trading
+multi-agent reinforcement learning
+q-learning",6,0.69491427884285,33.4776334776335,7,2,"deep reinforcement learning","#984EA380",43
+5,"bounded rationality 9.9
+stylized facts 7.1
+asset pricing 4.3
+behavioural bias 2.8","bounded rationality
+stylized facts
+asset pricing
+behavioural bias",4,0.40952380952381,45.4761904761905,5,6,"bounded rationality","#FF7F0080",17
+6,"market microstructure 7.7
+market making 7.6
+collusion 3.3
+learning 2.3
+multi-agent actor-critic algorithm 2.3
+nash equilibrium 2.3
+social networks 2.2
+risk management 2.1","market microstructure
+market making
+collusion
+learning",8,0.373809523809524,65.4336734693878,4,8,"market microstructure","#A6562880",27
+7,"artificial stock market 10.8
+portfolio management 7.2
+liquidity provision 3.7
+calibration 3.6
+prospect theory 3.6","artificial stock market
+portfolio management
+liquidity provision
+calibration",5,0.0555555555555556,45,1,5,"artificial stock market","#F781BF80",16
+8,"heterogeneous agent model 15.3","heterogeneous agent model",1,0.166666666666667,33.3333333333333,2,1,"heterogeneous agent model","#99999980",3

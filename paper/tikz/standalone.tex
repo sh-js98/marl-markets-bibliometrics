@@ -1,0 +1,16 @@
+% Build one TikZ/pgfplots figure of the paper as a stand-alone PDF (used for the website PNGs).
+%   pdflatex "\def\figname{thematic_map}\input{standalone.tex}"     (run inside paper/tikz/)
+\documentclass[border=4pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{xcolor,tikz,pgfplots}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.misc}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\pgfdatadir}{../../outputs/pgfplots}
+\input{plot-style}
+\setlength{\columnwidth}{252pt}   % IEEEtran two-column widths
+\setlength{\textwidth}{516pt}
+
+\begin{document}
+\input{\figname}
+\end{document}

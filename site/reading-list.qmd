@@ -1,0 +1,36 @@
+---
+title: "Reading list for the next step (RQ5)"
+description: "The synthesis turned into a ranked reading base: foundations, research front, gap-adjacent papers and venues."
+---
+
+The point of the qualitative analysis is to decide what to read next. Each item below is selected by at least
+one of the analyses.
+
+| Tier | Documents | Selected because |
+|:---|:---|:---|
+| **Foundations** | Fama 1970; Kyle 1985; Glosten & Milgrom 1985; Gode & Sunder 1993; Brock & Hommes 1998; Lux & Marchesi 1999; Cont 2001; LeBaron 2006; Farmer & Foley 2009; Sutton & Barto 2018; Mnih et al. 2015; Dieci & He 2018 | RPYS peaks; top of both co-citation clusters; most cited references of the three-field plot |
+| **Research front** | Lussange et al. 2021; Karpe et al. 2020; Amrouni et al. 2021 (ABIDES-Gym); Ardon et al. 2021; Lee et al. 2020 (MAPS); Shavandi & Khedmati 2022; Spooner & Savani 2020; Wang & Wellman 2017, 2020; Wang et al. 2021; Mizuta 2020; Shearer et al. 2023 | highest local citations; centres of coupling fronts C1 and C3; main chains of the historiograph |
+| **Gap-adjacent** | Cont & Xiong 2024; Xiong & Cont 2021; Cartea et al. 2022; Lussange et al. 2021 (paradigm shift), 2024 (PLOS ONE); Mahfouz et al. 2021; Patrick Evans & Prokopenko 2023; Calvano et al. 2020 (outside the corpus) | collusion in the market-microstructure niche; coupling front C4 (highest impact); the only documents on opponent modelling or strategic reasoning about other traders |
+
+: Reading base derived from the synthesis analyses. {#tbl-reading}
+
+## Venues to monitor
+
+* **Where the field publishes** (Bradford zone 1 and coupling fronts): AAMAS, ACM ICAIF, IJCAI, *Computational
+  Economics*, *Quantitative Finance*, *Physica A*, *Expert Systems with Applications*, *Mathematical Finance*.
+* **What the field cites** (co-citation of sources): *Quantitative Finance*, *Journal of Finance*, *Journal of
+  Economic Dynamics and Control*, *Econometrica*, *Nature*.
+
+```{r}
+#| label: tbl-bradford
+#| tbl-cap: "Bradford zone 1 (core sources of the corpus)."
+source("site/_setup.R")
+b <- tab("bradford.csv"); b <- b[b$Zone == "Zone 1", ]
+kable(data.frame(Source = tools::toTitleCase(tolower(b$SO)), Documents = b$Freq), row.names = FALSE)
+```
+
+## What the gap looks like
+
+No document in the corpus combines Theory of Mind or trust with **learning** trading agents. The next step, a
+focused review of this reading base, should test whether the two traditions can be joined: learning market
+makers with explicit models of the other agents, and the effect of that cognition on emergent collusion.

@@ -1,0 +1,22 @@
+"groups","words","name_full","n","centrality","density","rcentrality","rdensity","name","color","freq"
+1,"multi-agent systems 16.2
+reinforcement learning 16
+parameter tuning 2.7
+stock markets 2.7","multi-agent systems
+reinforcement learning",4,0.569444444444444,38.0208333333333,7,2,"multi-agent systems","#E41A1C80",28
+2,"agent-based model 14.4
+market manipulation 7.2
+cryptocurrency 3.7
+zero-intelligence traders 3.6","agent-based model
+market manipulation",4,0.208333333333333,42.96875,3,3,"agent-based model","#377EB880",16
+3,"deep reinforcement learning 9.4
+market making 9.2
+collusion 5.7","deep reinforcement learning
+market making",3,0.466666666666667,30.2222222222222,6,1,"deep reinforcement learning","#4DAF4A80",13
+4,"algorithmic trading 14.2
+multi-agent reinforcement learning 7.2
+q-learning 7.2","algorithmic trading
+multi-agent reinforcement learning",3,0.270833333333333,58.3333333333333,5,7,"algorithmic trading","#984EA380",8
+5,"deep learning 17.3","deep learning",1,0.25,50,4,5,"deep learning","#FF7F0080",2
+6,"liquidity provision 14.9","liquidity provision",1,0,50,1.5,5,"liquidity provision","#A6562880",2
+7,"spoofing 10.7","spoofing",1,0,50,1.5,5,"spoofing","#F781BF80",2

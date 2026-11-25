@@ -1,0 +1,7 @@
+seed,authors,year,title,venue,expected_in,found
+1,"Lussange, Lazarevich, Bourgeois-Gironde, Palminteri, Gutkin",2021,Modelling stock markets by multi-agent reinforcement learning,Computational Economics 57(1),Q0,yes
+2,"Lussange et al.",2023,Stock price formation: precepts from a multi-agent reinforcement learning model,Computational Economics 61(4),Q0,yes
+3,"Amrouni, Moulin, Vann, Vyetrenko, Balch, Veloso",2021,ABIDES-Gym: gym environments for multi-agent discrete event simulation and application to financial markets,ACM ICAIF 2021,Q0,yes
+4,"Cartea, Chang, Mroczka, Oomen",2022,AI-driven liquidity provision in OTC financial markets,Quantitative Finance 22(12),Q0 and Q1,yes
+5,"Cont, Xiong",2024,Dynamics of market making algorithms in dealer markets: learning and tacit collusion,Mathematical Finance 34(2),Q0 and Q1,yes
+6,"Shavandi, Khedmati",2022,A multi-agent deep reinforcement learning framework for algorithmic trading in financial markets,Expert Systems with Applications 208,Q0,yes

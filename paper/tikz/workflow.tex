@@ -1,0 +1,22 @@
+% workflow: \input by paper/main.tex and by paper/tikz/standalone.tex
+\begin{tikzpicture}[
+  font=\footnotesize,
+  stage/.style={draw=#1, line width=0.9pt, rounded corners=3pt, fill=#1!8, minimum width=2.75cm, minimum height=0.62cm, align=center, font=\footnotesize\bfseries},
+  task/.style={draw=cGrid, rounded corners=2pt, fill=white, text width=2.55cm, align=left, font=\scriptsize, inner sep=3pt},
+  arr/.style={-{Stealth[length=5pt]}, cMuted, line width=0.8pt}]
+  \node[stage=cBlue]   (s1) at (0,0)    {1. Search};
+  \node[stage=cBlue]   (s2) at (3.45,0) {2. Appraisal};
+  \node[stage=cAqua]   (s3) at (6.9,0)  {3. Data preparation};
+  \node[stage=cYellow] (s4) at (10.35,0){4. Analysis};
+  \node[stage=cOrange] (s5) at (13.8,0) {5. Synthesis};
+  \node[stage=cViolet] (s6) at (13.8,-3.25) {6. Selection};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5} \draw[arr] (\a) -- (\b);
+  \draw[arr] (s5) -- (s6);
+  \node[task, below=0.18cm of s1] (t1) {ACM CCS, IEEE, STW and JEL vocabularies\\ keyword blocks A--E\\ queries Q0, Q1, Q2\\ Scopus (WoS cross-check)\\ 10 Nov 2026};
+  \node[task, below=0.18cm of s2] (t2) {315 Scopus records\\ title/abstract screening\\ 6 inclusion/exclusion rules\\ 147 kept $\rightarrow$ 140 unique\\ export: CSV, all fields};
+  \node[task, below=0.18cm of s3] (t3) {\texttt{convert2df}, merge\\ duplicate removal\\ reference matching\\ (4{,}938 $\rightarrow$ 4{,}132 works)\\ keyword thesaurus (17 groups)};
+  \node[task, below=0.18cm of s4] (t4) {main information\\ annual production\\ sources, authors, countries\\ local and global citations\\ three-field plot};
+  \node[task, below=0.18cm of s5] (t5) {conceptual: co-occurrence, thematic map, evolution, MCA\\ intellectual: RPYS, co-citation, historiograph\\ social: coupling, collaboration};
+  \node[task, left=0.35cm of s6, text width=4.1cm] (t6) {core documents, cited classics, gap papers and target venues: the reading list for the literature review};
+  \draw[arr, dashed, cOrange] (s5.north) -- ++(0,0.45) -| node[pos=0.25, above, font=\scriptsize, text=cMuted] {refine keywords and queries if a cluster reveals a missing term} (s1.north);
+\end{tikzpicture}

@@ -1,0 +1,88 @@
+---
+title: "Reproducibility"
+description: "Environments, how to run the pipeline, reference values, data policy."
+---
+
+```{r}
+source("site/_setup.R")
+```
+
+Everything on this site is produced by the scripts of the
+[repository](https://github.com/sh-js98/marl-markets-bibliometrics), from the three Scopus exports to the
+figures and tables. The detailed description of each script is in the **Pipeline steps** menu.
+
+## Run it
+
+```bash
+git clone https://github.com/sh-js98/marl-markets-bibliometrics.git
+cd marl-markets-bibliometrics
+Rscript scripts/R/00_install.R                        # R packages from renv.lock
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# save the Scopus exports as data/raw/scopus_Q0.csv, scopus_Q1.csv, scopus_Q2.csv
+make all                                              # or: bash run_all.sh
+make check
+```
+
+| Step | Script | Main outputs |
+|---|---|---|
+| 2 Screening | `scripts/python/01_screen.py` | `data/processed/scopus_Q*_kept.csv`, `prisma_counts.csv` |
+| 3 Import, reference matching | `scripts/R/02_import.R`, `03_reference_matching.R` | `data/processed/M.rds` |
+| 4 Overview | `scripts/R/04_overview.R` | `main_info.csv`, `local_cited_docs.csv`, `bradford.csv` |
+| 5 Synthesis | `scripts/R/05_synthesis.R` | `outputs/exports/*.csv` |
+| 6 Options | `scripts/R/06_options.R` | `options_*.csv` |
+| 7 Figures | `07_worldmap.R`, `08_figures.py`, `09_pgfplots_data.py`, `10_tikz_figures.sh` | `outputs/figures/`, `outputs/pgfplots/` |
+| 8 Paper, website | `make paper`, `quarto render` | `paper/main.pdf`, `docs/` |
+
+## Environments
+
+| Component | Version | Pinned in |
+|---|---|---|
+| R | 4.3.3 | `renv.lock` |
+| bibliometrix | 5.5.0 | `renv.lock` (121 packages) |
+| Python | 3.13 | `requirements.txt` (venv), `environment.yml` (conda) |
+| pandas / numpy / matplotlib / networkx / adjustText | 3.0.5 / 2.5.3 / 3.11.2 / 3.7 / 1.4.0 | `requirements.txt` |
+| Quarto | 1.8 | |
+| LaTeX | TeX Live 2023 or TinyTeX | |
+
+Every random step is seeded (`seed: 2026` in `config/params.yml`), and the figure labels are placed with a fixed
+iteration budget. Two runs of the pipeline give byte-identical tables and figures.
+
+## Reference values
+
+`make check` compares the reproduced results with these values (`config/reference_values.csv`):
+
+```{r}
+#| label: tbl-ref
+#| tbl-cap: "Reference values and the values in the current outputs."
+r <- read.csv("config/reference_values.csv", check.names = FALSE)
+got <- sapply(seq_len(nrow(r)), function(i) {
+  f <- r$file[i]; s <- r$selector[i]; t <- read.csv(f, check.names = FALSE, stringsAsFactors = FALSE)
+  if (s == "rows") return(nrow(t))
+  if ("Description" %in% names(t)) return(as.numeric(trimws(t$Results[trimws(t$Description) == s])))
+  if ("item" %in% names(t)) return(t$n[t$item == s])
+  if ("network" %in% names(t)) return(t$modularity[t$network == s])
+  t[[2]][t[[1]] == s]
+})
+r$reproduced <- got; r$status <- ifelse(abs(r$reproduced - r$expected) < 1e-6, "✓", "✗")
+r$expected <- format(r$expected, drop0trailing = TRUE, trim = TRUE); r$reproduced <- format(r$reproduced, drop0trailing = TRUE, trim = TRUE)
+kable(r[, c("quantity", "expected", "reproduced", "status")], col.names = c("Quantity", "Published", "Reproduced", ""), align = "lrrc")
+```
+
+## Data policy
+
+The Scopus records are licensed by Elsevier and are **not** in the repository (`data/raw/` and
+`outputs/exports/M.csv` are listed in `.gitignore`). The repository gives what is needed to retrieve them
+again and to check the result:
+
+* the exact queries, search date and record counts ([Methodology](methodology.qmd#search-log-and-reference-values));
+* the EID, DOI, title and screening decision of every exported record (`data/screening/screening_decisions.csv`);
+* all derived, aggregated results (`outputs/tables/`, `outputs/exports/`).
+
+Scopus content changes over time. If a new export differs, the screening script applies the recorded decisions
+by EID and lists the records that are no longer found.
+
+## Software cited
+
+* Aria, M. & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. *Journal of Informetrics*, 11(4), 959–975.
+* Page, M. J. et al. (2021). The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. *BMJ*, 372, n71.
+* Rethlefsen, M. L. et al. (2021). PRISMA-S: an extension to the PRISMA statement for reporting literature searches in systematic reviews. *Systematic Reviews*, 10, 39.

@@ -1,0 +1,53 @@
+---
+title: "Evolution of the themes (RQ2)"
+description: "Thematic evolution over three periods and trend topics."
+---
+
+```{r}
+source("site/_setup.R")
+```
+
+## Thematic evolution
+
+The corpus is cut into three periods (2015–2020, 2021–2022, 2023–2024; 52, 37 and 51 documents). A thematic
+map is built for each period, and themes of consecutive periods are linked by the **lineage strength** of
+Aria et al. (2026), which weighs both the shared terms and their centrality in the two themes.
+
+![Thematic evolution of author keywords. Bar height: share of keyword occurrences of the theme in its period; band width: lineage strength (bands drawn when ≥ 0.10).](../outputs/figures/fig_te.png){#fig-te}
+
+```{r}
+#| label: tbl-te
+#| tbl-cap: "Links between themes of consecutive periods, ordered by lineage strength."
+n <- ex("te_nodes.csv"); e <- ex("te_edges.csv")
+nm <- setNames(paste0(n$name, " (", n$group, ")"), n$id)
+d <- data.frame(From = nm[as.character(e$from)], To = nm[as.character(e$to)],
+                Inclusion = e$Inclusion, Stability = e$Stability, `Lineage strength` = e$lineage_strength, check.names = FALSE)
+kable(d[order(-d$`Lineage strength`), ], digits = 2, row.names = FALSE)
+```
+
+**Findings.**
+
+* *Agent-based model* is the most stable theme (lineage 0.62 and 0.63).
+* *Reinforcement learning* of 2015–2020 flows into *multi-agent systems* in 2021–2022 (0.53), which splits into
+  *reinforcement learning* (0.46) and *deep reinforcement learning* (0.31) in 2023–2024. *Algorithmic trading*
+  feeds both deep RL (0.43) and *multi-agent reinforcement learning* (0.33), a separate theme only in the last period.
+* *Behavioral finance* has no successor of its own: a weak link (0.12) to *multi-agent systems*, then it disappears.
+* *Spoofing* continues unchanged into 2021–2022 (1.00) and has no successor after 2022.
+
+Neither the cognitive nor the manipulation line has become part of the current learning-agent research front.
+
+## Trend topics
+
+![Trend topics: author keywords with at least three occurrences, by median year of use with first and third quartile (`fieldByYear`). Redrawn in pgfplots.](../outputs/figures/tikz_trend_topics.png){#fig-trend width=65%}
+
+```{r}
+#| label: tbl-trend
+#| tbl-cap: "Trend topics: frequency and quartiles of the years in which each keyword is used."
+tt <- ex("trend_topics.csv")
+kable(tt, row.names = FALSE, col.names = c("Keyword", "Frequency", "Q1 year", "Median year", "Q3 year"))
+```
+
+The older vocabulary is behavioural (*behavioral finance*, median 2018; *artificial stock market*, *bounded
+rationality*, *stylized facts*, *heterogeneous agent model*). *Market manipulation*, *spoofing*, *market making*
+and *trading agents* cluster around 2020–2021. *Deep reinforcement learning*, *algorithmic trading*,
+*multi-agent reinforcement learning* and *market simulation* are the most recent (2023).

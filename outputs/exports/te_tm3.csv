@@ -1,0 +1,27 @@
+"groups","words","name_full","n","centrality","density","rcentrality","rdensity","name","color","freq"
+1,"reinforcement learning 17.9
+market simulation 4.5
+financial trading 3.5
+trading agents 2.4
+stock 2.3","reinforcement learning
+market simulation",5,0.469122023809524,43.75,6,5,"reinforcement learning","#E41A1C80",27
+2,"agent-based model 21.4
+market manipulation 3.1
+market simulations 3","agent-based model
+market manipulation",3,0.29719387755102,40.4761904761905,5,4,"agent-based model","#377EB880",18
+3,"deep reinforcement learning 10.3
+algorithmic trading 9.1
+multi-agent systems 9
+financial markets 3.9","deep reinforcement learning
+algorithmic trading",4,0.523561507936508,26.1054421768707,7,1,"deep reinforcement learning","#4DAF4A80",25
+4,"multi-agent reinforcement learning 14
+portfolio management 5.1
+quantitative trading 3.5","multi-agent reinforcement learning
+portfolio management",3,0.119047619047619,36.8055555555556,2,3,"multi-agent reinforcement learning","#984EA380",13
+5,"high-frequency trading 8.7
+market efficiency 5.8
+behavioral finance 5.7
+limit order book 5.7","high-frequency trading
+market efficiency",4,0.25,64.5833333333333,3.5,7,"high-frequency trading","#FF7F0080",9
+6,"market microstructure 14.4","market microstructure",1,0,33.3333333333333,1,2,"market microstructure","#A6562880",3
+7,"bounded rationality 11.6","bounded rationality",1,0.25,50,3.5,6,"bounded rationality","#F781BF80",2

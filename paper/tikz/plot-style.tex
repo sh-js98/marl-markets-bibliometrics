@@ -1,0 +1,14 @@
+% Colours and pgfplots style shared by main.tex and the standalone figure build
+\providecommand{\pgfdatadir}{../outputs/pgfplots}  % data files written by scripts/python/09_pgfplots_data.py
+% palette (validated categorical order, light surface)
+\definecolor{cBlue}{HTML}{2A78D6}
+\definecolor{cOrange}{HTML}{EB6834}
+\definecolor{cAqua}{HTML}{1BAF7A}
+\definecolor{cYellow}{HTML}{EDA100}
+\definecolor{cViolet}{HTML}{6250D6}
+\definecolor{cInk}{HTML}{222222}
+\definecolor{cMuted}{HTML}{666666}
+\definecolor{cGrid}{HTML}{D9D9D6}
+
+\pgfplotsset{every axis/.append style={font=\scriptsize, tick label style={font=\scriptsize}, label style={font=\scriptsize}, axis line style={cMuted}, tick style={cMuted}}}
+

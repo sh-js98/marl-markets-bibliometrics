@@ -1,0 +1,14 @@
+stage,item,n
+identification,"Records identified, Scopus Q0 (core)",210
+identification,"Records identified, Scopus Q1 (collusion)",28
+identification,"Records identified, Scopus Q2 (cognition)",77
+identification,"Records identified, Scopus total",315
+identification,"Records identified, Web of Science (cross-check only, not screened)",221
+identification,Duplicate records removed (same Scopus EID in two queries),12
+screening,"Records screened (title and abstract, unique)",303
+screening,Records excluded: E1 not a financial market,13
+screening,"Records excluded: E2 single agent, no other agents modelled",118
+screening,Records excluded: E3 not about trading agents,31
+screening,Records retained after screening (unique EID),141
+screening,"Duplicates removed at import (same title, different EID)",1
+included,Documents included in the bibliometric analysis,140

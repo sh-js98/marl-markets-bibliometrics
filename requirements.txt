@@ -1,0 +1,8 @@
+# Python environment for scripts/python/ (tested with Python 3.13 in a venv, 25 Nov 2026)
+#   python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+pandas==3.0.5
+numpy==2.5.3
+matplotlib==3.11.2
+networkx==3.7
+adjustText==1.4.0
+pillow==12.3.0

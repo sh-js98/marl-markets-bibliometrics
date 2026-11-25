@@ -1,0 +1,14 @@
+# Analysis parameters used for the published results (Phase 2, 25 Nov 2026).
+# Change a value here and re-run `make analysis` to explore another setting.
+seed: 2026                     # every Louvain / k-means run is seeded with this value
+reference_matching_threshold: 0.9
+min_reference_length: 25      # cited-reference strings shorter than this are dropped (broken records)
+cooccurrence:   {field: author_keywords, nodes: 50, normalize: association, cluster: louvain}
+thematic_map:   {field: DE, terms: 250, minfreq: 3, cluster: louvain}
+thematic_evolution: {field: DE, cuts: [2020, 2022], terms: 250, minfreq: 2, cluster: louvain}
+mca:            {field: DE, min_degree: 5}
+cocitation:     {references_n: 40, sources_n: 30, normalize: association, cluster: louvain}
+collaboration:  {authors_n: 50, countries_n: 30, cluster: louvain}
+coupling:       {analysis: documents, field: CR, units: 250, minfreq: 3, impact: local, cluster: louvain}
+trend_topics:   {field: DE, min_freq: 3, n_items: 4, timespan: [2015, 2024]}
+rpys:           {timespan: [1950, 2024], plot_until: 2015}

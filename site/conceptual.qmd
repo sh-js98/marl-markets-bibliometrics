@@ -1,0 +1,95 @@
+---
+title: "Conceptual structure (RQ1)"
+description: "Which themes organise the field? Three-field plot, keyword co-occurrence, thematic map and factorial analysis."
+---
+
+```{r}
+source("site/_setup.R")
+```
+
+## The corpus at a glance
+
+```{r}
+#| label: tbl-main
+#| tbl-cap: "Main information about the corpus (`biblioAnalysis`)."
+m <- tab("main_info.csv"); m <- m[nzchar(trimws(m$Results)), ]
+kable(m, col.names = c("Description", "Value"), row.names = FALSE)
+```
+
+```{r}
+#| label: fig-annual
+#| fig-cap: "Annual scientific production of the corpus."
+#| fig-width: 7
+#| fig-height: 2.6
+ap <- tab("annual_production.csv"); names(ap) <- c("Year", "Documents")
+par(mar = c(3, 4, 0.5, 0.5), family = "sans", cex = 0.85)
+b <- barplot(ap$Documents, names.arg = ap$Year, col = "#2a78d6", border = NA, las = 1, ylab = "Documents")
+text(b, ap$Documents, ap$Documents, pos = 3, xpd = TRUE, cex = 0.8, col = "#444444")
+```
+
+The three-field plot links the ten most cited references, the twelve most productive authors and the ten most
+frequent author keywords. It already shows the two traditions that run through every later analysis:
+the J.P. Morgan AI Research group (Balch, Vyetrenko, Spooner) and the Michigan group (Wellman, Wang) work on
+*multi-agent systems*, *reinforcement learning* and *market manipulation*; the Southampton group
+(Polukarov, Jennings, Pruna) and Feldman work on *behavioral finance*, *bounded rationality* and
+*agent-based models*. Lussange and Gutkin cite both canons.
+
+![Three-field plot: cited references (left), authors (centre), author keywords (right). Band width is the number of documents linking two items.](../outputs/figures/fig_threefield.png){#fig-threefield}
+
+## Keyword co-occurrence
+
+```{r}
+#| label: tbl-cooc
+#| tbl-cap: "Communities of the co-occurrence network of the 50 most frequent author keywords (Louvain, association strength). Terms ordered by degree."
+v <- ex("cooc_nodes.csv")
+names_c <- c("1" = "C1 Behavioural ABM, stylised facts", "2" = "C2 RL trading, market simulation",
+             "3" = "C3 MAS, market making, collusion", "4" = "C4 Manipulation, spoofing")
+cc <- do.call(rbind, lapply(split(v, v$community), function(d) {
+  d <- d[order(-d$deg), ]
+  data.frame(Community = names_c[as.character(d$community[1])], Terms = nrow(d), `Main terms` = paste(head(d$name, 9), collapse = ", "), check.names = FALSE)
+}))
+kable(cc, row.names = FALSE)
+```
+
+![Co-occurrence network of the 50 most frequent author keywords. Node size: number of co-occurrences.](../outputs/figures/fig_cooc.png){#fig-cooc}
+
+**Findings.** *Agent-based model* is the most central node and the main bridge between the behavioural
+community C1 and the learning communities C2 and C3: the two literatures meet almost only through this generic
+term. *Collusion* belongs to the market-making community C3, not to the manipulation community C4. Collusion is
+studied as an equilibrium outcome of interacting market makers, and manipulation as the strategy of a single
+adversarial agent. **None of the 50 terms refers to Theory of Mind, opponent modelling or trust.**
+
+## Thematic map
+
+```{r}
+#| label: tbl-themes
+#| tbl-cap: "Themes of the thematic map (author keywords, min. frequency 3). The quadrant is set by the medians of centrality and density."
+t <- ex("thematic_clusters.csv")
+mc <- median(t$centrality); md <- median(t$density)
+t$Quadrant <- ifelse(t$centrality >= mc, ifelse(t$density >= md, "motor", "basic"), ifelse(t$density >= md, "niche", "emerging or declining"))
+w <- ex("thematic_words.csv")
+wcol <- intersect(c("Words", "words"), names(w))[1]; ccol <- intersect(c("Cluster_Label", "Cluster"), names(w))[1]
+t$`Other terms` <- if (!is.na(wcol) && !is.na(ccol)) sapply(t$name, function(n) {
+  x <- w[[wcol]][w[[ccol]] == n]; paste(head(setdiff(x, n), 5), collapse = ", ") }) else ""
+kable(t[order(-t$freq), c("name", "freq", "centrality", "density", "Quadrant", "Other terms")], digits = 2, row.names = FALSE,
+      col.names = c("Theme", "Frequency", "Callon centrality", "Callon density", "Quadrant", "Other terms"))
+```
+
+![Thematic map: bubble area proportional to theme frequency; dashed lines are the medians. Redrawn in pgfplots from the `thematicMap` output.](../outputs/figures/tikz_thematic_map.png){#fig-thematic width=75%}
+
+**Findings.** *Agent-based model*, *reinforcement learning* and *deep reinforcement learning* are **basic** themes:
+the highest centrality but density just below the median, the backbone of the field. Only *bounded rationality*
+(with *stylized facts* and *asset pricing*) reaches the motor quadrant. *Market microstructure*, which carries
+*market making*, *collusion*, *Nash equilibrium* and *multi-agent actor-critic*, has by far the highest density
+but below-median centrality: a **niche**, well developed inside and weakly connected to the rest.
+*Behavioral finance* and *artificial stock market* are also niches; *heterogeneous agent model* is declining
+(see [Evolution](evolution.qmd)).
+
+## Factorial analysis (MCA)
+
+![Conceptual structure map from multiple correspondence analysis of author keywords (min. degree 5).](../outputs/figures/fig_mca.png){#fig-mca width=70%}
+
+Multiple correspondence analysis gives the same split by a method independent of networks: a small cluster
+of *behavioral finance*, *stylized facts* and *stock markets* separates on the second dimension. In the large
+cluster the first dimension runs from manipulation and agent-based simulation to RL trading, market making and
+multi-agent systems.

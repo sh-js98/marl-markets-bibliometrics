@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "Learning, colluding and thinking agents in financial markets: a science-mapping study of the literature, 2015-2024"
+authors:
+  - family-names: Jedarisefidgari
+    given-names: Shirin
+    affiliation: "West University of Timișoara"
+date-released: 2026-11-25
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/sh-js98/marl-markets-bibliometrics"
+url: "https://sh-js98.github.io/marl-markets-bibliometrics/"
+keywords: [bibliometrix, science mapping, multi-agent reinforcement learning, algorithmic collusion, theory of mind]

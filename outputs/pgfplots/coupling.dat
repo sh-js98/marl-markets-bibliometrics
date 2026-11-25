@@ -1,0 +1,8 @@
+centrality	impact	freq	group	label
+0.655043674465905	1.91523143523144	59	1	C1 MARL trading and portfolios
+0.836009464885723	1.07503607503608	39	2	C2 Behavioural ABMs
+0.76330333699912	1.66503401360544	22	3	C3 Manipulation and spoofing
+1.02022879605047	2.75	7	4	C4 Cognitive RL market models
+0.441886818257773	1.0	2	5	C5 ABM calibration (Neri)
+0.463816140024938	0.0	6	6	C6 Crypto and market calibration
+0.57355430648465	0.0	2	7	C7 RL stock trading

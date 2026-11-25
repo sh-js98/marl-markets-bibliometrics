@@ -1,0 +1,97 @@
+---
+title: "Learning, Colluding and Thinking Agents in Financial Markets"
+subtitle: "A science-mapping study of the literature, 2015–2024"
+author: "Shirin Jedarisefidgari"
+date: 2026-11-25
+date-format: "D MMMM YYYY"
+toc: false
+---
+
+```{r}
+source("site/_setup.R")
+```
+
+::: {.lead-box}
+Learning trading agents now populate real and simulated markets. Two questions follow: **can such agents learn
+to collude or manipulate without being told to**, and **does giving them cognitive abilities, such as a Theory
+of Mind (ToM) or trust, change that outcome?** Before working on these questions, this study maps the
+literature around them with the *Synthesis* tools of [bibliometrix](https://www.bibliometrix.org).
+:::
+
+::: {.kpi-row}
+::: {.kpi}
+::: {.v}
+`r mi["Documents"]`
+:::
+::: {.l}
+documents (Scopus, screened)
+:::
+:::
+::: {.kpi}
+::: {.v}
+`r mi["Sources (Journals, Books, etc)"]`
+:::
+::: {.l}
+sources
+:::
+:::
+::: {.kpi}
+::: {.v}
+`r fmt(as.numeric(mi["References"]))`
+:::
+::: {.l}
+cited works (after matching)
+:::
+:::
+::: {.kpi}
+::: {.v}
+`r mi["Annual Growth Rate %"]` %
+:::
+::: {.l}
+annual growth
+:::
+:::
+::: {.kpi}
+::: {.v}
+`r mi["Authors"]`
+:::
+::: {.l}
+authors
+:::
+:::
+:::
+
+## Research questions
+
+| | Question | Analyses | Page |
+|:---|:---|:---|:---|
+| **RQ1** | Which themes organise the field, and which are central, specialised, basic or marginal? | co-occurrence network, thematic map, factorial analysis | [Conceptual structure](site/conceptual.qmd) |
+| **RQ2** | How have the themes changed between 2015 and 2024? | thematic evolution, trend topics | [Evolution](site/evolution.qmd) |
+| **RQ3** | On which earlier works does the field build, and do they form schools of thought? | RPYS, co-citation, historiograph | [Intellectual structure](site/intellectual.qmd) |
+| **RQ4** | Which research fronts and groups exist, and how do they collaborate? | coupling map, collaboration network, world map | [Research fronts and social structure](site/social.qmd) |
+| **RQ5** | Which documents, cited works and venues should be read next? | all of the above | [Reading list](site/reading-list.qmd) |
+
+## Main findings
+
+1. **Two traditions.** The field has a behavioural agent-based tradition (*agent-based model*, *behavioral finance*,
+   *bounded rationality*, *stylized facts*) and a learning-agent tradition (*reinforcement learning*,
+   *multi-agent systems*, *deep* and *multi-agent RL*). They meet almost only through the generic term
+   *agent-based model*, and they cite different canons.
+2. **Collusion is a niche of market microstructure.** *Collusion* sits with *market making*, *Nash equilibrium* and
+   *market microstructure* in the densest theme of the thematic map, which has below-median centrality.
+   Manipulation and spoofing form a separate line led by one group, with no successor theme after 2022.
+3. **Behavioural themes are fading.** *Behavioral finance* has no successor theme after 2020, while the growth of the
+   field moved from RL to multi-agent systems and then to deep and multi-agent RL.
+4. **Cognitively grounded learning agents are a small, high-impact front.** Seven documents, mostly from the
+   Lussange–Gutkin–Palminteri group, combine MARL markets with models of human learning. This front has the
+   highest local citation impact.
+5. **The gap.** No document combines Theory of Mind or trust with *learning* trading agents. The next step is a
+   focused review of the [reading list](site/reading-list.qmd).
+
+![Workflow of the investigation. The quantitative phase (stages 1, 2 and the descriptive part of 4) came first; this site reports stages 3, 5 and 6.](outputs/figures/tikz_workflow.png){#fig-workflow}
+
+## Material
+
+* **Paper** in IEEE conference format: [PDF](paper/main.pdf), LaTeX source in [`paper/`](https://github.com/sh-js98/marl-markets-bibliometrics/tree/main/paper).
+* **Repository** with every script, parameter and screening decision: [github.com/sh-js98/marl-markets-bibliometrics](https://github.com/sh-js98/marl-markets-bibliometrics).
+* **How to reproduce**: [Reproducibility](site/reproducibility.qmd) and the [pipeline steps](steps/00-environment.md).

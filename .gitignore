@@ -1,0 +1,28 @@
+# Licensed Scopus records: never commit (see data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+outputs/exports/M.csv
+
+# environments and caches
+.venv/
+renv/library/
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+.quarto/
+/.quarto/
+*_cache/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*.toc
+*.synctex.gz
+
+**/*.quarto_ipynb

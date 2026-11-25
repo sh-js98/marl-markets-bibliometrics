@@ -1,0 +1,71 @@
+project:
+  type: website
+  output-dir: docs
+  execute-dir: project          # R chunks read outputs/ relative to the repository root
+  render:
+    - index.qmd
+    - site/*.qmd
+    - steps/*.md
+  resources:
+    - paper/main.pdf
+
+website:
+  title: "MARL markets · science map"
+  site-url: https://sh-js98.github.io/marl-markets-bibliometrics/
+  repo-url: https://github.com/sh-js98/marl-markets-bibliometrics
+  repo-actions: [source, issue]
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: site/methodology.qmd
+        text: Methodology
+      - text: Results
+        menu:
+          - site/conceptual.qmd
+          - site/evolution.qmd
+          - site/intellectual.qmd
+          - site/social.qmd
+      - href: site/reading-list.qmd
+        text: Reading list
+      - href: site/reproducibility.qmd
+        text: Reproducibility
+      - text: Pipeline steps
+        menu:
+          - steps/00-environment.md
+          - steps/01-search.md
+          - steps/02-screening.md
+          - steps/03-data-preparation.md
+          - steps/04-overview.md
+          - steps/05-synthesis.md
+          - steps/06-options.md
+          - steps/07-figures.md
+          - steps/08-paper-and-website.md
+    right:
+      - icon: file-earmark-pdf
+        href: paper/main.pdf
+        aria-label: Paper (PDF)
+      - icon: github
+        href: https://github.com/sh-js98/marl-markets-bibliometrics
+        aria-label: GitHub repository
+  page-footer:
+    left: "Shirin Jedarisefidgari · MSc AI & Distributed Computing, West University of Timișoara · 2026"
+    right: "Built with [Quarto](https://quarto.org) and [bibliometrix](https://www.bibliometrix.org)"
+
+format:
+  html:
+    theme: [cosmo, site/custom.scss]
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    code-copy: true
+    lightbox: true
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: auto

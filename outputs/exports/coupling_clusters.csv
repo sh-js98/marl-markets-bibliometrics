@@ -1,0 +1,55 @@
+"group","freq","centrality","impact","label_cluster","color","label","items","rcentrality","rimpact"
+1,59,0.655043674465905,1.91523143523144,1,"#E41A1C80","reinforcement learning - conf 58.1%
+deep reinforcement learning - conf 83.3%","shavandi a, 2022, expert sys appl 2.86
+lin y-c, 2022, appl soft comput 2.86
+he f-f, 2023, appl soft comput 2.64
+lee j, 2020, ijcai int joint conf artif intell 2.55
+karpe m, 2020, icaif - acm int conf ai financ 2.18
+amrouni s, 2021, icaif - acm int conf ai financ 2
+ardon l, 2021, icaif - acm int conf ai financ 2
+huang y, 2024, expert sys appl 1.93
+spooner t, 2020, proc int joint conf auton agents multiagent syst, aamas 1.45
+byrd d, 2022, proc acm int conf ai financ, icaif 1.43",4,6
+2,39,0.836009464885723,1.07503607503608,2,"#377EB880","behavioral finance - conf 81.8%
+agent-based model - conf 46.7%","wang x, 2020, ijcai int joint conf artif intell 1.82
+dieci r, 2018, handb comp econ 1.67
+mizuta t, 2020, ieee symp ser comput intell, ssci 1.09
+wang g, 2015, j artif intell soft comput res 1
+stefan fm, 2015, phys a stat mech appl 1
+su z, 2015, lect notes comput sci 1
+lespagnol v, 2015, adv complex syst 1
+bowden mp, 2015, decis econ financ 1
+shao yh, 2015, environ ener appl technol proc intl conf frontier ener environ eng 1
+theobald t, 2015, j econ stud 1",6,4
+3,22,0.76330333699912,1.66503401360544,3,"#4DAF4A80","agent-based simulation - conf 85.7%
+market manipulation - conf 62.5%","wang x, 2017, proc int joint conf auton agents multiagent syst, aamas 2.8
+wang x, 2021, games 2
+shearer m, 2023, icaif - acm int conf ai financ 1.76
+wright m, 2018, proc int joint conf auton agents multiagent syst, aamas 1.67
+belcak p, 2022, lect notes comput sci 1.43
+lykov a, 2016, int j theor appl financ 1
+wang x, 2019, proc int joint conf auton agents multiagent syst, aamas 1
+shao y, 2024, proc - int conf inf technol med educ, itme 0.97
+mascioli c, 2024, icaif - acm int conf ai finance 0.97
+liston p, 2024, int conf agent artif intell 0.97",5,5
+4,7,1.02022879605047,2.75,4,"#984EA380","reinforcement learning - conf 9.7%
+agent-based - conf 100%","lussange j, 2021, comput econ 4.5
+gerotto l, 2019, commun comput info sci 1
+lussange j, 2024, plos one 0.97
+lussange j, 2023, comput econ 0.88
+liu b, 2022, proc int joint conf auton agents multiagent syst, aamas 0.71
+lussange j, 2021, adv intell sys comput 0.5
+barrio ra, 2017, phys a stat mech appl 0.4",7,7
+5,2,0.441886818257773,1,5,"#FF7F0080","agent based modeling - conf 100%
+financial markets - conf 22.2%","neri f, 2019, commun comput info sci 1
+neri f, 2018, adv intell sys comput 0.83",1,3
+6,6,0.463816140024938,0,6,"#A6562880","agent-based model - conf 13.3%
+cryptocurrency - conf 66.7%","mansurov k, 2024, comput econ 0.97
+virgilio gpm, 2024, risk manage 0.97
+mansurov k, 2023, expert sys appl 0.88
+bai y, 2022, proc acm int conf ai financ, icaif 0.71
+fratri<U+010D> p, 2022, financial innov 0.71
+liu x-h, 2020, proc - int symp comput eng intell commun, isceic 0.36",2,1.5
+7,2,0.57355430648465,0,7,"#F781BF80","reinforcement learning - conf 6.5%
+stock - conf 100%","usha devi nsssn, 2024, comp oper res 0.97
+devi nsssnu, 2024, karbala int j modern sci 0.97",3,1.5

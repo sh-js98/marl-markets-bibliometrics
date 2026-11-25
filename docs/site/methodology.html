@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Vocabulary, queries, databases, screening (PRISMA 2020), data preparation and the analyses chosen.">
+
+<title>Methodology – MARL markets · science map</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3d5ead4c32099b34c69737a99237ee13.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MARL markets · science map</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../site/methodology.html" aria-current="page"> 
+<span class="menu-text">Methodology</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-results" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Results</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-results">    
+        <li>
+    <a class="dropdown-item" href="../site/conceptual.html">
+ <span class="dropdown-text">Conceptual structure (RQ1)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../site/evolution.html">
+ <span class="dropdown-text">Evolution of the themes (RQ2)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../site/intellectual.html">
+ <span class="dropdown-text">Intellectual structure (RQ3)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../site/social.html">
+ <span class="dropdown-text">Research fronts and social structure (RQ4)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../site/reading-list.html"> 
+<span class="menu-text">Reading list</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../site/reproducibility.html"> 
+<span class="menu-text">Reproducibility</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-pipeline-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Pipeline steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-pipeline-steps">    
+        <li>
+    <a class="dropdown-item" href="../steps/00-environment.html">
+ <span class="dropdown-text">Step 0 – Environments</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../steps/01-search.html">
+ <span class="dropdown-text">Step 1 – Search (manual)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../steps/02-screening.html">
+ <span class="dropdown-text">Step 2 – Screening</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../steps/03-data-preparation.html">
+ <span class="dropdown-text">Step 3 – Data preparation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../steps/04-overview.html">
+ <span class="dropdown-text">Step 4 – Descriptive overview</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../steps/05-synthesis.html">
+ <span class="dropdown-text">Step 5 – SYNTHESIS analyses</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../steps/06-options.html">
+ <span class="dropdown-text">Step 6 – Exploring the options</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../steps/07-figures.html">
+ <span class="dropdown-text">Step 7 – Figures</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../steps/08-paper-and-website.html">
+ <span class="dropdown-text">Step 8 – Paper and website</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="../paper/main.pdf"> <i class="bi bi-file-earmark-pdf" role="img" aria-label="Paper (PDF)">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/sh-js98/marl-markets-bibliometrics"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#search" id="toc-search" class="nav-link active" data-scroll-target="#search">Search</a>
+  <ul class="collapse">
+  <li><a href="#vocabulary-and-concept-blocks" id="toc-vocabulary-and-concept-blocks" class="nav-link" data-scroll-target="#vocabulary-and-concept-blocks">Vocabulary and concept blocks</a></li>
+  <li><a href="#search-log-and-reference-values" id="toc-search-log-and-reference-values" class="nav-link" data-scroll-target="#search-log-and-reference-values">Search log and reference values</a></li>
+  <li><a href="#exact-queries" id="toc-exact-queries" class="nav-link" data-scroll-target="#exact-queries">Exact queries</a></li>
+  </ul></li>
+  <li><a href="#screening-and-prisma-2020-flow" id="toc-screening-and-prisma-2020-flow" class="nav-link" data-scroll-target="#screening-and-prisma-2020-flow">Screening and PRISMA 2020 flow</a>
+  <ul class="collapse">
+  <li><a href="#prisma-s-checklist-reporting-of-the-search" id="toc-prisma-s-checklist-reporting-of-the-search" class="nav-link" data-scroll-target="#prisma-s-checklist-reporting-of-the-search">PRISMA-S checklist (reporting of the search)</a></li>
+  </ul></li>
+  <li><a href="#data-preparation-in-bibliometrix" id="toc-data-preparation-in-bibliometrix" class="nav-link" data-scroll-target="#data-preparation-in-bibliometrix">Data preparation in bibliometrix</a></li>
+  <li><a href="#analyses-chosen-and-why" id="toc-analyses-chosen-and-why" class="nav-link" data-scroll-target="#analyses-chosen-and-why">Analyses chosen and why</a>
+  <ul class="collapse">
+  <li><a href="#options-explored" id="toc-options-explored" class="nav-link" data-scroll-target="#options-explored">Options explored</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/site/methodology.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/sh-js98/marl-markets-bibliometrics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Methodology</h1>
+</div>
+
+<div>
+  <div class="description">
+    Vocabulary, queries, databases, screening (PRISMA 2020), data preparation and the analyses chosen.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The investigation follows the Search → Appraisal → Analysis → Synthesis cycle on which biblioshiny is organised (Aria &amp; Cuccurullo, 2017), with a final <em>Selection</em> step that turns the maps into a reading list.</p>
+<div id="fig-workflow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../outputs/figures/tikz_workflow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Workflow. The dashed arrow is the feedback loop: a cluster that reveals a missing term sends the search back for a new version."><img src="../outputs/figures/tikz_workflow.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Workflow. The dashed arrow is the feedback loop: a cluster that reveals a missing term sends the search back for a new version.
+</figcaption>
+</figure>
+</div>
+<section id="search" class="level2">
+<h2 class="anchored" data-anchor-id="search">Search</h2>
+<section id="vocabulary-and-concept-blocks" class="level3">
+<h3 class="anchored" data-anchor-id="vocabulary-and-concept-blocks">Vocabulary and concept blocks</h3>
+<p>Search terms come from controlled vocabularies: <strong>ACM CCS 2012</strong> (Multi-agent systems; Agent/discrete models; Multi-agent reinforcement learning; Reasoning about belief and knowledge), the <strong>IEEE Thesaurus</strong> (Multi-agent systems; Reinforcement learning; Stock markets), the <strong>STW Thesaurus for Economics</strong> (Stock market; Electronic trading; Restraints of competition) and the <strong>JEL codes</strong> C63, C73, D43, D83, D91, G14, G17 and L13. They were completed with synonyms taken from the keywords of six seed papers.</p>
+<div id="tbl-blocks" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-blocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Concept blocks. Terms are joined with OR inside a block and blocks with AND.
+</figcaption>
+<div aria-describedby="tbl-blocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Block</th>
+<th style="text-align: left;">Concept</th>
+<th style="text-align: left;">Main terms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">Agents</td>
+<td style="text-align: left;">multi-agent*, agent-based, trading agent*, learning agent*, cognitive agent*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">Learning</td>
+<td style="text-align: left;">reinforcement learning, MARL, Q-learning, policy gradient*, actor-critic, multi-armed bandit*, fictitious play</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">Market</td>
+<td style="text-align: left;">financial / stock market*, market making, limit order book*, algorithmic / high-frequency trading, liquidity provi*, dealer market*, market microstructure</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D1</td>
+<td style="text-align: left;">Collusion</td>
+<td style="text-align: left;">collu*, cartel*, supra-competitive, market / price manipulation, spoofing</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D2</td>
+<td style="text-align: left;">Cognition</td>
+<td style="text-align: left;">theory of mind, opponent model*, belief model*, recursive reasoning, level-k, trust, reputation, bounded rationality, behavio*ral finance</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E</td>
+<td style="text-align: left;">Exclusion (title)</td>
+<td style="text-align: left;">electricity, energy, power market*, power system*, smart grid*, microgrid*</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Q0 core</strong> = A ∧ B ∧ C ∧ ¬E · <strong>Q1 collusion</strong> = (A ∨ B) ∧ C ∧ D1 ∧ ¬E · <strong>Q2 cognition</strong> = A ∧ C ∧ D2 ∧ ¬E</p>
+</section>
+<section id="search-log-and-reference-values" class="level3">
+<h3 class="anchored" data-anchor-id="search-log-and-reference-values">Search log and reference values</h3>
+<div class="cell">
+<div id="tbl-searchlog" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-searchlog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Search log. All searches on 10 November 2026, limited to 2015–2024, articles, conference papers and reviews, English. These counts are the reference values for anyone repeating the search.
+</figcaption>
+<div aria-describedby="tbl-searchlog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 17%">
+<col style="width: 27%">
+<col style="width: 6%">
+<col style="width: 4%">
+<col style="width: 6%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Version</th>
+<th style="text-align: left;">Database</th>
+<th style="text-align: left;">Query</th>
+<th style="text-align: left;">Date</th>
+<th style="text-align: right;">Records</th>
+<th style="text-align: left;">Seeds found</th>
+<th style="text-align: left;">Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">v1</td>
+<td style="text-align: left;">Scopus</td>
+<td style="text-align: left;">A AND C</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: right;">1,115</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">too broad: top-cited records include blockchain and IoT</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">v2</td>
+<td style="text-align: left;">Scopus</td>
+<td style="text-align: left;">A AND B AND C</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">checked subject-area facet; energy-market noise</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">v3</td>
+<td style="text-align: left;">Scopus</td>
+<td style="text-align: left;">Q0 core = A AND B AND C AND NOT E</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: left;">6/6</td>
+<td style="text-align: left;">accepted (exclusion block E removed 15 records)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">v4</td>
+<td style="text-align: left;">Scopus</td>
+<td style="text-align: left;">Q1 collusion = (A OR B) AND C AND D1 AND NOT E</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: left;">2/2</td>
+<td style="text-align: left;">accepted</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">v5</td>
+<td style="text-align: left;">Scopus</td>
+<td style="text-align: left;">Q2 cognition = A AND C AND D2 AND NOT E</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">accepted; trust noise 2 of 77</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">v6a</td>
+<td style="text-align: left;">Web of Science Core Collection</td>
+<td style="text-align: left;">Q0</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">cross-check of facets; not merged</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">v6b</td>
+<td style="text-align: left;">Web of Science Core Collection</td>
+<td style="text-align: left;">Q1</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">cross-check of facets; not merged</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">v6c</td>
+<td style="text-align: left;">Web of Science Core Collection</td>
+<td style="text-align: left;">Q2</td>
+<td style="text-align: left;">2026-11-10</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">cross-check of facets; not merged</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-seeds" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-seeds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Seed papers used to test the recall of the queries.
+</figcaption>
+<div aria-describedby="tbl-seeds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 2%">
+<col style="width: 47%">
+<col style="width: 16%">
+<col style="width: 5%">
+<col style="width: 2%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Authors</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: left;">Title</th>
+<th style="text-align: left;">Venue</th>
+<th style="text-align: left;">Expected in</th>
+<th style="text-align: left;">Found</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Lussange, Lazarevich, Bourgeois-Gironde, Palminteri, Gutkin</td>
+<td style="text-align: right;">2021</td>
+<td style="text-align: left;">Modelling stock markets by multi-agent reinforcement learning</td>
+<td style="text-align: left;">Computational Economics 57(1)</td>
+<td style="text-align: left;">Q0</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lussange et al.</td>
+<td style="text-align: right;">2023</td>
+<td style="text-align: left;">Stock price formation: precepts from a multi-agent reinforcement learning model</td>
+<td style="text-align: left;">Computational Economics 61(4)</td>
+<td style="text-align: left;">Q0</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Amrouni, Moulin, Vann, Vyetrenko, Balch, Veloso</td>
+<td style="text-align: right;">2021</td>
+<td style="text-align: left;">ABIDES-Gym: gym environments for multi-agent discrete event simulation and application to financial markets</td>
+<td style="text-align: left;">ACM ICAIF 2021</td>
+<td style="text-align: left;">Q0</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cartea, Chang, Mroczka, Oomen</td>
+<td style="text-align: right;">2022</td>
+<td style="text-align: left;">AI-driven liquidity provision in OTC financial markets</td>
+<td style="text-align: left;">Quantitative Finance 22(12)</td>
+<td style="text-align: left;">Q0 and Q1</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cont, Xiong</td>
+<td style="text-align: right;">2024</td>
+<td style="text-align: left;">Dynamics of market making algorithms in dealer markets: learning and tacit collusion</td>
+<td style="text-align: left;">Mathematical Finance 34(2)</td>
+<td style="text-align: left;">Q0 and Q1</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Shavandi, Khedmati</td>
+<td style="text-align: right;">2022</td>
+<td style="text-align: left;">A multi-agent deep reinforcement learning framework for algorithmic trading in financial markets</td>
+<td style="text-align: left;">Expert Systems with Applications 208</td>
+<td style="text-align: left;">Q0</td>
+<td style="text-align: left;">yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="exact-queries" class="level3">
+<h3 class="anchored" data-anchor-id="exact-queries">Exact queries</h3>
+<p>Every version is stored as a text file in <a href="https://github.com/sh-js98/marl-markets-bibliometrics/tree/main/data/search/queries"><code>data/search/queries/</code></a>, ready to paste into Scopus <em>Advanced document search</em> or Web of Science <em>Advanced Search</em>.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Q0 core (Scopus v3)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<pre><code>TITLE-ABS-KEY ( "multi-agent*" OR multiagent* OR "multi agent*" OR "agent-based" OR "agent based" OR "trading agent*" OR "learning agent*" OR "autonomous agent*" OR "artificial agent*" OR "cognitive agent*" ) AND TITLE-ABS-KEY ( "reinforcement learning" OR marl OR "q-learning" OR "deep q-network*" OR "policy gradient*" OR "actor-critic" OR "proximal policy optimi*" OR maddpg OR "multi-armed bandit*" OR "fictitious play" OR "self-play" ) AND TITLE-ABS-KEY ( "financial market*" OR "stock market*" OR "equity market*" OR "share market*" OR "securities market*" OR "market making" OR "market maker*" OR "limit order book*" OR "order book*" OR "algorithmic trading" OR "high-frequency trading" OR "high frequency trading" OR "electronic trading" OR "automated trading" OR "liquidity provi*" OR "dealer market*" OR "over-the-counter" OR "optimal execution" OR "market microstructure" OR "artificial stock market*" OR "price formation" OR "stylized facts" OR "stylised facts" OR "trading strateg*" OR "stock trading" ) AND PUBYEAR &gt; 2014 AND PUBYEAR &lt; 2025 AND DOCTYPE ( ar OR cp OR re ) AND LANGUAGE ( english ) AND NOT TITLE ( electricity OR energy OR "power market*" OR "power system*" OR "smart grid*" OR microgrid* )</code></pre>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Q1 collusion (Scopus v4)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>TITLE-ABS-KEY ( "multi-agent*" OR multiagent* OR "multi agent*" OR "agent-based" OR "agent based" OR "trading agent*" OR "learning agent*" OR "autonomous agent*" OR "artificial agent*" OR "cognitive agent*" OR "reinforcement learning" OR marl OR "q-learning" OR "deep q-network*" OR "policy gradient*" OR "actor-critic" OR "proximal policy optimi*" OR maddpg OR "multi-armed bandit*" OR "fictitious play" OR "self-play" ) AND TITLE-ABS-KEY ( "financial market*" OR "stock market*" OR "equity market*" OR "share market*" OR "securities market*" OR "market making" OR "market maker*" OR "limit order book*" OR "order book*" OR "algorithmic trading" OR "high-frequency trading" OR "high frequency trading" OR "electronic trading" OR "automated trading" OR "liquidity provi*" OR "dealer market*" OR "over-the-counter" OR "optimal execution" OR "market microstructure" OR "artificial stock market*" OR "price formation" OR "stylized facts" OR "stylised facts" OR "trading strateg*" OR "stock trading" ) AND TITLE-ABS-KEY ( collu* OR cartel* OR "supra-competitive" OR supracompetitive OR "anti-competitive" OR "market manipulation" OR "price manipulation" OR spoofing OR "emergent coordination" ) AND PUBYEAR &gt; 2014 AND PUBYEAR &lt; 2025 AND DOCTYPE ( ar OR cp OR re ) AND LANGUAGE ( english ) AND NOT TITLE ( electricity OR energy OR "power market*" OR "power system*" OR "smart grid*" OR microgrid* )</code></pre>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Q2 cognition (Scopus v5)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>TITLE-ABS-KEY ( "multi-agent*" OR multiagent* OR "multi agent*" OR "agent-based" OR "agent based" OR "trading agent*" OR "learning agent*" OR "autonomous agent*" OR "artificial agent*" OR "cognitive agent*" ) AND TITLE-ABS-KEY ( "financial market*" OR "stock market*" OR "equity market*" OR "share market*" OR "securities market*" OR "market making" OR "market maker*" OR "limit order book*" OR "order book*" OR "algorithmic trading" OR "high-frequency trading" OR "high frequency trading" OR "electronic trading" OR "automated trading" OR "liquidity provi*" OR "dealer market*" OR "over-the-counter" OR "optimal execution" OR "market microstructure" OR "artificial stock market*" OR "price formation" OR "stylized facts" OR "stylised facts" OR "trading strateg*" OR "stock trading" ) AND TITLE-ABS-KEY ( "theory of mind" OR mentali*ing OR "mental state*" OR "opponent model*" OR "belief model*" OR "recursive reasoning" OR "level-k" OR "cognitive hierarchy" OR trust OR reputation OR "cognitive architecture*" OR "bounded rationality" OR "behavio*ral finance" OR "behavio*ral bias*" ) AND PUBYEAR &gt; 2014 AND PUBYEAR &lt; 2025 AND DOCTYPE ( ar OR cp OR re ) AND LANGUAGE ( english ) AND NOT TITLE ( electricity OR energy OR "power market*" OR "power system*" OR "smart grid*" OR microgrid* )</code></pre>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Q0 in Web of Science (v6a)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre><code>(TS=("multi-agent*" OR multiagent* OR "multi agent*" OR "agent-based" OR "agent based" OR "trading agent*" OR "learning agent*" OR "autonomous agent*" OR "artificial agent*" OR "cognitive agent*") AND TS=("reinforcement learning" OR marl OR "q-learning" OR "deep q-network*" OR "policy gradient*" OR "actor-critic" OR "proximal policy optimi*" OR maddpg OR "multi-armed bandit*" OR "fictitious play" OR "self-play") AND TS=("financial market*" OR "stock market*" OR "equity market*" OR "share market*" OR "securities market*" OR "market making" OR "market maker*" OR "limit order book*" OR "order book*" OR "algorithmic trading" OR "high-frequency trading" OR "high frequency trading" OR "electronic trading" OR "automated trading" OR "liquidity provi*" OR "dealer market*" OR "over-the-counter" OR "optimal execution" OR "market microstructure" OR "artificial stock market*" OR "price formation" OR "stylized facts" OR "stylised facts" OR "trading strateg*" OR "stock trading") AND PY=(2015-2024) AND DT=(Article OR Proceedings Paper OR Review) AND LA=(English)) NOT TI=(electricity OR energy OR "power market*" OR "power system*" OR "smart grid*" OR microgrid*)</code></pre>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="screening-and-prisma-2020-flow" class="level2">
+<h2 class="anchored" data-anchor-id="screening-and-prisma-2020-flow">Screening and PRISMA 2020 flow</h2>
+<p>Scopus was the primary database: it covers the computer-science proceedings (AAMAS, ICAIF, IJCAI) and the finance journals, and its full CSV export is read directly by bibliometrix. Web of Science served as a cross-check of the facets and was not merged, so that every document passed the same screening. Titles and abstracts were screened against three inclusion rules (financial market; several interacting agents or one learning agent inside an agent-based market; agents that learn or reason about others) and three exclusion rules (E1 not a financial market, E2 single agent, E3 not about trading agents).</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div id="fig-prisma" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-prisma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../outputs/figures/fig_prisma.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: PRISMA 2020 flow diagram, drawn from outputs/tables/prisma_counts.csv."><img src="../outputs/figures/fig_prisma.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-prisma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: PRISMA 2020 flow diagram, drawn from <code>outputs/tables/prisma_counts.csv</code>.
+</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="cell">
+<div id="tbl-prisma" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prisma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: PRISMA 2020 counts, computed by <code>01_screen.py</code>.
+</figcaption>
+<div aria-describedby="tbl-prisma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 78%">
+<col style="width: 4%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stage</th>
+<th style="text-align: left;">Item</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">identification</td>
+<td style="text-align: left;">Records identified, Scopus Q0 (core)</td>
+<td style="text-align: right;">210</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">identification</td>
+<td style="text-align: left;">Records identified, Scopus Q1 (collusion)</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">identification</td>
+<td style="text-align: left;">Records identified, Scopus Q2 (cognition)</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">identification</td>
+<td style="text-align: left;">Records identified, Scopus total</td>
+<td style="text-align: right;">315</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">identification</td>
+<td style="text-align: left;">Records identified, Web of Science (cross-check only, not screened)</td>
+<td style="text-align: right;">221</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">identification</td>
+<td style="text-align: left;">Duplicate records removed (same Scopus EID in two queries)</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">screening</td>
+<td style="text-align: left;">Records screened (title and abstract, unique)</td>
+<td style="text-align: right;">303</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">screening</td>
+<td style="text-align: left;">Records excluded: E1 not a financial market</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">screening</td>
+<td style="text-align: left;">Records excluded: E2 single agent, no other agents modelled</td>
+<td style="text-align: right;">118</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">screening</td>
+<td style="text-align: left;">Records excluded: E3 not about trading agents</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">screening</td>
+<td style="text-align: left;">Records retained after screening (unique EID)</td>
+<td style="text-align: right;">141</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">screening</td>
+<td style="text-align: left;">Duplicates removed at import (same title, different EID)</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">included</td>
+<td style="text-align: left;">Documents included in the bibliometric analysis</td>
+<td style="text-align: right;">140</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-codes" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-codes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Screening codes and number of records per query (before removing duplicates between queries).
+</figcaption>
+<div aria-describedby="tbl-codes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 7%">
+<col style="width: 73%">
+<col style="width: 3%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 5%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Decision</th>
+<th style="text-align: left;">Definition</th>
+<th style="text-align: right;">Q0</th>
+<th style="text-align: right;">Q1</th>
+<th style="text-align: right;">Q2</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">K-BEH</td>
+<td style="text-align: left;">keep</td>
+<td style="text-align: left;">Agent-based market with behavioural / boundedly rational agents</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K-COG</td>
+<td style="text-align: left;">keep</td>
+<td style="text-align: left;">Cognitive modelling of traders or cognitive agent architecture</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">K-COL</td>
+<td style="text-align: left;">keep</td>
+<td style="text-align: left;">Collusion, manipulation or regulation of learning agents</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K-MAS</td>
+<td style="text-align: left;">keep</td>
+<td style="text-align: left;">Several cooperating learning agents in one trading/portfolio system</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">K-MM</td>
+<td style="text-align: left;">keep</td>
+<td style="text-align: left;">Multi-agent market making / execution</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K-NET</td>
+<td style="text-align: left;">keep</td>
+<td style="text-align: left;">Traders influencing each other via networks, imitation or trust</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">K-SIM</td>
+<td style="text-align: left;">keep</td>
+<td style="text-align: left;">Learning agents inside a simulated (agent-based) market</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K-ToM</td>
+<td style="text-align: left;">keep</td>
+<td style="text-align: left;">Agents model or reason about other traders (opponent modelling, strategic reasoning)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E1</td>
+<td style="text-align: left;">drop</td>
+<td style="text-align: left;">Not a financial market (energy, carbon, IoT, housing, water, consumption)</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E2</td>
+<td style="text-align: left;">drop</td>
+<td style="text-align: left;">Single trading agent on price data, no other agents modelled</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">112</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E2-MM</td>
+<td style="text-align: left;">drop</td>
+<td style="text-align: left;">Single-agent market making / execution (kept as background reference only)</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E3</td>
+<td style="text-align: left;">drop</td>
+<td style="text-align: left;">Not about trading agents (general AI, methodology, other domain, human-only study)</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">33</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The decision for every exported record, with its EID, DOI and the note for every resolved <em>unsure</em> record, is in <a href="https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/data/screening/screening_decisions.csv"><code>data/screening/screening_decisions.csv</code></a>.</p>
+<section id="prisma-s-checklist-reporting-of-the-search" class="level3">
+<h3 class="anchored" data-anchor-id="prisma-s-checklist-reporting-of-the-search">PRISMA-S checklist (reporting of the search)</h3>
+<div id="tbl-prismas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prismas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: PRISMA-S items (Rethlefsen et al., 2021) and where each is documented.
+</figcaption>
+<div aria-describedby="tbl-prismas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">PRISMA-S item</th>
+<th style="text-align: left;">Where it is reported</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Database name</td>
+<td style="text-align: left;">Scopus (Elsevier); Web of Science Core Collection (Clarivate)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Multi-database searching</td>
+<td style="text-align: left;">Scopus searched and screened; WoS used only to cross-check facets (<a href="#tbl-searchlog" class="quarto-xref">Table&nbsp;2</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Study registries</td>
+<td style="text-align: left;">not applicable</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Online resources and browsing</td>
+<td style="text-align: left;">not used</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Citation searching</td>
+<td style="text-align: left;">not used for retrieval; citations are analysed (co-citation, historiograph)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Contacts</td>
+<td style="text-align: left;">not applicable</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Other methods</td>
+<td style="text-align: left;">seed-paper recall test (<a href="#tbl-seeds" class="quarto-xref">Table&nbsp;3</a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Full search strategies</td>
+<td style="text-align: left;">exact queries in <code>data/search/queries/</code> and above</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">Limits and restrictions</td>
+<td style="text-align: left;">2015–2024; article, conference paper, review; English; title exclusion block E</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Search filters</td>
+<td style="text-align: left;">none (no published filter used)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">Prior work</td>
+<td style="text-align: left;">vocabularies ACM CCS, IEEE Thesaurus, STW, JEL</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Updates</td>
+<td style="text-align: left;">none; single search date</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">Dates of searches</td>
+<td style="text-align: left;">10 November 2026</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">Peer review</td>
+<td style="text-align: left;">queries checked by seed recall; screening decisions recorded for verification</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">Total records</td>
+<td style="text-align: left;">315 Scopus records (210 / 28 / 77); 221 WoS records</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">Deduplication</td>
+<td style="text-align: left;">by Scopus EID (12 records), then by normalised title at import (1 record)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="data-preparation-in-bibliometrix" class="level2">
+<h2 class="anchored" data-anchor-id="data-preparation-in-bibliometrix">Data preparation in bibliometrix</h2>
+<ul>
+<li><strong>Import.</strong> <code>convert2df()</code> reads the three kept exports; they are merged, and a <code>SETS</code> field records which queries found each document. Duplicates are removed by Scopus identifier and by normalised title.</li>
+<li><strong>Reference matching.</strong> <code>applyReferenceMatching(threshold = 0.9)</code> merges spelling variants of the same cited work (Gode and Sunder 1993 had 10, Fama 1970 had 11): 4,938 → <strong>4,132</strong> distinct cited works. Fragments shorter than 25 characters are removed.</li>
+<li><strong>Keyword thesaurus.</strong> 17 synonym groups (72 variants) in <a href="https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/config/thesaurus.csv"><code>config/thesaurus.csv</code></a> merge author-keyword spellings, for example <em>MARL</em> and <em>multiagent reinforcement learning</em> into <em>multi-agent reinforcement learning</em>. Generic terms (<em>commerce</em>, <em>investments</em>, …) are removed.</li>
+<li><strong>Seed.</strong> Community detection is randomised; every run uses <code>seed: 2026</code> from <code>config/params.yml</code>.</li>
+</ul>
+</section>
+<section id="analyses-chosen-and-why" class="level2">
+<h2 class="anchored" data-anchor-id="analyses-chosen-and-why">Analyses chosen and why</h2>
+<div id="tbl-analyses" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-analyses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Analyses used, with the bibliometrix function and the options kept.
+</figcaption>
+<div aria-describedby="tbl-analyses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Analysis (biblioshiny menu)</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Options kept</th>
+<th style="text-align: left;">Why it matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Three-field plot (Overview)</td>
+<td style="text-align: left;"><code>threeFieldsPlot</code></td>
+<td style="text-align: left;">cited references – authors – author keywords</td>
+<td style="text-align: left;">which groups build on which classics, and work on which topics</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Co-occurrence network (Conceptual)</td>
+<td style="text-align: left;"><code>biblioNetwork</code>, <code>networkPlot</code></td>
+<td style="text-align: left;">author keywords, 50 nodes, Louvain</td>
+<td style="text-align: left;">topic communities and the terms that bridge them (RQ1)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Thematic map (Conceptual)</td>
+<td style="text-align: left;"><code>thematicMap</code></td>
+<td style="text-align: left;">author keywords, min. frequency 3, Callon centrality and density</td>
+<td style="text-align: left;">motor, niche, basic and emerging/declining themes (RQ1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Thematic evolution (Conceptual)</td>
+<td style="text-align: left;"><code>thematicEvolution</code></td>
+<td style="text-align: left;">cuts 2020 and 2022, lineage strength</td>
+<td style="text-align: left;">follows the collusion and behavioural themes (RQ2)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Factorial analysis (Conceptual)</td>
+<td style="text-align: left;"><code>conceptualStructure</code></td>
+<td style="text-align: left;">MCA, min. degree 5</td>
+<td style="text-align: left;">confirms the term structure with a method independent of networks (RQ1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Trend topics</td>
+<td style="text-align: left;"><code>fieldByYear</code></td>
+<td style="text-align: left;">min. frequency 3</td>
+<td style="text-align: left;">dates each topic by its quartiles of use (RQ2)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RPYS</td>
+<td style="text-align: left;"><code>rpys</code></td>
+<td style="text-align: left;">references 1960–2015</td>
+<td style="text-align: left;">historical roots of the field (RQ3)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Co-citation network (Intellectual)</td>
+<td style="text-align: left;"><code>biblioNetwork</code></td>
+<td style="text-align: left;">40 references, 30 sources, Louvain</td>
+<td style="text-align: left;">schools of thought in the knowledge base (RQ3)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Historiograph (Intellectual)</td>
+<td style="text-align: left;"><code>histNetwork</code></td>
+<td style="text-align: left;">local citations ≥ 2</td>
+<td style="text-align: left;">citation lineage inside the corpus (RQ3, RQ5)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Coupling map (Clustering)</td>
+<td style="text-align: left;"><code>couplingMap</code></td>
+<td style="text-align: left;">documents coupled by references, local impact</td>
+<td style="text-align: left;">research fronts (RQ4, RQ5)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Collaboration network, world map (Social)</td>
+<td style="text-align: left;"><code>biblioNetwork</code></td>
+<td style="text-align: left;">50 authors, countries</td>
+<td style="text-align: left;">research groups and international links (RQ4)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="options-explored" class="level3">
+<h3 class="anchored" data-anchor-id="options-explored">Options explored</h3>
+<p>Each analysis was run with its main options varied before one setting was kept (script <a href="https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/scripts/R/06_options.R"><code>06_options.R</code></a>).</p>
+<div class="cell">
+<div id="tbl-options-net" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-options-net-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8: Network options (seed 2026). The normalisation changed no community and no modularity value, so only association strength is shown.
+</figcaption>
+<div aria-describedby="tbl-options-net-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Network</th>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Clustering</th>
+<th style="text-align: right;">Clusters</th>
+<th style="text-align: right;">Modularity</th>
+<th style="text-align: left;">Leading term of each cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">co-occurrence</td>
+<td style="text-align: left;">author keywords (DE)</td>
+<td style="text-align: left;">louvain</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.327</td>
+<td style="text-align: left;">agent-based model | reinforcement learning | multi-agent systems | market manipulation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">co-occurrence</td>
+<td style="text-align: left;">Keywords Plus (ID)</td>
+<td style="text-align: left;">louvain</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.098</td>
+<td style="text-align: left;">financial markets | reinforcement learning | electronic trading</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">co-occurrence</td>
+<td style="text-align: left;">author keywords (DE)</td>
+<td style="text-align: left;">walktrap</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.302</td>
+<td style="text-align: left;">agent-based model | deep reinforcement learning | reinforcement learning | herding behavior</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">co-occurrence</td>
+<td style="text-align: left;">Keywords Plus (ID)</td>
+<td style="text-align: left;">walktrap</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.070</td>
+<td style="text-align: left;">financial markets | reinforcement learnings</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">co-occurrence</td>
+<td style="text-align: left;">author keywords (DE)</td>
+<td style="text-align: left;">leiden</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.322</td>
+<td style="text-align: left;">agent-based model | reinforcement learning | multi-agent systems</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">co-occurrence</td>
+<td style="text-align: left;">Keywords Plus (ID)</td>
+<td style="text-align: left;">leiden</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">financial markets</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">co-citation refs</td>
+<td style="text-align: left;">CR</td>
+<td style="text-align: left;">louvain</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.199</td>
+<td style="text-align: left;">fama e.f. 1970 | levy m. 1994-1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">co-citation refs</td>
+<td style="text-align: left;">CR</td>
+<td style="text-align: left;">walktrap</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.117</td>
+<td style="text-align: left;">deng y. 2017 | fama e.f. 1970 | lux t. 1995-1 | levy m. 1994-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-options-te" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-options-te-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9: Time slices tried for the thematic evolution.
+</figcaption>
+<div aria-describedby="tbl-options-te-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cut years</th>
+<th style="text-align: left;">Documents per period</th>
+<th style="text-align: left;">Themes per period</th>
+<th style="text-align: right;">Links</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2020,2022</td>
+<td style="text-align: left;">52/37/51</td>
+<td style="text-align: left;">4/5/4</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2019,2022</td>
+<td style="text-align: left;">40/49/51</td>
+<td style="text-align: left;">4/7/6</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2021</td>
+<td style="text-align: left;">69/71</td>
+<td style="text-align: left;">9/6</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-options-tm" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-options-tm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10: Thematic map on author keywords (DE) and on Keywords Plus (ID).
+</figcaption>
+<div aria-describedby="tbl-options-tm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 2%">
+<col style="width: 5%">
+<col style="width: 2%">
+<col style="width: 89%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: right;">Min. frequency</th>
+<th style="text-align: right;">Themes</th>
+<th style="text-align: left;">Theme names</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">DE</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">agent-based model | reinforcement learning | behavioral finance | deep reinforcement learning | bounded rationality | market microstructure | artificial stock market | heterogeneous agent model</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DE</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">agent-based model | reinforcement learning | behavioral finance | deep reinforcement learning | bounded rationality | market microstructure | artificial stock market | heterogeneous agent model</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ID</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">financial markets | autonomous agents | deep reinforcement learning | decision making | trading strategies | financial data processing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ID</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">financial markets | autonomous agents | deep reinforcement learning | decision making | trading strategies | financial data processing</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Author keywords were kept everywhere: Keywords Plus produced generic indexing terms (<em>decision making</em>, <em>financial data processing</em>) and almost no community structure. Louvain gave the highest modularity. The 2020/2022 cuts give balanced periods and stable themes.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/sh-js98\.github\.io\/marl-markets-bibliometrics\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Shirin Jedarisefidgari · MSc AI &amp; Distributed Computing, West University of Timișoara · 2026</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/site/methodology.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/sh-js98/marl-markets-bibliometrics/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a> and <a href="https://www.bibliometrix.org">bibliometrix</a></p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,200 @@
+---
+title: "Methodology"
+description: "Vocabulary, queries, databases, screening (PRISMA 2020), data preparation and the analyses chosen."
+---
+
+```{r}
+source("site/_setup.R")
+```
+
+The investigation follows the Search → Appraisal → Analysis → Synthesis cycle on which biblioshiny is
+organised (Aria & Cuccurullo, 2017), with a final *Selection* step that turns the maps into a reading list.
+
+![Workflow. The dashed arrow is the feedback loop: a cluster that reveals a missing term sends the search back for a new version.](../outputs/figures/tikz_workflow.png){#fig-workflow}
+
+## Search
+
+### Vocabulary and concept blocks
+
+Search terms come from controlled vocabularies: **ACM CCS 2012** (Multi-agent systems; Agent/discrete models;
+Multi-agent reinforcement learning; Reasoning about belief and knowledge), the **IEEE Thesaurus** (Multi-agent
+systems; Reinforcement learning; Stock markets), the **STW Thesaurus for Economics** (Stock market; Electronic
+trading; Restraints of competition) and the **JEL codes** C63, C73, D43, D83, D91, G14, G17 and L13.
+They were completed with synonyms taken from the keywords of six seed papers.
+
+| Block | Concept | Main terms |
+|:---|:---|:---|
+| A | Agents | multi-agent\*, agent-based, trading agent\*, learning agent\*, cognitive agent\* |
+| B | Learning | reinforcement learning, MARL, Q-learning, policy gradient\*, actor-critic, multi-armed bandit\*, fictitious play |
+| C | Market | financial / stock market\*, market making, limit order book\*, algorithmic / high-frequency trading, liquidity provi\*, dealer market\*, market microstructure |
+| D1 | Collusion | collu\*, cartel\*, supra-competitive, market / price manipulation, spoofing |
+| D2 | Cognition | theory of mind, opponent model\*, belief model\*, recursive reasoning, level-k, trust, reputation, bounded rationality, behavio\*ral finance |
+| E | Exclusion (title) | electricity, energy, power market\*, power system\*, smart grid\*, microgrid\* |
+
+: Concept blocks. Terms are joined with OR inside a block and blocks with AND. {#tbl-blocks}
+
+**Q0 core** = A ∧ B ∧ C ∧ ¬E · **Q1 collusion** = (A ∨ B) ∧ C ∧ D1 ∧ ¬E · **Q2 cognition** = A ∧ C ∧ D2 ∧ ¬E
+
+### Search log and reference values
+
+```{r}
+#| label: tbl-searchlog
+#| tbl-cap: "Search log. All searches on 10 November 2026, limited to 2015–2024, articles, conference papers and reviews, English. These counts are the reference values for anyone repeating the search."
+sl <- read.csv("data/search/search_log.csv", check.names = FALSE)
+names(sl) <- c("Version", "Database", "Query", "Date", "Records", "Seeds found", "Decision")
+kable(sl, format.args = list(big.mark = ","))
+```
+
+```{r}
+#| label: tbl-seeds
+#| tbl-cap: "Seed papers used to test the recall of the queries."
+sp <- read.csv("data/search/seed_papers.csv", check.names = FALSE)
+kable(sp[, c("authors", "year", "title", "venue", "expected_in", "found")],
+      col.names = c("Authors", "Year", "Title", "Venue", "Expected in", "Found"))
+```
+
+### Exact queries
+
+Every version is stored as a text file in [`data/search/queries/`](https://github.com/sh-js98/marl-markets-bibliometrics/tree/main/data/search/queries), ready to paste into
+Scopus *Advanced document search* or Web of Science *Advanced Search*.
+
+```{r}
+#| results: asis
+qs <- c("Q0 core (Scopus v3)" = "scopus_v3_Q0_core.txt", "Q1 collusion (Scopus v4)" = "scopus_v4_Q1_collusion.txt",
+        "Q2 cognition (Scopus v5)" = "scopus_v5_Q2_cognition.txt", "Q0 in Web of Science (v6a)" = "wos_v6a_Q0.txt")
+for (n in names(qs)) {
+  q <- paste(readLines(file.path("data/search/queries", qs[[n]]), warn = FALSE), collapse = "\n")
+  cat("\n::: {.callout-note collapse=\"", ifelse(n == names(qs)[1], "false", "true"), "\" appearance=\"simple\"}\n## ", n, "\n\n```\n", q, "\n```\n:::\n", sep = "")
+}
+```
+
+## Screening and PRISMA 2020 flow
+
+Scopus was the primary database: it covers the computer-science proceedings (AAMAS, ICAIF, IJCAI) and the
+finance journals, and its full CSV export is read directly by bibliometrix. Web of Science served as a
+cross-check of the facets and was not merged, so that every document passed the same screening. Titles and
+abstracts were screened against three inclusion rules (financial market; several interacting agents or one
+learning agent inside an agent-based market; agents that learn or reason about others) and three exclusion
+rules (E1 not a financial market, E2 single agent, E3 not about trading agents).
+
+::: {.columns}
+::: {.column width="48%"}
+![PRISMA 2020 flow diagram, drawn from `outputs/tables/prisma_counts.csv`.](../outputs/figures/fig_prisma.png){#fig-prisma}
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+```{r}
+#| label: tbl-prisma
+#| tbl-cap: "PRISMA 2020 counts, computed by `01_screen.py`."
+p <- tab("prisma_counts.csv")
+kable(p[, c("stage", "item", "n")], col.names = c("Stage", "Item", "n"))
+```
+:::
+:::
+
+```{r}
+#| label: tbl-codes
+#| tbl-cap: "Screening codes and number of records per query (before removing duplicates between queries)."
+cb <- read.csv("data/screening/codebook.csv")
+bc <- tab("screening_by_code.csv")
+m <- merge(cb, bc, by = "code", all.x = TRUE)
+m <- m[order(m$decision != "keep", m$code), ]
+m$Total <- rowSums(m[, c("Q0", "Q1", "Q2")])
+kable(m[!is.na(m$Q0), c("code", "decision", "definition", "Q0", "Q1", "Q2", "Total")], row.names = FALSE,
+      col.names = c("Code", "Decision", "Definition", "Q0", "Q1", "Q2", "Total"))
+```
+
+The decision for every exported record, with its EID, DOI and the note for every resolved *unsure* record, is in
+[`data/screening/screening_decisions.csv`](https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/data/screening/screening_decisions.csv).
+
+### PRISMA-S checklist (reporting of the search)
+
+| # | PRISMA-S item | Where it is reported |
+|:---|:---|:---|
+| 1 | Database name | Scopus (Elsevier); Web of Science Core Collection (Clarivate) |
+| 2 | Multi-database searching | Scopus searched and screened; WoS used only to cross-check facets (@tbl-searchlog) |
+| 3 | Study registries | not applicable |
+| 4 | Online resources and browsing | not used |
+| 5 | Citation searching | not used for retrieval; citations are analysed (co-citation, historiograph) |
+| 6 | Contacts | not applicable |
+| 7 | Other methods | seed-paper recall test (@tbl-seeds) |
+| 8 | Full search strategies | exact queries in `data/search/queries/` and above |
+| 9 | Limits and restrictions | 2015–2024; article, conference paper, review; English; title exclusion block E |
+| 10 | Search filters | none (no published filter used) |
+| 11 | Prior work | vocabularies ACM CCS, IEEE Thesaurus, STW, JEL |
+| 12 | Updates | none; single search date |
+| 13 | Dates of searches | 10 November 2026 |
+| 14 | Peer review | queries checked by seed recall; screening decisions recorded for verification |
+| 15 | Total records | 315 Scopus records (210 / 28 / 77); 221 WoS records |
+| 16 | Deduplication | by Scopus EID (12 records), then by normalised title at import (1 record) |
+
+: PRISMA-S items (Rethlefsen et al., 2021) and where each is documented. {#tbl-prismas}
+
+## Data preparation in bibliometrix
+
+```{r}
+rm_ <- tab("reference_matching.csv")
+th <- read.csv("config/thesaurus.csv")
+```
+
+* **Import.** `convert2df()` reads the three kept exports; they are merged, and a `SETS` field records which
+  queries found each document. Duplicates are removed by Scopus identifier and by normalised title.
+* **Reference matching.** `applyReferenceMatching(threshold = 0.9)` merges spelling variants of the same cited
+  work (Gode and Sunder 1993 had 10, Fama 1970 had 11): `r fmt(rm_$distinct_references[1])` →
+  **`r fmt(rm_$distinct_references[2])`** distinct cited works. Fragments shorter than 25 characters are removed.
+* **Keyword thesaurus.** `r length(unique(th$canonical))` synonym groups (`r nrow(th)` variants) in
+  [`config/thesaurus.csv`](https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/config/thesaurus.csv) merge
+  author-keyword spellings, for example *MARL* and *multiagent reinforcement learning* into
+  *multi-agent reinforcement learning*. Generic terms (*commerce*, *investments*, ...) are removed.
+* **Seed.** Community detection is randomised; every run uses `seed: 2026` from `config/params.yml`.
+
+## Analyses chosen and why
+
+| Analysis (biblioshiny menu) | Function | Options kept | Why it matters here |
+|:---|:---|:---|:---|
+| Three-field plot (Overview) | `threeFieldsPlot` | cited references – authors – author keywords | which groups build on which classics, and work on which topics |
+| Co-occurrence network (Conceptual) | `biblioNetwork`, `networkPlot` | author keywords, 50 nodes, Louvain | topic communities and the terms that bridge them (RQ1) |
+| Thematic map (Conceptual) | `thematicMap` | author keywords, min. frequency 3, Callon centrality and density | motor, niche, basic and emerging/declining themes (RQ1) |
+| Thematic evolution (Conceptual) | `thematicEvolution` | cuts 2020 and 2022, lineage strength | follows the collusion and behavioural themes (RQ2) |
+| Factorial analysis (Conceptual) | `conceptualStructure` | MCA, min. degree 5 | confirms the term structure with a method independent of networks (RQ1) |
+| Trend topics | `fieldByYear` | min. frequency 3 | dates each topic by its quartiles of use (RQ2) |
+| RPYS | `rpys` | references 1960–2015 | historical roots of the field (RQ3) |
+| Co-citation network (Intellectual) | `biblioNetwork` | 40 references, 30 sources, Louvain | schools of thought in the knowledge base (RQ3) |
+| Historiograph (Intellectual) | `histNetwork` | local citations ≥ 2 | citation lineage inside the corpus (RQ3, RQ5) |
+| Coupling map (Clustering) | `couplingMap` | documents coupled by references, local impact | research fronts (RQ4, RQ5) |
+| Collaboration network, world map (Social) | `biblioNetwork` | 50 authors, countries | research groups and international links (RQ4) |
+
+: Analyses used, with the bibliometrix function and the options kept. {#tbl-analyses}
+
+### Options explored
+
+Each analysis was run with its main options varied before one setting was kept
+(script [`06_options.R`](https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/scripts/R/06_options.R)).
+
+```{r}
+#| label: tbl-options-net
+#| tbl-cap: "Network options (seed 2026). The normalisation changed no community and no modularity value, so only association strength is shown."
+o <- tab("options_networks.csv")
+o <- o[o$normalize == "association", c("analysis", "field", "cluster", "k", "modularity", "leaders")]
+o$field <- sub("author_keywords", "author keywords (DE)", sub("^keywords$", "Keywords Plus (ID)", o$field))
+kable(o, row.names = FALSE, col.names = c("Network", "Field", "Clustering", "Clusters", "Modularity", "Leading term of each cluster"))
+```
+
+```{r}
+#| label: tbl-options-te
+#| tbl-cap: "Time slices tried for the thematic evolution."
+te <- tab("options_thematic_evolution.csv")
+kable(te, col.names = c("Cut years", "Documents per period", "Themes per period", "Links"))
+```
+
+```{r}
+#| label: tbl-options-tm
+#| tbl-cap: "Thematic map on author keywords (DE) and on Keywords Plus (ID)."
+tm <- tab("options_thematic_map.csv")
+kable(tm, col.names = c("Field", "Min. frequency", "Themes", "Theme names"))
+```
+
+Author keywords were kept everywhere: Keywords Plus produced generic indexing terms (*decision making*,
+*financial data processing*) and almost no community structure. Louvain gave the highest modularity. The
+2020/2022 cuts give balanced periods and stable themes.

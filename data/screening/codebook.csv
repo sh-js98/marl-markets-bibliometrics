@@ -1,0 +1,14 @@
+code,decision,definition
+K-SIM,keep,Learning agents inside a simulated (agent-based) market
+K-MM,keep,Multi-agent market making / execution
+K-MAS,keep,Several cooperating learning agents in one trading/portfolio system
+K-COL,keep,"Collusion, manipulation or regulation of learning agents"
+K-BEH,keep,Agent-based market with behavioural / boundedly rational agents
+K-NET,keep,"Traders influencing each other via networks, imitation or trust"
+K-ToM,keep,"Agents model or reason about other traders (opponent modelling, strategic reasoning)"
+K-COG,keep,Cognitive modelling of traders or cognitive agent architecture
+U,unsure,Unsure at first pass; resolved in a second pass (rule: keep if related to MARL or cognitive financial agents)
+E1,drop,"Not a financial market (energy, carbon, IoT, housing, water, consumption)"
+E2,drop,"Single trading agent on price data, no other agents modelled"
+E2-MM,drop,Single-agent market making / execution (kept as background reference only)
+E3,drop,"Not about trading agents (general AI, methodology, other domain, human-only study)"

@@ -1,0 +1,6 @@
+"network","nodes","edges","communities","modularity"
+"cooc",50,187,4,0.327
+"cocit_refs",40,478,2,0.199
+"cocit_sources",30,404,2,0.012
+"collab_authors",47,122,8,0.778
+"collab_countries",30,25,15,0.517

@@ -1,0 +1,14 @@
+"name","group","label","slice","color","id","sum","freq"
+"agent-based model","2015-2020","agent-based model--2015-2020","1","#E41A1C80",0,0.5,41
+"behavioral finance","2015-2020","behavioral finance--2015-2020","1","#FF7F0080",1,0.0909090909090909,15
+"reinforcement learning","2015-2020","reinforcement learning--2015-2020","1","#377EB880",2,0.318181818181818,12
+"spoofing","2015-2020","spoofing--2015-2020","1","#4DAF4A80",3,0.0909090909090909,3
+"agent-based model","2021-2022","agent-based model--2021-2022","2","#E41A1C80",4,0.323529411764706,16
+"algorithmic trading","2021-2022","algorithmic trading--2021-2022","2","#A6562880",5,0.117647058823529,8
+"deep reinforcement learning","2021-2022","deep reinforcement learning--2021-2022","2","#984EA380",6,0.147058823529412,13
+"multi-agent systems","2021-2022","multi-agent systems--2021-2022","2","#F781BF80",7,0.352941176470588,28
+"spoofing","2021-2022","spoofing--2021-2022","2","#4DAF4A80",8,0.0588235294117647,2
+"agent-based model","2023-2024","agent-based model--2023-2024","3","#E41A1C80",9,0.32258064516129,18
+"deep reinforcement learning","2023-2024","deep reinforcement learning--2023-2024","3","#984EA380",10,0.225806451612903,25
+"multi-agent reinforcement learning","2023-2024","multi-agent reinforcement learning--2023-2024","3","#66C2A580",11,0.0645161290322581,13
+"reinforcement learning","2023-2024","reinforcement learning--2023-2024","3","#377EB880",12,0.387096774193548,27

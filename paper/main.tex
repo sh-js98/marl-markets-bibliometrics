@@ -1,0 +1,408 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{../outputs/figures/}}  % figures produced by scripts/python/08_figures.py and scripts/R/07_worldmap.R
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.misc}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{combelow}
+\usepackage{listings}
+
+\input{tikz/plot-style}
+
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible, keepspaces=true, frame=single, rulecolor=\color{cGrid}, aboveskip=3pt, belowskip=3pt, postbreak=\mbox{$\hookrightarrow$\ }}
+
+\newcommand{\bmx}{\textit{bibliometrix}}
+\newcommand{\bsh}{\textit{biblioshiny}}
+
+\renewcommand{\topfraction}{0.95}\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}\setcounter{totalnumber}{5}
+\begin{document}
+
+\title{Learning, Colluding and Thinking Agents in Financial Markets: \\ A Science-Mapping Study of the Literature, 2015--2024}
+
+\author{\IEEEauthorblockN{Shirin Jedarisefidgari}
+\IEEEauthorblockA{\textit{MSc in Artificial Intelligence and Distributed Computing} \\
+\textit{West University of Timi\textcommabelow{s}oara}\\
+Timi\textcommabelow{s}oara, Romania}}
+
+\maketitle
+
+\begin{abstract}
+Learning trading agents now populate real and simulated markets, and two questions follow: can such agents learn to collude or manipulate without being told to, and does giving them cognitive abilities, such as a Theory of Mind (ToM) or trust, change that outcome? Before working on these questions, this paper maps the literature around them. A Scopus corpus of 140 screened documents (2015--2024), built from one core query on multi-agent and reinforcement-learning (RL) markets and two niche queries on collusion and on cognitive agents, is analysed with \bmx{} 5.5.0. The study goes beyond the counts of a first, quantitative phase and uses the \emph{Synthesis} tools of \bsh{}: keyword co-occurrence, thematic maps and thematic evolution, factorial analysis, reference publication year spectroscopy, co-citation, historiography, bibliographic coupling and collaboration networks. The field has two traditions, a behavioural agent-based one and a learning-agent one, linked mainly through the concept ``agent-based model''. Collusion and manipulation form a dense but peripheral niche driven by a few groups, and behavioural themes have faded since 2020 without passing into the learning-agent research front. No document combines ToM or trust with learning trading agents. The analysis ends with a ranked set of documents, cited works and venues that will form the reading base of the next research step.
+\end{abstract}
+
+\begin{IEEEkeywords}
+bibliometrix, science mapping, multi-agent reinforcement learning, agent-based computational finance, algorithmic collusion, Theory of Mind
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Most orders on modern exchanges are sent by algorithms, and a growing share of these algorithms learn from experience instead of following fixed rules. Agent-based computational finance has studied markets populated by interacting, boundedly rational traders for three decades \cite{lebaron2006acf,dieci2018ham}. Its classic models reproduce the stylised facts of returns, such as fat tails and volatility clustering \cite{cont2001empirical,lux1999scaling}, from simple behavioural rules \cite{brock1998heterogeneous}. Reinforcement learning, after its deep-learning breakthrough \cite{mnih2015human}, has entered the same space \cite{hambly2023recent}. Markets can now be simulated with populations of learning agents \cite{lussange2021modelling,karpe2020marl,amrouni2021abides}, and trading, market making and execution policies are learned in such simulators.
+
+This combination creates problems that neither tradition addresses alone. First, learning agents that interact repeatedly can reach outcomes that nobody programmed. In pricing games, simple Q-learning agents learn supra-competitive prices without communicating \cite{calvano2020collusion}. In dealer markets, RL market makers can learn to keep spreads above the competitive level \cite{cont2024dynamics,cartea2022ai}. Agents can also learn manipulative strategies such as spoofing \cite{wang2017spoofing,shearer2023manipulate}. Second, the learning agents in these studies are cognitively thin. They react to prices and order flow, but they do not model the beliefs or intentions of the other traders, an ability known as Theory of Mind \cite{premack1978tom,rabinowitz2018machine}, and they do not decide whom to trust. Whether such abilities make collusion more or less likely is, as far as this study can tell, an open question. It matters for market regulators, who must decide whether algorithmic collusion without intent is possible. It also matters for AI safety, where emergent coordination between autonomous agents is a known risk.
+
+This paper is the second phase of a bibliographic investigation. The first phase built and validated the search, screened the records and reported the quantitative profile of the field: volume, growth, citations, the most productive authors, institutions, countries and venues. This phase studies the \emph{structure} of the same corpus. It asks how the topics, the cited knowledge and the research groups relate to each other, and uses the answers to choose the most relevant sources for the next step, a focused literature review. The guiding research questions are:
+
+\begin{itemize}
+\item \textbf{RQ1 (conceptual structure).} Which themes organise the field, and which of them are central, specialised, basic or marginal?
+\item \textbf{RQ2 (evolution).} How have the themes changed between 2015 and 2024? In particular, where do the collusion and cognitive-agent themes come from, and where are they going?
+\item \textbf{RQ3 (intellectual structure).} On which earlier works does the field build, and do these works form distinct schools of thought?
+\item \textbf{RQ4 (research fronts and social structure).} Which groups of current documents share a knowledge base, which research groups produce them, and how do the groups and countries collaborate?
+\item \textbf{RQ5 (selection).} Which documents, cited works and venues should form the reading base for the next research step?
+\end{itemize}
+
+The rest of the paper is organised as follows. Section~\ref{sec:method} describes the search, the corpus, the preparation of the data and the analyses chosen. Section~\ref{sec:results} reports and interprets the results. Section~\ref{sec:similar} positions the study among similar work, and Section~\ref{sec:conclusion} summarises the answers and the next step.
+
+%=====================================================================
+\section{Methodology}\label{sec:method}
+%=====================================================================
+
+\subsection{Overall workflow}
+
+The investigation follows the Search--Appraisal--Analysis--Synthesis cycle on which \bsh{}, the web interface of \bmx{} \cite{aria2017bibliometrix}, is organised, and the general guidelines of Donthu et al.\ \cite{donthu2021bibliometric}. Fig.~\ref{fig:workflow} shows the workflow. Search and appraisal were done in the first phase and are summarised here. The analysis phase produced the quantitative indicators, and this paper reports the synthesis phase. A final selection step turns the synthesis into a reading list. The dashed arrow marks the feedback loop: results of the synthesis, such as a keyword that defines a cluster but was missing from the query, would send the search back for a new version.
+
+\begin{figure*}[t]
+\centering
+\input{tikz/workflow}
+\caption{Workflow of the investigation. Stages 1--2 and the quantitative part of stage 4 belong to the first phase; this paper reports stages 3, 5 and 6.}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{Keywords, thesaurus and queries}
+
+The search terms come from controlled vocabularies rather than ad-hoc words. ACM CCS 2012 supplied the computing concepts (\emph{Multi-agent systems}, \emph{Agent/discrete models}, \emph{Multi-agent reinforcement learning}, \emph{Reasoning about belief and knowledge}). The IEEE Thesaurus supplied engineering descriptors (\emph{Multi-agent systems}, \emph{Reinforcement learning}, \emph{Stock markets}). The STW Thesaurus for Economics (\emph{Stock market}, \emph{Electronic trading}, \emph{Restraints of competition}) and the JEL codes (C63, C73, D43, D83, D91, G14, G17, L13) covered the finance side. The terms were grouped into five concept blocks, summarised in Table~\ref{tab:blocks}. Inside a block terms are joined with OR, and blocks are joined with AND.
+
+\begin{table}[t]
+\caption{Concept blocks and the three queries}
+\label{tab:blocks}
+\centering\scriptsize
+\begin{tabularx}{\columnwidth}{@{}l X@{}}
+\toprule
+Block & Main terms (synonyms and narrower terms in the keyword matrix) \\
+\midrule
+A Agents & multi-agent*, agent-based, trading agent*, learning agent*, cognitive agent* \\
+B Learning & reinforcement learning, MARL, Q-learning, policy gradient*, actor-critic, multi-armed bandit*, fictitious play \\
+C Market & financial/stock market*, market making, limit order book*, algorithmic/high-frequency trading, liquidity provi*, dealer market*, market microstructure \\
+D1 Collusion & collu*, cartel*, supra-competitive, market/price manipulation, spoofing \\
+D2 Cognition & theory of mind, opponent model*, belief model*, recursive reasoning, level-k, trust, reputation, bounded rationality, behavio*ral finance \\
+E Exclusion & electricity, energy, power market*, smart grid* (titles only) \\
+\midrule
+\multicolumn{2}{@{}l}{Q0 core $=$ A $\wedge$ B $\wedge$ C $\wedge \neg$E \quad Q1 collusion $=$ (A $\vee$ B) $\wedge$ C $\wedge$ D1 $\wedge \neg$E} \\
+\multicolumn{2}{@{}l}{Q2 cognition $=$ A $\wedge$ C $\wedge$ D2 $\wedge \neg$E} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The core query Q0 defines the field of learning agents in financial markets. The two niche queries measure the size and position of the collusion and cognition themes: Q1 relaxes the agent and learning blocks into one, and Q2 drops the learning block, because cognitive and behavioural trading agents are often not RL-based. The Scopus form of Q0, as run on 10 November 2026, is:
+
+\begin{lstlisting}
+TITLE-ABS-KEY("multi-agent*" OR multiagent* OR "agent-based" OR "trading agent*" OR "learning agent*" OR ...) AND TITLE-ABS-KEY("reinforcement learning" OR marl OR "q-learning" OR "actor-critic" OR ...) AND TITLE-ABS-KEY("financial market*" OR "market making" OR "limit order book*" OR "algorithmic trading" OR "liquidity provi*" OR ...) AND PUBYEAR > 2014 AND PUBYEAR < 2025 AND DOCTYPE(ar OR cp OR re) AND LANGUAGE(english) AND NOT TITLE(electricity OR energy OR "power market*" OR ...)
+\end{lstlisting}
+
+The query was validated against six seed papers known to be relevant: it retrieved all six, and Q1 retrieved both collusion seeds.
+
+\subsection{Databases, screening and export}
+
+Scopus was the primary database because it covers both the computer-science proceedings (AAMAS, ICAIF, IJCAI) and the finance journals of the field, and because its full CSV export is read directly by \bmx{}. Web of Science returned 130, 24 and 67 records for the three queries and served as a cross-check of the facets. It was not merged, so that every record in the dataset passed the same screening. The three Scopus searches returned 210, 28 and 77 records. Titles and abstracts were screened against three inclusion rules (a financial market; several interacting agents, or one learning agent inside an agent-based market; agents that learn or reason about others) and three exclusion rules (other markets, single-agent trading bots, metaphorical use of ``market'' or ``agent''). The screening kept 76, 22 and 49 records; after merging the three sets and removing duplicates, the corpus has \textbf{140 unique documents}. Of these, 71 come only from Q0, 16 only from Q1, 47 only from Q2, and 6 from two sets. The records were exported as CSV with all fields, including cited references, which the co-citation, coupling and historiograph analyses need. Fig.~\ref{fig:prisma} summarises the record flow in the PRISMA 2020 format.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig_prisma.pdf}
+\caption{PRISMA 2020 flow diagram of the record selection (numbers computed by \texttt{01\_screen.py} from the screening decisions).}
+\label{fig:prisma}
+\end{figure}
+
+\subsection{Data preparation in bibliometrix}
+
+The analysis used \bmx{} 5.5.0 in R 4.3.3, built from the CRAN sources. The three exports were converted with \texttt{convert2df}, merged, and de-duplicated on the Scopus identifier and the normalised title. Two cleaning steps were essential for a qualitative analysis.
+
+\textit{Reference matching.} The same cited work appears in many spellings: Gode and Sunder (1993) had 10 variants and Fama (1970) had 11. Without matching, co-citation counts are split across variants. \texttt{applyReferenceMatching} (similarity threshold 0.9) reduced 4{,}938 distinct reference strings to 4{,}132 works, and fragments shorter than 25 characters (broken references such as ``ENERGY, (2015)'') were removed.
+
+\textit{Keyword thesaurus.} Author keywords were merged through 17 synonym groups (for example, MARL, multiagent reinforcement learning and multi-agent deep reinforcement learning become \emph{multi-agent reinforcement learning}; seven spellings of agent-based model become one term). Generic terms such as \emph{commerce} and \emph{investments} were removed. Community detection is randomised, so the seed was fixed (2026) to make every map reproducible.
+
+\subsection{Analyses chosen and options explored}
+
+Table~\ref{tab:analyses} lists the analyses retained and why each one matters for this research direction. Most belong to the \emph{Synthesis} menu of \bsh{}: conceptual structure (network and factorial approaches), intellectual structure and social structure. Two items from the \emph{Analysis} menu complete it: the three-field plot and reference publication year spectroscopy (RPYS).
+
+\begin{table*}[t]
+\caption{Analyses used in this study, the \bmx{} function behind each, the options kept, and their purpose for the research direction}
+\label{tab:analyses}
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.6cm} X@{}}
+\toprule
+Analysis (\bsh{} menu) & Function & Unit and options kept & Why it matters here \\
+\midrule
+Three-field plot (Overview) & \texttt{threeFieldsPlot} & cited references -- authors -- author keywords & shows which groups build on which classics and work on which topics \\
+Co-occurrence network (Conceptual) & \texttt{biblioNetwork}, \texttt{networkPlot} & author keywords, 50 nodes, Louvain & finds the topic communities and the terms that bridge them (RQ1) \\
+Thematic map (Conceptual) & \texttt{thematicMap} & author keywords, min.\ frequency 3, Callon centrality and density \cite{callon1991coword,cobo2011evolution} & places each theme as motor, niche, basic or emerging/declining (RQ1) \\
+Thematic evolution (Conceptual) & \texttt{thematicEvolution} & cuts 2020 and 2022, lineage strength \cite{aria2026thematic} & follows the collusion and behavioural themes across periods (RQ2) \\
+Factorial analysis (Conceptual) & \texttt{conceptualStructure} & MCA on author keywords, min.\ degree 5 & confirms the term structure with a method independent of networks (RQ1) \\
+Trend topics (Words) & \texttt{fieldByYear} & author keywords, min.\ frequency 3 & dates each topic by its quartiles of use (RQ2) \\
+RPYS (Cited references) & \texttt{rpys} & references 1960--2015, deviation from the 5-year median \cite{marx2014rpys} & finds the historical roots of the field (RQ3) \\
+Co-citation network (Intellectual) & \texttt{biblioNetwork} & cited references (40 nodes) and cited sources (30), Louvain \cite{small1973cocitation} & reveals the schools of thought in the knowledge base (RQ3) \\
+Historiograph (Intellectual) & \texttt{histNetwork} & documents with local citations $\geq 2$ \cite{garfield2004historiographic} & shows the citation lineage inside the corpus (RQ3, RQ5) \\
+Coupling map (Clustering) & \texttt{couplingMap} & documents coupled by references, local impact \cite{kessler1963coupling} & groups current papers into research fronts (RQ4, RQ5) \\
+Collaboration network, world map (Social) & \texttt{biblioNetwork} & authors (50 nodes), countries & identifies the research groups and international links (RQ4) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Each analysis was run with its main options varied before one setting was kept, and Table~\ref{tab:options} reports the comparison for the networks. Three findings guided the choices. First, author keywords (DE) gave four well-separated communities (modularity 0.327), whereas Scopus Keywords Plus (ID) gave two or three generic ones (\emph{financial markets}, \emph{electronic trading}; modularity at most 0.098). The thematic map on ID was similarly dominated by indexing terms such as \emph{decision making} and \emph{financial data processing}, so DE was kept everywhere. Second, in this version of \bmx{} the normalisation (association strength \cite{vaneck2009normalize}, Salton, inclusion or Jaccard) changes only the layout: all four produced identical communities and modularity. Association strength was kept because it corrects for term frequency. Third, Louvain \cite{blondel2008louvain} gave the highest modularity for keywords and for co-cited references. Walktrap split the co-citation base into four less separated groups, and Leiden merged two keyword communities. For thematic evolution, cuts at 2020 and 2022 give balanced periods of 52, 37 and 51 documents. Cuts at 2019 and 2022 gave a smaller first period (40 documents) and seven fragmented themes in the middle one, and a single cut at 2021 hid the post-2022 change (Table~\ref{tab:options} and \nolinkurl{outputs/tables/options_thematic_evolution.csv} in the repository).
+
+\begin{table}[t]
+\caption{Options compared for the network analyses (seed 2026)}
+\label{tab:options}
+\centering\scriptsize
+\begin{tabular}{@{}l l l c c@{}}
+\toprule
+Network & Field & Clustering & Clusters & Modularity \\
+\midrule
+Keyword co-occurrence & DE & Louvain & 4 & \textbf{0.327} \\
+ & DE & Leiden & 3 & 0.322 \\
+ & DE & Walktrap & 4 & 0.302 \\
+ & ID & Louvain & 3 & 0.098 \\
+ & ID & Walktrap & 2 & 0.070 \\
+ & ID & Leiden & 1 & 0.000 \\
+\midrule
+Reference co-citation & CR & Louvain & 2 & \textbf{0.199} \\
+ & CR & Walktrap & 4 & 0.117 \\
+\bottomrule
+\multicolumn{5}{@{}l}{\textit{Normalisation (association, Salton, inclusion, Jaccard) did not change any row.}}
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Results}\label{sec:results}
+%=====================================================================
+
+\subsection{The corpus at a glance}
+
+Table~\ref{tab:main} gives the main information about the corpus as computed by \bmx{}. The 140 documents come from 91 sources, and almost half of them (62) are conference papers, typical for a field rooted in computer science. Production grows by 12.6\% a year, from 10 documents in 2015 to 29 in 2024. The corpus cites 4{,}132 distinct works after matching, which gives a rich base for the intellectual-structure analyses. Collaboration is moderate: 3.09 co-authors per document and 17.1\% international co-authorships.
+
+\begin{table}[t]
+\caption{Main information about the corpus (bibliometrix)}
+\label{tab:main}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}l r l r@{}}
+\toprule
+Timespan & 2015--2024 & Authors & 334 \\
+Documents & 140 & Single-authored documents & 20 \\
+Sources & 91 & Co-authors per document & 3.09 \\
+Articles/conf./reviews & 77/62/1 & Intl.\ co-authorship & 17.14\% \\
+Annual growth rate & 12.56\% & Author keywords (DE) & 352 \\
+Citations per document & 12.19 & Keywords Plus (ID) & 644 \\
+Average age (years) & 5.16 & Cited references (matched) & 4{,}132 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three-field plot (Fig.~\ref{fig:threefield}) links the ten most cited references, the twelve most productive authors and the ten most frequent author keywords. It already shows the two traditions that run through the rest of the analysis. The J.P.\ Morgan AI Research group (Balch, Vyetrenko, Spooner) cites the RL canon (Sutton and Barto \cite{sutton2018rl}; Schulman et al.\ 2017) together with market simulators (ABIDES; Wah et al.\ 2017). The Michigan group (Wellman, Wang) cites Gode and Sunder \cite{gode1993zi} and its own market-making simulations. Both groups use the keywords \emph{multi-agent systems}, \emph{reinforcement learning} and \emph{market manipulation}. The Southampton group (Polukarov, Jennings, Pruna) cites Fama \cite{fama1970efficient} and the agent-based models of LeBaron and Franke, and Feldman cites behavioural finance (Kahneman and Tversky; Lux). Their keywords are \emph{behavioral finance}, \emph{bounded rationality} and \emph{agent-based model}. Two authors sit across both traditions. Izumi (Tokyo) cites Lux and Marchesi \cite{lux1999scaling} next to the deep-RL canon \cite{mnih2015human}. Lussange and Gutkin cite Fama and the econophysics literature together with work on human reinforcement learning, and their keywords span \emph{multi-agent systems} and \emph{agent-based model}, which matches their programme of cognitively grounded MARL market models \cite{lussange2021paradigm}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_threefield.pdf}
+\caption{Three-field plot: the ten most cited references (left), the twelve most productive authors (centre) and the ten most frequent author keywords (right). Band width is the number of documents linking two items; colours follow the authors.}
+\label{fig:threefield}
+\end{figure*}
+
+\subsection{Conceptual structure: what the field is about (RQ1)}
+
+\textit{Keyword co-occurrence.} The co-occurrence network of the 50 most frequent author keywords (Fig.~\ref{fig:cooc}) splits into four communities. C1 (17 terms) is the behavioural agent-based tradition: \emph{agent-based model}, \emph{behavioral finance}, \emph{bounded rationality}, \emph{stylized facts}, \emph{asset pricing} and \emph{heterogeneous agent model}. C2 (16 terms) is RL applied to trading and simulation: \emph{reinforcement learning}, \emph{algorithmic trading}, \emph{multi-agent reinforcement learning}, \emph{artificial stock market}, \emph{limit order book} and \emph{portfolio management}. C3 (12 terms) gathers multi-agent systems with the market-making problem: \emph{multi-agent systems}, \emph{deep reinforcement learning}, \emph{market microstructure}, \emph{market making}, \emph{collusion}, \emph{Nash equilibrium} and \emph{multi-agent actor-critic algorithm}. C4 (5 terms) is a small manipulation cluster: \emph{market manipulation}, \emph{spoofing}, \emph{cryptocurrency}, \emph{liquidity} and \emph{financial bubbles}.
+
+Two observations matter for the research direction. First, \emph{agent-based model} is the most central node and the main bridge between C1 and the learning clusters; the behavioural and the learning literatures meet almost only through this generic term. Second, \emph{collusion} belongs to the market-making community C3 rather than to the manipulation community C4. In this literature, collusion is studied as an equilibrium outcome of interacting market makers, while manipulation is studied as the strategy of a single adversarial agent. None of the 50 terms refers to Theory of Mind, opponent modelling or trust.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_cooc.pdf}
+\caption{Co-occurrence network of the 50 most frequent author keywords (Louvain communities, association-strength layout computed by \bmx{}). Node size is proportional to the number of co-occurrences; edge width to their count.}
+\label{fig:cooc}
+\end{figure*}
+
+\textit{Thematic map.} The thematic map (Fig.~\ref{fig:thematic}) clusters the author keywords that occur at least three times and places each theme by Callon centrality (its links to other themes) and density (its internal cohesion) \cite{callon1991coword,cobo2011evolution}. The map lines are the median values. \emph{Agent-based model} (91 occurrences), \emph{reinforcement learning} (82) and \emph{deep reinforcement learning} (43, grouped with \emph{algorithmic trading} and \emph{multi-agent reinforcement learning}) are \emph{basic} themes. They have the highest centrality but density just below the median: they are the backbone of the field, used across many topics without being a closed research area. For deep and multi-agent RL this is typical of a fast-growing topic used in many different ways. Only \emph{bounded rationality}, with \emph{stylized facts} and \emph{asset pricing}, reaches the motor quadrant, and only just.
+
+The most informative position is that of \emph{market microstructure}, which carries \emph{market making}, \emph{collusion}, \emph{Nash equilibrium} and \emph{multi-agent actor-critic}. It has by far the highest density (65.4) but below-median centrality, the profile of a \emph{niche} theme: well developed internally, weakly connected to the rest. \emph{Behavioral finance} (with \emph{herding}, \emph{financial bubbles} and \emph{high-frequency trading}) and \emph{artificial stock market} are also niches; the second has the lowest centrality of all. \emph{Heterogeneous agent model} falls in the emerging-or-declining quadrant, and the evolution analysis below shows that it is declining, not emerging.
+
+\begin{figure}[t]
+\centering
+\input{tikz/thematic_map}
+\caption{Thematic map of author keywords (Louvain, min.\ frequency 3). Bubble area is proportional to theme frequency; dashed lines are the medians. Redrawn in pgfplots from the \texttt{thematicMap} output.}
+\label{fig:thematic}
+\end{figure}
+
+\textit{Factorial analysis.} Multiple correspondence analysis of the author keywords that occur at least five times (Fig.~\ref{fig:mca}) gives the same split by an independent method. A small cluster of \emph{behavioral finance}, \emph{stylized facts} and \emph{stock markets} separates on the second dimension from everything else. In the large cluster, the first dimension runs from manipulation and agent-based simulation (left) to RL trading, market making and multi-agent systems (right). The behavioural tradition is therefore not just a set of keywords that appear in different papers: its vocabulary is used in a different combination from the learning-agent vocabulary.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_mca.pdf}
+\caption{Conceptual structure map from multiple correspondence analysis of author keywords (min.\ degree 5, k-means clusters chosen automatically by \bmx{}).}
+\label{fig:mca}
+\end{figure}
+
+\subsection{Evolution of the themes (RQ2)}
+
+\textit{Thematic evolution.} Fig.~\ref{fig:te} follows the themes over three periods with the lineage strength of Aria et al.\ \cite{aria2026thematic}, which weighs both the shared terms and their centrality in the two themes. Three lineages stand out. \emph{Agent-based model} is the most stable theme, passing from one period to the next with strength 0.62 and 0.63. \emph{Reinforcement learning} of 2015--2020 flows into \emph{multi-agent systems} in 2021--2022 (0.53), which then splits into \emph{reinforcement learning} (0.46) and \emph{deep reinforcement learning} (0.31) in 2023--2024. \emph{Algorithmic trading} feeds both deep RL and \emph{multi-agent reinforcement learning}, which appears as a separate theme only in the last period.
+
+Two endings are just as important. The \emph{behavioral finance} theme of 2015--2020 has no successor of its own: it passes to \emph{multi-agent systems} with a weak lineage of 0.12 and then disappears. \emph{Spoofing} continues unchanged from the first to the second period (1.00) but has no successor after 2022. Neither the cognitive nor the manipulation line has become part of the current learning-agent research front.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_te.pdf}
+\caption{Thematic evolution of author keywords over 2015--2020 (52 documents), 2021--2022 (37) and 2023--2024 (51). Bar height is the theme's share of keyword occurrences in its period; bands are drawn when the lineage strength is at least 0.10.}
+\label{fig:te}
+\end{figure*}
+
+\textit{Trend topics.} The trend-topic chart (Fig.~\ref{fig:trend}) dates each keyword by the first quartile, median and third quartile of the years in which it is used. It gives the same chronology at a finer grain. \emph{Behavioral finance} (median 2018), \emph{artificial stock market}, \emph{bounded rationality}, \emph{stylized facts} and \emph{heterogeneous agent model} (2018--2019) are the older vocabulary. \emph{Market manipulation}, \emph{spoofing}, \emph{market making} and \emph{trading agents} cluster around 2020--2021. \emph{Deep reinforcement learning}, \emph{algorithmic trading}, \emph{multi-agent reinforcement learning} and \emph{market simulation} are the most recent (2023). Collusion-related terms peaked in the middle of the decade, and cognitive terms belong to its first half.
+
+\begin{figure}[t]
+\centering
+\input{tikz/trend_topics}
+\caption{Trend topics: author keywords with at least three occurrences, ordered by median year of use (\texttt{fieldByYear}). Redrawn in pgfplots.}
+\label{fig:trend}
+\end{figure}
+
+\subsection{Intellectual structure: what the field builds on (RQ3)}
+
+\textit{Reference publication year spectroscopy.} RPYS counts the cited references by their publication year and highlights the years whose count exceeds the five-year median \cite{marx2014rpys}. The peaks point to the works that founded a field. Fig.~\ref{fig:rpys} labels the seven peaks that can be traced to landmark works, and these works tell the history of the knowledge base. 1970 is Fama's efficient-market review \cite{fama1970efficient} (18 citations in the corpus). 1985 is the market-microstructure pair of Kyle \cite{kyle1985continuous} and Glosten and Milgrom \cite{glosten1985bid}, the theoretical basis of market making. 1993 is Gode and Sunder's zero-intelligence traders \cite{gode1993zi}, with Kirman's model of recruitment and herding. 1998 is Brock and Hommes' heterogeneous beliefs \cite{brock1998heterogeneous}, together with the first RL trading papers of Moody and colleagues. 2001 is Cont's stylised facts \cite{cont2001empirical}. 2006 is LeBaron's handbook chapter on agent-based computational finance \cite{lebaron2006acf} and Nevmyvaka, Feng and Kearns on RL for trade execution. 2009 is Farmer and Foley's call for agent-based models of the economy \cite{farmer2009economy}. The roots of the field are therefore financial economics and agent-based modelling; RL enters the knowledge base only as a method, through its textbook \cite{sutton2018rl} and its deep variants \cite{mnih2015human}.
+
+\begin{figure*}[t]
+\centering
+\input{tikz/rpys}
+\caption{Reference publication year spectroscopy (\texttt{rpys}, 1960--2015; the last years are left out because recent references always exceed the median). Top: number of cited references per publication year. Bottom: deviation from the five-year median, with the main works behind each peak. Redrawn in pgfplots; two panels are used instead of a second y-axis.}
+\label{fig:rpys}
+\end{figure*}
+
+\textit{Co-citation of references.} The co-citation network of the 40 most cited works (Fig.~\ref{fig:cocit}) has two Louvain communities. Cluster~1 combines the agent-based foundations (Fama 1970, Cont 2001, Lux and Marchesi 1999, Gode and Sunder 1993, Farmer and Foley 2009) with the RL methods (Watkins' Q-learning, Mnih et al.\ 2015, Silver et al.\ 2016, Schulman et al.\ 2017, Deng et al.\ 2017). It also contains two works from computational neuroscience on how humans learn from rewards (Lefebvre et al.\ 2017; Momennejad et al.\ 2017). These enter the field through Lussange et al.\ \cite{lussange2021modelling}, the only line of work that grounds trading agents in models of human learning. Cluster~2 is the classic heterogeneous-agent school of chartists and fundamentalists: Chiarella's papers, Brock and Hommes, Levy, Lux (1995), Beja and Goldman (1980), Grossman and Stiglitz (1980) and LeBaron (1999). The behavioural tradition has its own canon, while the learning-agent literature borrows the empirical targets of ABM (stylised facts) and adds RL methods. This matches the two traditions of the conceptual analysis.
+
+The co-citation network of cited \emph{sources} confirms where this knowledge is published. The most co-cited outlets are \emph{Quantitative Finance}, \emph{The Journal of Finance}, the \emph{Journal of Economic Dynamics and Control}, \emph{Nature} and \emph{Science}, followed by \emph{Econometrica}, the \emph{Journal of Political Economy}, \emph{Computational Economics} and the \emph{Journal of Economic Behavior and Organization}. Name variants of the same journal (for example, \emph{J.\ Econ.\ Dyn.\ Control}) still appear as separate nodes, a limitation of source-name extraction from Scopus references.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_cocit.pdf}
+\caption{Co-citation network of the 40 most cited references (Louvain, modularity 0.199). Node size is proportional to co-citation degree.}
+\label{fig:cocit}
+\end{figure*}
+
+\textit{Historiograph.} The historiograph (Fig.~\ref{fig:hist}) keeps the documents cited at least twice inside the corpus and draws the citation links between them \cite{garfield2004historiographic}. Two lineages dominate. The manipulation line starts with Wang and Wellman's spoofing model (2017) \cite{wang2017spoofing}. It continues through the strategic analysis of spoofing \cite{wang2021spoofing}, the adversarial detection framework \cite{wang2020manipulation} and Mizuta's learning manipulator \cite{mizuta2020manipulation}, and reaches the 2023--2024 studies on benchmark manipulation \cite{shearer2023manipulate}. The simulator line runs from Karpe et al.\ \cite{karpe2020marl} and Lee et al.\ \cite{lee2020maps} to ABIDES-Gym \cite{amrouni2021abides}, the RL-based market simulator of Ardon et al.\ \cite{ardon2021fully} and Lussange et al.\ \cite{lussange2021modelling}, which is the most locally cited document of the corpus (9 local citations). The cognition set (Q2) contributes only two nodes. Dieci and He's handbook chapter \cite{dieci2018ham} is cited by two 2024 behavioural papers, and Mahfouz et al.\ \cite{mahfouz2021classify}, the opponent-modelling paper, cites the spoofing model. Neither is cited by the simulator line.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_hist.pdf}
+\caption{Historiograph of documents with at least two local citations and the documents citing them. Horizontal position is the publication year; arrows go from the citing to the cited document; node size reflects local citations; colours give the query set.}
+\label{fig:hist}
+\end{figure*}
+
+Table~\ref{tab:lcs} lists the most locally cited documents, those that the corpus itself recognises as its foundations. Local citations rank the documents differently from global ones. Shavandi and Khedmati \cite{shavandi2022marl} has the most global citations (134) but only 4 local ones. Wang and Wellman (2017) has 32 global but 7 local citations, so it matters more to this specific field than its global count suggests.
+
+\begin{table}[t]
+\caption{Most locally cited documents (LCS: citations inside the corpus; GCS: Scopus citations)}
+\label{tab:lcs}
+\centering\scriptsize
+\begin{tabularx}{\columnwidth}{@{}X c c c@{}}
+\toprule
+Document & Set & LCS & GCS \\
+\midrule
+Lussange et al.\ 2021, MARL stock market model \cite{lussange2021modelling} & Q0 & 9 & 70 \\
+Wang \& Wellman 2017, spoofing ABM \cite{wang2017spoofing} & Q1 & 7 & 32 \\
+Lee et al.\ 2020, MAPS portfolio MARL \cite{lee2020maps} & Q0 & 7 & 31 \\
+Karpe et al.\ 2020, MARL in a LOB simulation \cite{karpe2020marl} & Q0 & 6 & 40 \\
+Wang \& Wellman 2020, adversarial manipulation \cite{wang2020manipulation} & Q1 & 5 & 16 \\
+Spooner \& Savani 2020, robust market making \cite{spooner2020robust} & Q0 & 4 & 6 \\
+Amrouni et al.\ 2021, ABIDES-Gym \cite{amrouni2021abides} & Q0 & 4 & 39 \\
+Ardon et al.\ 2021, RL-based simulator \cite{ardon2021fully} & Q0 & 4 & 18 \\
+Wang et al.\ 2021, strategic spoofing \cite{wang2021spoofing} & Q1 & 4 & 17 \\
+Shavandi \& Khedmati 2022, MARL trading \cite{shavandi2022marl} & Q0 & 4 & 134 \\
+Mizuta 2020, AI manipulation \cite{mizuta2020manipulation} & Q1 & 3 & 11 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Research fronts and social structure (RQ4)}
+
+\textit{Bibliographic coupling.} Documents that cite the same works are coupled \cite{kessler1963coupling}. The coupling map (Fig.~\ref{fig:coupling}) groups the corpus into seven research fronts, placed by centrality and by local citation impact. C1, \emph{MARL trading and portfolios} (59 documents), is the largest front and has high impact; its central papers are Shavandi and Khedmati, Lin et al., He et al., Lee et al.\ and Karpe et al. C2, \emph{behavioural ABMs} (39), is the most central but has the lowest impact of the large fronts, with Dieci and He as its reference point. C3, \emph{manipulation and spoofing} (22), is the Michigan front around Wang, Wellman and Shearer. C4, \emph{cognitive RL market models} (7), is small but has the highest impact and the highest centrality. It is the Lussange--Gutkin line of MARL markets with agents that learn like humans. The three remaining fronts (crypto markets and calibration; two RL trading papers; two ABM papers by Neri) are small and have no local impact.
+
+C4 is the closest existing front to the planned research: learning agents with a cognitive grounding, studied at the level of the whole market. Its high impact with only seven documents marks it as a well-cited but thinly populated front. Cont and Xiong \cite{cont2024dynamics} and Cartea et al.\ \cite{cartea2022ai}, which do not reach the size threshold of a front of their own, provide the collusion side.
+
+\begin{figure}[t]
+\centering
+\input{tikz/coupling_map}
+\caption{Coupling map of documents (\texttt{couplingMap}, cited references, local impact, Louvain). Bubble area is proportional to the number of documents in the front. Redrawn in pgfplots.}
+\label{fig:coupling}
+\end{figure}
+
+\textit{Collaboration network.} The co-authorship network of the 50 most productive authors (Fig.~\ref{fig:collab}) breaks into eight groups with a very high modularity (0.778): the field is made of separate teams that rarely write together. The largest groups are the J.P.\ Morgan AI Research team around Balch, Vyetrenko and Veloso (ABIDES and its RL extensions), the Michigan group of Wellman and Wang (manipulation and spoofing), the Paris group of Lussange, Gutkin and Palminteri (cognitive MARL), and the Southampton group of Polukarov, Jennings and Pruna (behavioural market models). A group around Grigoriev, Ibragimov and Mansurov, the Italian group of Grilli, Guarino and Santoro, a Microsoft Research Asia group around Bian and Liu (order execution) and a Taiwanese group around Chen and Huang complete the picture. The collusion and cognition themes are each carried by one or two of these teams, which explains why the niche themes stay isolated in the conceptual maps.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_collab.pdf}
+\caption{Collaboration network of the 50 most productive authors (Louvain, modularity 0.778). Groups are named after their two most connected authors.}
+\label{fig:collab}
+\end{figure*}
+
+\textit{Countries.} The countries' collaboration map (Fig.~\ref{fig:world}) shows the USA (37 documents), the United Kingdom (28) and China (20) as the main producers, followed by Italy, France and Japan (8 each). The international links mostly run from the USA and the UK to China and to other European countries. This is consistent with the 17.1\% share of internationally co-authored documents, and it shows that the field is concentrated in a few national research systems.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_worldmap.pdf}
+\caption{Countries' scientific production (corresponding and co-authors) and international co-authorship links.}
+\label{fig:world}
+\end{figure}
+
+\subsection{From the maps to a reading base (RQ5)}
+
+The point of the qualitative analysis is to decide what to read next. Table~\ref{tab:reading} combines the results into a reading base of three tiers and a list of target venues. Each item is there for a reason that one of the analyses provides.
+
+\textit{Foundations} are the RPYS peaks and the most central co-cited works; they define the vocabulary and the empirical targets of any market model. \textit{Research-front documents} are the most locally cited papers and the centres of the coupling fronts: the simulator line (ABIDES-Gym, RL-based simulators), the MARL market models, the manipulation line and the collusion papers. \textit{Gap-adjacent documents} are the few papers closest to the planned question. Lussange et al.\ \cite{lussange2021modelling,lussange2024mesoscale,lussange2021paradigm} model learning traders on the basis of human learning; Mahfouz et al.\ \cite{mahfouz2021classify} use opponent modelling in a continuous double auction; Patrick Evans and Prokopenko \cite{evans2023bounded} model bounded strategic reasoning in market games; and Cont and Xiong \cite{cont2024dynamics,xiong2021interactions} and Cartea et al.\ \cite{cartea2022ai} study collusion between learning market makers.
+
+\begin{table*}[t]
+\caption{Reading base for the next step, derived from the synthesis analyses}
+\label{tab:reading}
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+Tier & Documents & Selected because \\
+\midrule
+Foundations & Fama 1970 \cite{fama1970efficient}; Kyle 1985 \cite{kyle1985continuous}; Glosten \& Milgrom 1985 \cite{glosten1985bid}; Gode \& Sunder 1993 \cite{gode1993zi}; Brock \& Hommes 1998 \cite{brock1998heterogeneous}; Lux \& Marchesi 1999 \cite{lux1999scaling}; Cont 2001 \cite{cont2001empirical}; LeBaron 2006 \cite{lebaron2006acf}; Farmer \& Foley 2009 \cite{farmer2009economy}; Sutton \& Barto 2018 \cite{sutton2018rl}; Mnih et al.\ 2015 \cite{mnih2015human}; Dieci \& He 2018 \cite{dieci2018ham} & RPYS peaks; top of both co-citation clusters; most cited references of the three-field plot \\
+Research front & Lussange et al.\ 2021 \cite{lussange2021modelling}; Karpe et al.\ 2020 \cite{karpe2020marl}; Amrouni et al.\ 2021 \cite{amrouni2021abides}; Ardon et al.\ 2021 \cite{ardon2021fully}; Lee et al.\ 2020 \cite{lee2020maps}; Shavandi \& Khedmati 2022 \cite{shavandi2022marl}; Spooner \& Savani 2020 \cite{spooner2020robust}; Wang \& Wellman 2017, 2020 \cite{wang2017spoofing,wang2020manipulation}; Wang et al.\ 2021 \cite{wang2021spoofing}; Mizuta 2020 \cite{mizuta2020manipulation}; Shearer et al.\ 2023 \cite{shearer2023manipulate} & highest local citations (Table~\ref{tab:lcs}); centres of coupling fronts C1 and C3; main chains of the historiograph \\
+Gap-adjacent & Cont \& Xiong 2024 \cite{cont2024dynamics}; Xiong \& Cont 2021 \cite{xiong2021interactions}; Cartea et al.\ 2022 \cite{cartea2022ai}; Lussange et al.\ 2021, 2024 \cite{lussange2021paradigm,lussange2024mesoscale}; Mahfouz et al.\ 2021 \cite{mahfouz2021classify}; Patrick Evans \& Prokopenko 2023 \cite{evans2023bounded}; Calvano et al.\ 2020 \cite{calvano2020collusion} (outside the corpus) & collusion in the market-microstructure niche; coupling front C4 (highest impact); the only documents on opponent modelling or strategic reasoning about other traders \\
+\midrule
+Venues to monitor & \multicolumn{2}{X}{\textit{Publishing:} AAMAS, ACM ICAIF, IJCAI, Computational Economics, Quantitative Finance, Physica A, Expert Systems with Applications, Mathematical Finance (Bradford zone 1 and coupling fronts). \textit{Cited:} Quantitative Finance, J.\ of Finance, J.\ of Economic Dynamics and Control, Econometrica, Nature (co-citation of sources).} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+%=====================================================================
+\section{Similar work}\label{sec:similar}
+%=====================================================================
+
+The method follows the science-mapping tradition implemented in \bmx{} \cite{aria2017bibliometrix} and the step-by-step guidance of Donthu et al.\ \cite{donthu2021bibliometric}. Its components have their own literatures: co-word analysis and the strategic diagram \cite{callon1991coword}, operationalised with thematic evolution in SciMAT \cite{cobo2011evolution} and refined by the lineage strength used here \cite{aria2026thematic}; co-citation \cite{small1973cocitation}; bibliographic coupling \cite{kessler1963coupling}; historiographs \cite{garfield2004historiographic}; RPYS \cite{marx2014rpys}; and the normalisation of co-occurrence data \cite{vaneck2009normalize}. On the subject side, the closest prior syntheses are narrative surveys rather than bibliometric maps. Dieci and He \cite{dieci2018ham} review heterogeneous-agent models in finance, LeBaron \cite{lebaron2006acf} reviews agent-based computational finance, and Hambly, Xu and Yang \cite{hambly2023recent} review RL in finance. Lussange et al.\ \cite{lussange2021paradigm} argue for adding learning and cognition to agent-based models, which is the gap this study measures. No bibliometric study of collusion or cognition among learning trading agents was found, which is one reason for doing this one.
+
+%=====================================================================
+\section{Conclusions}\label{sec:conclusion}
+%=====================================================================
+
+The synthesis answers the five questions consistently. The field has two traditions, a behavioural agent-based one and a learning-agent one, which meet through the generic concept of the agent-based model and share the empirical targets of the stylised facts (RQ1, RQ3). Since 2020 the learning tradition has absorbed the field's growth, moving from RL to multi-agent systems and then to deep and multi-agent RL. The behavioural themes have faded without passing into it, and the manipulation line stopped after 2022 (RQ2). Collusion exists as a dense niche inside the market-microstructure theme, carried by a few groups, and cognitively grounded learning agents form a small, high-impact front of seven documents (RQ4). No document combines Theory of Mind or trust with learning trading agents. The next step, a focused review of the reading base in Table~\ref{tab:reading}, should test whether the two traditions can be joined: learning market makers with explicit models of the other agents, and the effect of that cognition on emergent collusion.
+
+The study has limits. It uses a single database, so Web of Science served only as a cross-check, and much of the collusion literature still circulates as working papers outside both databases. Screening was on titles and abstracts. Author keywords are uneven, although the thesaurus reduces this, and the community-based maps depend on a fixed random seed.
+
+\section*{Data and code availability}
+All scripts, parameters, screening decisions, aggregated results and figures are in the repository \url{https://github.com/sh-js98/marl-markets-bibliometrics}, and the findings are presented on the companion website \url{https://sh-js98.github.io/marl-markets-bibliometrics/}. The Scopus records themselves are licensed and are not redistributed; the repository gives the exact queries, the search date and the reference counts needed to retrieve them again.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

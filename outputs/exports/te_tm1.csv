@@ -1,0 +1,27 @@
+"groups","words","name_full","n","centrality","density","rcentrality","rdensity","name","color","freq"
+1,"agent-based model 25.4
+financial markets 7.3
+market manipulation 3.2
+trading agents 3
+simulated annealing 2.1
+fundamental value 2.1","agent-based model
+financial markets",6,0.604356060606061,42.1957671957672,6,2,"agent-based model","#E41A1C80",41
+2,"behavioral finance 20.7
+stock markets 3.9
+heterogeneous agent model 3.8","behavioral finance
+stock markets",3,0.399350649350649,50.7575757575758,4,6,"behavioral finance","#377EB880",15
+3,"bounded rationality 10.6
+stylized facts 8.6
+asset pricing 6.5
+behavioural bias 4.2","bounded rationality
+stylized facts",4,0.475,50.625,5,5,"bounded rationality","#4DAF4A80",14
+4,"artificial stock market 11.5
+calibration 5.8
+prospect theory 5.7","artificial stock market
+calibration",3,0.145833333333333,50,2,4,"artificial stock market","#984EA380",8
+5,"reinforcement learning 8.3
+market microstructure 6.3
+multi-agent systems 6.2
+social networks 4.3","reinforcement learning
+market microstructure",4,0.166666666666667,48.9583333333333,3,3,"reinforcement learning","#FF7F0080",12
+6,"spoofing 15.6","spoofing",1,0.111111111111111,33.3333333333333,1,1,"spoofing","#A6562880",3

@@ -1,0 +1,10 @@
+Package: marlbiblio
+Title: Science-Mapping Study of Learning, Colluding and Thinking Agents in Financial Markets
+Version: 1.0.0
+Authors@R: person("Shirin", "Jedarisefidgari", role = c("aut", "cre"))
+Description: Not an installable package. This file lists the R packages used by scripts/R/ and the
+    Quarto website so that renv can record their exact versions in renv.lock.
+License: MIT + file LICENSE
+Depends: R (>= 4.3)
+Imports: bibliometrix, here, yaml, igraph, ggplot2, maps, systemfonts, knitr, rmarkdown
+Encoding: UTF-8
