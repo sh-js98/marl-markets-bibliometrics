@@ -24,6 +24,14 @@ p <- ggplot() + geom_polygon(data = w, aes(long, lat, group = group, fill = docs
   geom_curve(data = E, aes(x = long.a, y = lat.a, xend = long.b, yend = lat.b), colour = "#eb6834", linewidth = 0.45, alpha = 0.8, curvature = 0.18) +
   coord_quickmap(xlim = c(-150, 160), ylim = c(-50, 75)) + theme_void(base_family = fam, base_size = 8) +
   theme(legend.position = c(0.09, 0.3), legend.key.height = unit(7, "pt"), legend.key.width = unit(6, "pt"))
-ggsave(file.path(dir_fig, "fig_worldmap.pdf"), p, width = 3.5, height = 2.0, device = cairo_pdf)
+# R's pdf() device (Times) instead of cairo_pdf: its output is reproducible once the
+# creation and modification dates are fixed (cairo embeds run-dependent bytes).
+f_pdf <- file.path(dir_fig, "fig_worldmap.pdf")
+ggsave(f_pdf, p + theme(text = element_text(family = "Times")), width = 3.5, height = 2.0, device = pdf)
+r <- readBin(f_pdf, "raw", file.size(f_pdf))
+for (key in c("/CreationDate (D:", "/ModDate (D:")) for (pos in grepRaw(key, r, fixed = TRUE, all = TRUE)) {
+  start <- pos + nchar(key); r[start:(start + 13)] <- charToRaw("20261125000000")
+}
+writeBin(r, f_pdf)
 ggsave(file.path(dir_fig, "fig_worldmap.png"), p, width = 7, height = 4, dpi = 200, bg = "white")
 cat("countries:", nrow(d), " links drawn:", nrow(E), "\n")
