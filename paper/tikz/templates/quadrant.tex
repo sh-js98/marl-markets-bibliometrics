@@ -1,0 +1,29 @@
+% Class "quadrant": bubble map split at the medians (strategic diagram of Callon; coupling map).
+% data <name>.dat: x, y, size, ci, label, anchor, dx, dy; meta: xmin, xmax, ymin, ymax, xmed, ymed, k
+%     \QuadrantPlot[xlabel={Centrality}, ylabel={Density}, tr={Motor themes}, ...]{thematic}
+\pgfkeys{/quadrant/.is family, /quadrant/.cd, width/.initial=\columnwidth, height/.initial=0.86\columnwidth,
+  xlabel/.initial={}, ylabel/.initial={}, tl/.initial={}, tr/.initial={}, bl/.initial={}, br/.initial={}}
+\newcommand{\QuadrantPlot}[2][]{%
+  \pgfkeys{/quadrant/.cd,#1}\tplmeta{#2}%
+  \begin{tikzpicture}
+  \begin{axis}[width=\pgfkeysvalueof{/quadrant/width}, height=\pgfkeysvalueof{/quadrant/height},
+    xlabel={\pgfkeysvalueof{/quadrant/xlabel}}, ylabel={\pgfkeysvalueof{/quadrant/ylabel}},
+    xmin=\mv{#2}{xmin}, xmax=\mv{#2}{xmax}, ymin=\mv{#2}{ymin}, ymax=\mv{#2}{ymax}, axis lines=left, clip=false,
+    table/col sep=tab, colormap name=clusters, colormap access=piecewise const]
+    \fill[cBlue!5] (axis cs:\mv{#2}{xmed},\mv{#2}{ymed}) rectangle (axis cs:\mv{#2}{xmax},\mv{#2}{ymax});
+    \draw[cMuted, dashed, thin] (axis cs:\mv{#2}{xmed},\mv{#2}{ymin}) -- (axis cs:\mv{#2}{xmed},\mv{#2}{ymax});
+    \draw[cMuted, dashed, thin] (axis cs:\mv{#2}{xmin},\mv{#2}{ymed}) -- (axis cs:\mv{#2}{xmax},\mv{#2}{ymed});
+    \begin{scope}[every node/.style={font=\scriptsize\itshape, text=cMuted, inner sep=2pt}]
+    \node[anchor=north west] at (rel axis cs:0,1) {\pgfkeysvalueof{/quadrant/tl}};
+    \node[anchor=north east] at (rel axis cs:1,1) {\pgfkeysvalueof{/quadrant/tr}};
+    \node[anchor=south west] at (rel axis cs:0,0) {\pgfkeysvalueof{/quadrant/bl}};
+    \node[anchor=south east] at (rel axis cs:1,0) {\pgfkeysvalueof{/quadrant/br}};
+    \end{scope}
+    \addplot[scatter, only marks, mark=*, fill opacity=0.5, draw opacity=0.9, point meta=\thisrow{ci}, point meta min=0, point meta max=10,
+      visualization depends on={sqrt(\thisrow{size})*\mv{#2}{k} \as \msize},
+      scatter/@pre marker code/.append style={/tikz/mark size=\msize}]
+      table[x=x, y=y] {\pgfdatadir/#2.dat};
+    \addplot[only marks, mark=none, placed labels, every node near coord/.append style={font=\scriptsize}]
+      table[x=x, y=y, meta=label] {\pgfdatadir/#2.dat};
+  \end{axis}
+  \end{tikzpicture}}

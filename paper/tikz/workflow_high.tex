@@ -1,0 +1,60 @@
+% High-level workflow of the investigation (four coloured stages, AIDA-style iteration loop).
+% \input by paper/main.tex and by paper/tikz/standalone.tex (figname=workflow_high).
+\begin{tikzpicture}[execute at begin picture={\hyphenpenalty=10000},
+  font=\footnotesize,
+  stagebox/.style={rounded corners=6pt, line width=1pt, inner sep=6pt},
+  step/.style={draw=#1!70!black, fill=white, rounded corners=2pt, line width=0.6pt,
+               text width=3.2cm, minimum height=0.78cm, align=center, inner sep=2pt},
+  plan/.style={step=#1, dashed},
+  title/.style={font=\footnotesize\bfseries, text=#1!70!black, anchor=south west},
+  arr/.style={-{Stealth[length=5pt]}, line width=0.8pt, draw=black!60},
+]
+  % ---------- stage 1: collection
+  \node[step=cBlue] (rq)  at (0,0)    {Research questions\\{\scriptsize RQ1--RQ5}};
+  \node[step=cBlue] (voc) at (0,-1.1) {Controlled vocabularies\\{\scriptsize ACM CCS, IEEE, STW, JEL}};
+  \node[step=cBlue] (q)   at (0,-2.2) {Queries Q0, Q1, Q2\\{\scriptsize seed recall check}};
+  \node[step=cBlue] (exp) at (0,-3.3) {Scopus export (CSV)\\{\scriptsize WoS cross-check}};
+  \node[plan=cBlue] (snb) at (0,-4.4) {Snowballing\\{\scriptsize OpenAlex, planned}};
+  % ---------- stage 2: curation and conversion
+  \node[step=cAqua] (scr) at (4.15,0)    {Screening\\{\scriptsize PRISMA 2020, 315 $\rightarrow$ 141}};
+  \node[step=cAqua] (tsv) at (4.15,-1.1) {R: Scopus CSV $\rightarrow$ TSV\\{\scriptsize one column per field tag}};
+  \node[step=cAqua] (orf) at (4.15,-2.2) {OpenRefine cleaning\\{\scriptsize keywords, authors, affiliations}};
+  \node[step=cAqua] (wos) at (4.15,-3.3) {R: refined TSV $\rightarrow$ WoS text\\{\scriptsize field-tagged plaintext}};
+  \node[step=cAqua] (c2d) at (4.15,-4.4) {\texttt{convert2df}\\{\scriptsize 140 documents, round-trip check}};
+  % ---------- stage 3: analysis
+  \node[step=cYellow] (des) at (8.3,0)    {Descriptive overview\\{\scriptsize sources, authors, citations}};
+  \node[step=cYellow] (con) at (8.3,-1.1) {Conceptual structure\\{\scriptsize co-occurrence, thematic map, MCA}};
+  \node[step=cYellow] (evo) at (8.3,-2.2) {Evolution\\{\scriptsize thematic evolution, trend topics}};
+  \node[step=cYellow] (int) at (8.3,-3.3) {Intellectual structure\\{\scriptsize RPYS, co-citation, historiograph}};
+  \node[step=cYellow] (soc) at (8.3,-4.4) {Fronts and social structure\\{\scriptsize coupling, collaboration}};
+  % ---------- stage 4: communication
+  \node[step=cViolet] (dat) at (12.45,0)    {Data exports\\{\scriptsize \texttt{.dat} files written by R}};
+  \node[step=cViolet] (tpl) at (12.45,-1.1) {TikZ / pgfplots templates\\{\scriptsize 8 figure classes}};
+  \node[step=cViolet] (pap) at (12.45,-2.2) {Paper\\{\scriptsize IEEE conference, reproducible section}};
+  \node[step=cViolet] (web) at (12.45,-3.3) {Repository and website\\{\scriptsize GitHub, Quarto}};
+  \node[step=cViolet] (vga) at (12.45,-4.4) {Visual abstract, poster\\{\scriptsize highlights}};
+
+  % ---------- stage titles and frames
+  \foreach \c/\a/\t/\k in {cBlue/rq/1. Collection/A, cAqua/scr/2. Curation and conversion/B,
+                           cYellow/des/3. Analysis (bibliometrix)/C, cViolet/dat/4. Communication/D}
+    \node[font=\footnotesize\bfseries, text=\c!70!black, anchor=south] (t\k) at ([yshift=3pt]\a.north) {\t};
+  \begin{scope}[on background layer]
+    \node[stagebox, draw=cBlue,   fill=cBlue!8,   fit=(tA)(rq)(snb)] (FA) {};
+    \node[stagebox, draw=cAqua,   fill=cAqua!8,   fit=(tB)(scr)(c2d)] (FB) {};
+    \node[stagebox, draw=cYellow, fill=cYellow!8, fit=(tC)(des)(soc)] (FC) {};
+    \node[stagebox, draw=cViolet, fill=cViolet!8, fit=(tD)(dat)(vga)] (FD) {};
+  \end{scope}
+
+  % ---------- flow inside stages
+  \foreach \a/\b in {rq/voc, voc/q, q/exp, scr/tsv, tsv/orf, orf/wos, wos/c2d, dat/tpl, tpl/pap, pap/web, web/vga}
+    \draw[arr] (\a) -- (\b);
+  \draw[arr, dashed] (exp) -- (snb);
+  % ---------- flow between stages (one thick arrow per hand-over)
+  \foreach \f/\g/\lab in {FA/FB/records, FB/FC/data frame $M$, FC/FD/results}
+    \draw[-{Stealth[length=7pt]}, line width=2pt, draw=black!45] (\f.east |- orf.center) -- node[above, font=\scriptsize, text=black!65, align=center] {} (\g.west |- orf.center);
+
+  % ---------- iteration loop (AIDA: each pass is one iteration)
+  \draw[arr, cOrange, line width=1pt, dashed]
+    (vga.south) -- ++(0,-0.75) -| node[pos=0.25, below, font=\scriptsize, text=cOrange!80!black]
+    {iterate: refine queries, cleaning rules and analyses after feedback} (snb.south);
+\end{tikzpicture}

@@ -1,9 +1,11 @@
-centrality	density	freq	label
-0.827158555011816	39.8001756697409	91	agent-based model
-0.621036214416896	41.2865874655647	82	reinforcement learning
-0.192888064316636	51.530612244898	30	behavioral finance
-0.69491427884285	33.4776334776335	43	deep reinforcement learning
-0.40952380952381	45.4761904761905	17	bounded rationality
-0.373809523809524	65.4336734693878	27	market microstructure
-0.0555555555555556	45.0	16	artificial stock market
-0.166666666666667	33.3333333333333	3	heterogeneous agent model
+x	y	size	ci	label	anchor	dx	dy
+0.9679	35.806	108	0	agent-based model	east	-18.1277	0
+0.591	45.6051	80	1	reinforcement learning	west	15.8108	0
+0.7592	28.4307	41	2	deep reinforcement learning	east	-11.745	0
+0.3095	45.4762	17	3	bounded rationality	east	-8.097	0
+0.6357	68.1973	23	4	market microstructure	west	9.1733	0
+0.2071	52.0833	21	5	market simulation	south west	6.1825	6.1825
+0.1944	16.6667	6	6	spoofing	west	5.4192	0
+0.4	46.0417	19	7	artificial stock market	north	0	-8.4742
+0.1667	58.3333	7	8	heterogeneous agent model	south west	4.0132	4.0132
+0.1667	33.3333	3	9	zero-intelligence traders	west	4.2713	0

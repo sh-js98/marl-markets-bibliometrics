@@ -1,0 +1,27 @@
+# Labels that come from reading the documents rather than from an algorithm. scripts/R/08_pgfplots_data.R
+# writes them into the pgfplots data files next to the numbers.
+
+# Research fronts of the coupling map (outputs/exports/coupling_docs.csv lists the documents of each front)
+coupling_fronts:
+  1: "C1 MARL trading and portfolios"
+  2: "C2 Behavioural ABMs"
+  3: "C3 Manipulation and spoofing"
+  4: "C4 ABM calibration"
+  5: "C5 Learning-agent market models"
+  6: "C6 RL stock trading"
+
+# RPYS peaks: publication year -> landmark work(s) behind the peak (outputs/exports/rpys_refs.csv)
+rpys_peaks:
+  1970: "Fama"
+  1985: "Kyle and Glosten--Milgrom"
+  1993: "Gode--Sunder"
+  1998: "Brock--Hommes"
+  2001: "Cont"
+  2006: "LeBaron"
+  2009: "Farmer--Foley"
+
+# Query sets (historiograph colours)
+query_sets:
+  Q0: "core (Q0)"
+  Q1: "collusion (Q1)"
+  Q2: "cognition (Q2)"

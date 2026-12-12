@@ -1,0 +1,22 @@
+% Class "prisma": PRISMA 2020 flow diagram; every number comes from \pgfdatadir/prisma_meta.tex
+% (written from outputs/tables/prisma_counts.csv and corpus_sets.csv).          \PrismaPlot{prisma}
+\newcommand{\PrismaPlot}[2][]{%
+  \tplmeta{#2}%
+  \begin{tikzpicture}[font=\scriptsize, node distance=0.42cm,
+    box/.style={draw=cBlue, line width=0.6pt, align=center, text width=3.45cm, inner sep=3pt, fill=white},
+    side/.style={draw=cMuted, line width=0.5pt, align=left, text width=3.15cm, inner sep=3pt},
+    arr/.style={-{Stealth[length=4pt]}, cMuted, line width=0.6pt},
+    stage/.style={fill=cBlue!10, text=cBlue, font=\scriptsize\bfseries, rotate=90, minimum height=0.42cm, inner sep=1pt}]
+    \node[box] (id) {Records identified in Scopus\\(10 Nov 2026)\\Q0 core: \mv{#2}{qzero}\\Q1 collusion: \mv{#2}{qone}\\Q2 cognition: \mv{#2}{qtwo}\\Total: \mv{#2}{total}};
+    \node[side, right=0.45cm of id] (dup) {Removed before screening:\\duplicates (same EID): \mv{#2}{dup}\\[2pt]Web of Science records\\(cross-check only): \mv{#2}{wos}};
+    \node[box, below=of id] (sc) {Records screened on\\title and abstract\\$n=\mv{#2}{screened}$};
+    \node[side, right=0.45cm of sc] (ex) {Records excluded: \mv{#2}{excluded}\\E1 not a financial market: \mv{#2}{eone}\\E2 single agent: \mv{#2}{etwo}\\E3 not about trading agents: \mv{#2}{ethree}};
+    \node[box, below=of sc] (re) {Records retained after\\screening (unique EID)\\$n=\mv{#2}{retained}$};
+    \node[side, right=0.45cm of re] (di) {Removed at import\\(same title, two EIDs): \mv{#2}{dupimport}};
+    \node[box, below=of re, fill=cBlue!8] (in) {\textbf{Documents included in the}\\\textbf{bibliometric analysis}\\$n=\mv{#2}{included}$\\[2pt]only Q0: \mv{#2}{onlyQzero}\quad only Q1: \mv{#2}{onlyQone}\\only Q2: \mv{#2}{onlyQtwo}\quad in two queries: \mv{#2}{two}};
+    \foreach \a/\b in {id/sc, sc/re, re/in} \draw[arr] (\a) -- (\b);
+    \foreach \a/\b in {id/dup, sc/ex, re/di} \draw[arr] (\a) -- (\b);
+    \node[stage, anchor=south, minimum width=2.45cm] at ($(id.west)+(-0.12,0)$) {Identification};
+    \node[stage, anchor=south, minimum width=3.0cm] at ($(sc.west)!0.5!(re.west)+(-0.12,0)$) {Screening};
+    \node[stage, anchor=south, minimum width=1.9cm] at ($(in.west)+(-0.12,0)$) {Included};
+  \end{tikzpicture}}

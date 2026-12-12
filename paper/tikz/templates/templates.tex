@@ -1,0 +1,24 @@
+% pgfplots/TikZ figure templates. Each template is one class of graphical representation; it reads its data
+% from \pgfdatadir/<name>.dat (and <name>_meta.tex for scalars such as medians or axis limits), files written
+% by scripts/R/08_pgfplots_data.R. A figure of the paper (paper/tikz/fig_*.tex) is one call of a template:
+%     \QuadrantPlot[xlabel={...}, ylabel={...}]{thematic}
+% Options change labels and sizes; the numbers always come from the data files.
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\newcommand{\tplmeta}[1]{\IfFileExists{\pgfdatadir/#1_meta.tex}{\input{\pgfdatadir/#1_meta.tex}}{}}
+\newcommand{\mv}[2]{\pgfkeysvalueof{/meta/#1/#2}}   % \mv{thematic}{xmed}
+% label of a point placed by R: columns anchor, dx, dy (pt)
+\pgfplotsset{placed labels/.style={
+  visualization depends on={value \thisrow{anchor} \as \lanchor},
+  visualization depends on={\thisrow{dx} \as \ldx}, visualization depends on={\thisrow{dy} \as \ldy},
+  nodes near coords={\pgfplotspointmeta}, point meta=explicit symbolic,
+  every node near coord/.append style={anchor=\lanchor, xshift=\ldx pt, yshift=\ldy pt, text=cInk, inner sep=0.6pt,
+    fill=white, fill opacity=0.75, text opacity=1}}}
+\input{tikz/templates/hbar}
+\input{tikz/templates/twopanel}
+\input{tikz/templates/quadrant}
+\input{tikz/templates/rangedot}
+\input{tikz/templates/scatterlabel}
+\input{tikz/templates/flows}
+\input{tikz/templates/network}
+\input{tikz/templates/prisma}

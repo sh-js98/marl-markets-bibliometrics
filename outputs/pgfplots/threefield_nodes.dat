@@ -1,0 +1,33 @@
+x	y	h	label	ci	side
+0	0	0.1146	Cont 2001	10	left
+0	0.1266	0.1309	Gode 1993	10	left
+0	0.2695	0.1473	Sutton 2018	10	left
+0	0.4288	0.1228	Fama 1970	10	left
+0	0.5636	0.0491	Mnih 2015	10	left
+0	0.6247	0.0491	Lebaron 2006	10	left
+0	0.6858	0.1309	Lux 1999	10	left
+0	0.8287	0.0164	Brock 1998	10	left
+0	0.8571	0.0737	Farmer 2009	10	left
+0	0.9427	0.0573	Kahneman 1979	10	left
+3.4	0	0.0515	Balch T	0	right
+3.4	0.0635	0.0809	Wellman MP	1	right
+3.4	0.1564	0.0368	Vyetrenko S	2	right
+3.4	0.2052	0.0515	Wang X	3	right
+3.4	0.2687	0.1324	Gutkin B	4	right
+3.4	0.4131	0.1103	Izumi K	5	right
+3.4	0.5354	0.1324	Lussange J	6	right
+3.4	0.6798	0.0662	Polukarov M	7	right
+3.4	0.758	0.1103	Bourgeois-Gironde S	8	right
+3.4	0.8804	0.0368	Chen C-T	9	right
+3.4	0.9292	0.0221	Dwarakanath K	0	right
+3.4	0.9632	0.0368	Feldman T	1	right
+6.8	0	0.289	agent-based model	10	right
+6.8	0.301	0.1508	reinforcement learning	10	right
+6.8	0.4637	0.201	multi-agent systems	10	right
+6.8	0.6767	0.0377	behavioral finance	10	right
+6.8	0.7264	0.0628	deep reinforcement learning	10	right
+6.8	0.8012	0.0126	algorithmic trading	10	right
+6.8	0.8258	0.0503	financial markets	10	right
+6.8	0.8881	0.0126	multi-agent reinforcement learning	10	right
+6.8	0.9126	0.0754	market manipulation	10	right
+6.8	1	0	bounded rationality	10	right

@@ -34,7 +34,7 @@ the J.P. Morgan AI Research group (Balch, Vyetrenko, Spooner) and the Michigan g
 (Polukarov, Jennings, Pruna) and Feldman work on *behavioral finance*, *bounded rationality* and
 *agent-based models*. Lussange and Gutkin cite both canons.
 
-![Three-field plot: cited references (left), authors (centre), author keywords (right). Band width is the number of documents linking two items.](../outputs/figures/fig_threefield.png){#fig-threefield}
+![Three-field plot: cited references (left), authors (centre), author keywords (right). Band width is the number of documents linking two items.](../outputs/figures/tikz_fig_threefield.png){#fig-threefield}
 
 ## Keyword co-occurrence
 
@@ -42,8 +42,8 @@ the J.P. Morgan AI Research group (Balch, Vyetrenko, Spooner) and the Michigan g
 #| label: tbl-cooc
 #| tbl-cap: "Communities of the co-occurrence network of the 50 most frequent author keywords (Louvain, association strength). Terms ordered by degree."
 v <- ex("cooc_nodes.csv")
-names_c <- c("1" = "C1 Behavioural ABM, stylised facts", "2" = "C2 RL trading, market simulation",
-             "3" = "C3 MAS, market making, collusion", "4" = "C4 Manipulation, spoofing")
+names_c <- c("1" = "C1 Behavioural ABM, stylised facts", "2" = "C2 RL and multi-agent trading",
+             "3" = "C3 Market making, collusion", "4" = "C4 Simulation, manipulation, spoofing")
 cc <- do.call(rbind, lapply(split(v, v$community), function(d) {
   d <- d[order(-d$deg), ]
   data.frame(Community = names_c[as.character(d$community[1])], Terms = nrow(d), `Main terms` = paste(head(d$name, 9), collapse = ", "), check.names = FALSE)
@@ -51,13 +51,13 @@ cc <- do.call(rbind, lapply(split(v, v$community), function(d) {
 kable(cc, row.names = FALSE)
 ```
 
-![Co-occurrence network of the 50 most frequent author keywords. Node size: number of co-occurrences.](../outputs/figures/fig_cooc.png){#fig-cooc}
+![Co-occurrence network of the 50 most frequent author keywords. Node size: number of co-occurrences.](../outputs/figures/tikz_fig_cooc.png){#fig-cooc}
 
 **Findings.** *Agent-based model* is the most central node and the main bridge between the behavioural
-community C1 and the learning communities C2 and C3: the two literatures meet almost only through this generic
-term. *Collusion* belongs to the market-making community C3, not to the manipulation community C4. Collusion is
-studied as an equilibrium outcome of interacting market makers, and manipulation as the strategy of a single
-adversarial agent. **None of the 50 terms refers to Theory of Mind, opponent modelling or trust.**
+community C1 and the learning communities: the two literatures meet almost only through this generic
+term. *Collusion* belongs to the market-making community C3, not to the manipulation terms of C4. Collusion is
+studied as an equilibrium outcome of interacting market makers, and manipulation as the strategy of an
+adversarial agent inside a simulated market. **None of the 50 terms refers to Theory of Mind, opponent modelling or trust.**
 
 ## Thematic map
 
@@ -75,7 +75,7 @@ kable(t[order(-t$freq), c("name", "freq", "centrality", "density", "Quadrant", "
       col.names = c("Theme", "Frequency", "Callon centrality", "Callon density", "Quadrant", "Other terms"))
 ```
 
-![Thematic map: bubble area proportional to theme frequency; dashed lines are the medians. Redrawn in pgfplots from the `thematicMap` output.](../outputs/figures/tikz_thematic_map.png){#fig-thematic width=75%}
+![Thematic map: bubble area proportional to theme frequency; dashed lines are the medians. Drawn by the pgfplots template *quadrant*.](../outputs/figures/tikz_fig_thematic.png){#fig-thematic width=75%}
 
 **Findings.** *Agent-based model*, *reinforcement learning* and *deep reinforcement learning* are **basic** themes:
 the highest centrality but density just below the median, the backbone of the field. Only *bounded rationality*
@@ -87,7 +87,7 @@ but below-median centrality: a **niche**, well developed inside and weakly conne
 
 ## Factorial analysis (MCA)
 
-![Conceptual structure map from multiple correspondence analysis of author keywords (min. degree 5).](../outputs/figures/fig_mca.png){#fig-mca width=70%}
+![Conceptual structure map from multiple correspondence analysis of author keywords (min. degree 5).](../outputs/figures/tikz_fig_mca.png){#fig-mca width=70%}
 
 Multiple correspondence analysis gives the same split by a method independent of networks: a small cluster
 of *behavioral finance*, *stylized facts* and *stock markets* separates on the second dimension. In the large

@@ -1,0 +1,14 @@
+x	y	h	label	ci	side
+0	0	0.4442	agent-based model	0	right
+0	0.5042	0.0683	behavioral finance	1	right
+0	0.6325	0.2392	reinforcement learning	2	right
+0	0.9317	0.0683	spoofing	3	right
+3.2	0	0.2823	agent-based model	0	right
+3.2	0.3423	0.0434	spoofing	3	right
+3.2	0.4457	0.1086	deep reinforcement learning	4	right
+3.2	0.6143	0.0434	multi-agent reinforcement learning	5	right
+3.2	0.7177	0.2823	multi-agent systems	6	right
+6.4	0	0.2523	agent-based model	0	right
+6.4	0.3123	0.2523	reinforcement learning	2	right
+6.4	0.6246	0.0421	multi-agent reinforcement learning	5	right
+6.4	0.7267	0.2733	multi-agent systems	6	right

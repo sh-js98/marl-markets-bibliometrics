@@ -13,5 +13,5 @@ title: "Step 4 – Descriptive overview"
 | `bradford` | `bradford.csv` | Bradford zones of the sources |
 
 All files are in `outputs/tables/`. Main values: 140 documents from 91 sources, 2015–2024, annual growth
-12.56 %, 12.19 citations per document, 4,132 cited references, 334 authors, 3.09 co-authors per document,
+12.56 %, 12.19 citations per document, 3,528 cited references, 331 authors, 3.09 co-authors per document,
 17.14 % international co-authorship.

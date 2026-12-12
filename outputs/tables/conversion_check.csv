@@ -1,0 +1,20 @@
+"item","scopus_csv","converted_wos_text","same"
+"Timespan","2015:2024","2015:2024",TRUE
+"Sources (Journals, Books, etc)","91","91",TRUE
+"Documents","140","140",TRUE
+"Annual Growth Rate %","12.56","12.56",TRUE
+"Average citations per doc","12.19","12.19",TRUE
+"article","77","77",TRUE
+"conference paper","62","62",TRUE
+"review","1","1",TRUE
+"Keywords Plus (ID)","644","644",TRUE
+"Author's Keywords (DE)","352","352",TRUE
+"Authors","334","334",TRUE
+"Author Appearances","433","433",TRUE
+"Single-authored docs","20","20",TRUE
+"Co-Authors per Doc","3.09","3.09",TRUE
+"International co-authorships %","17.14","17.14",TRUE
+"References","4936","4658",FALSE
+"local citations (sum of LCS)","92","95",FALSE
+"documents with the same LCS","140","137",TRUE
+"country appearances identical","-","yes",TRUE

@@ -68,7 +68,7 @@ authors
 | **RQ1** | Which themes organise the field, and which are central, specialised, basic or marginal? | co-occurrence network, thematic map, factorial analysis | [Conceptual structure](site/conceptual.qmd) |
 | **RQ2** | How have the themes changed between 2015 and 2024? | thematic evolution, trend topics | [Evolution](site/evolution.qmd) |
 | **RQ3** | On which earlier works does the field build, and do they form schools of thought? | RPYS, co-citation, historiograph | [Intellectual structure](site/intellectual.qmd) |
-| **RQ4** | Which research fronts and groups exist, and how do they collaborate? | coupling map, collaboration network, world map | [Research fronts and social structure](site/social.qmd) |
+| **RQ4** | Which research fronts and groups exist, and how do they collaborate? | coupling map, collaboration network, countries | [Research fronts and social structure](site/social.qmd) |
 | **RQ5** | Which documents, cited works and venues should be read next? | all of the above | [Reading list](site/reading-list.qmd) |
 
 ## Main findings
@@ -77,18 +77,18 @@ authors
    *bounded rationality*, *stylized facts*) and a learning-agent tradition (*reinforcement learning*,
    *multi-agent systems*, *deep* and *multi-agent RL*). They meet almost only through the generic term
    *agent-based model*, and they cite different canons.
-2. **Collusion is a niche of market microstructure.** *Collusion* sits with *market making*, *Nash equilibrium* and
-   *market microstructure* in the densest theme of the thematic map, which has below-median centrality.
+2. **Collusion sits inside market microstructure.** *Collusion* sits with *market making*, *Nash equilibrium* and
+   *market microstructure* in the densest theme of the thematic map, a small motor theme.
    Manipulation and spoofing form a separate line led by one group, with no successor theme after 2022.
 3. **Behavioural themes are fading.** *Behavioral finance* has no successor theme after 2020, while the growth of the
-   field moved from RL to multi-agent systems and then to deep and multi-agent RL.
-4. **Cognitively grounded learning agents are a small, high-impact front.** Seven documents, mostly from the
+   field moved from RL to multi-agent systems and multi-agent RL.
+4. **Learning-agent market models are a small, high-impact front.** Nine documents, led by the
    Lussange–Gutkin–Palminteri group, combine MARL markets with models of human learning. This front has the
    highest local citation impact.
 5. **The gap.** No document combines Theory of Mind or trust with *learning* trading agents. The next step is a
    focused review of the [reading list](site/reading-list.qmd).
 
-![Workflow of the investigation. The quantitative phase (stages 1, 2 and the descriptive part of 4) came first; this site reports stages 3, 5 and 6.](outputs/figures/tikz_workflow.png){#fig-workflow}
+![Workflow of the investigation. The quantitative phase (stages 1, 2 and the descriptive part of 4) came first; this site reports stages 3, 5 and 6.](outputs/figures/tikz_workflow_high.png){#fig-workflow}
 
 ## Material
 

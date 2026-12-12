@@ -1,0 +1,19 @@
+x	y	ci	label	anchor	dx	dy
+-0.8155	0.1456	0	agent-based model	east	-3.7	0
+0.9462	0.2992	0	reinforcement learning	east	-3.7	0
+1.1527	0.3434	0	multi-agent systems	south east	-2.59	2.59
+-0.7793	1.374	1	behavioral finance	west	3.7	0
+0.8332	-0.6693	0	deep reinforcement learning	east	-3.7	0
+0.7675	-1.3717	0	algorithmic trading	east	-3.7	0
+-0.6371	0.1434	0	financial markets	north	0	-3.7
+0.605	-1.1096	0	multi-agent reinforcement learning	east	-3.7	0
+-1.5491	-1.2634	0	market manipulation	north west	2.59	-2.59
+-1.0665	0.5387	0	bounded rationality	west	3.7	0
+0.7579	0.9307	0	market making	east	-3.7	0
+-0.2277	-0.3107	0	market microstructure	east	-3.7	0
+-0.0658	-0.4314	0	market simulation	west	3.7	0
+-1.0375	-0.7046	0	spoofing	east	-3.7	0
+-1.414	-1.6767	0	trading agents	west	3.7	0
+0.2723	-0.2218	0	artificial stock market	south west	2.59	2.59
+0.2869	2.7491	1	stock markets	west	3.7	0
+-0.9269	1.9849	1	stylized facts	west	3.7	0

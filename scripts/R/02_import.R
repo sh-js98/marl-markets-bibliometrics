@@ -1,21 +1,20 @@
-# Step 3a - Import the screened Scopus records into a bibliometrix data frame and merge the three queries.
-# Input : data/processed/scopus_Q{0,1,2}_kept.csv   (from scripts/python/01_screen.py)
-# Output: data/processed/M.rds                       (bibliographic data frame, 140 documents)
-#         outputs/tables/corpus_sets.csv             (documents per query combination)
+# Step 3a - Convert the refined table into the bibliometrix "text" format and import it.
+# Input : data/processed/corpus_refined.tsv  (exported by OpenRefine, scripts/R/01c_openrefine.R)
+# Output: data/processed/corpus_refined.txt  (Web of Science field-tagged plaintext)
+#         data/processed/M.rds                (bibliographic data frame, 140 documents)
+#         outputs/tables/corpus_sets.csv      (documents per query combination)
 source(here::here("scripts/R/_common.R"))
+source(here::here("scripts/R/lib/convert.R"))
 
-L <- lapply(c("Q0", "Q1", "Q2"), function(q) {
-  m <- convert2df(file.path(dir_proc, sprintf("scopus_%s_kept.csv", q)), dbsource = "scopus", format = "csv")
-  m$SET <- q; m
-})
-common_fields <- Reduce(intersect, lapply(L, names))
-M <- do.call(rbind, lapply(L, function(m) m[, common_fields]))
+f_tsv <- file.path(dir_proc, "corpus_refined.tsv")
+f_txt <- file.path(dir_proc, "corpus_refined.txt")
+refine_to_wos(f_tsv, f_txt)
+M <- convert2df(f_txt, dbsource = "wos", format = "plaintext")
 
-# remember in which queries each document was found, then de-duplicate:
-# 1) same Scopus record (UT = EID) found by two queries, 2) same title under two different EIDs
-sets <- tapply(M$SET, M$UT, function(s) paste(sort(unique(s)), collapse = "+"))
-M <- M[!duplicated(M$UT), ]; M$SETS <- sets[M$UT]
-M <- M[!duplicated(toupper(trimws(M$TI))), ]
+# ZQ carries the queries that found each document (duplicates across queries were merged in 01b_to_refine.R)
+d <- read_refine_tsv(f_tsv)
+M$SETS <- d$ZQ[match(M$UT, toupper(d$UT))]
+stopifnot(!anyNA(M$SETS), !anyDuplicated(M$UT))
 M <- M[order(M$PY), ]; rownames(M) <- M$SR
 
 cat("documents:", nrow(M), "\n"); print(table(M$SETS))

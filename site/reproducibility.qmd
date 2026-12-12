@@ -26,11 +26,12 @@ make check
 | Step | Script | Main outputs |
 |---|---|---|
 | 2 Screening | `scripts/python/01_screen.py` | `data/processed/scopus_Q*_kept.csv`, `prisma_counts.csv` |
+| 3 Curation | `scripts/R/01b_to_refine.R`, `01c_openrefine.R` (OpenRefine), `check_conversion.R` | `corpus_refined.tsv`, `openrefine/operations.json`, `conversion_check.csv` |
 | 3 Import, reference matching | `scripts/R/02_import.R`, `03_reference_matching.R` | `data/processed/M.rds` |
 | 4 Overview | `scripts/R/04_overview.R` | `main_info.csv`, `local_cited_docs.csv`, `bradford.csv` |
 | 5 Synthesis | `scripts/R/05_synthesis.R` | `outputs/exports/*.csv` |
 | 6 Options | `scripts/R/06_options.R` | `options_*.csv` |
-| 7 Figures | `07_worldmap.R`, `08_figures.py`, `09_pgfplots_data.py`, `10_tikz_figures.sh` | `outputs/figures/`, `outputs/pgfplots/` |
+| 7 Figures | `08_pgfplots_data.R`, `10_tikz_figures.sh` (templates in `paper/tikz/templates/`) | `outputs/pgfplots/`, `outputs/figures/` |
 | 8 Paper, website | `make paper`, `quarto render` | `paper/main.pdf`, `docs/` |
 
 ## Environments
@@ -40,8 +41,9 @@ make check
 | R | 4.3.3 | `renv.lock` |
 | bibliometrix | 5.5.0 | `renv.lock` (121 packages) |
 | Python | 3.13 | `requirements.txt` (venv), `environment.yml` (conda) |
-| pandas / numpy / matplotlib / networkx / adjustText | 3.0.5 / 2.5.3 / 3.11.2 / 3.7 / 1.4.0 | `requirements.txt` |
-| Quarto | 1.8 | |
+| OpenRefine | 3.8.7 | `openrefine/operations.json` |
+| pandas / numpy | 3.0.5 / 2.5.3 | `requirements.txt` |
+| Quarto | 1.6 or later | |
 | LaTeX | TeX Live 2023 or TinyTeX | |
 
 Every random step is seeded (`seed: 2026` in `config/params.yml`), and the figure labels are placed with a fixed

@@ -1,0 +1,35 @@
+% Class "twopanel": two time series on a shared year axis (top: bars of ya; bottom: bars or a line of yb),
+% optional labelled peaks in the bottom panel (<name>_peaks.dat: Year, ylab, label; <name>_peaklines.dat: x, y
+% segments separated by empty lines).                 \TwoPanelPlot[ya=Citations, yb=diffMedian5, peaks]{rpys}
+% meta: xmin, xmax, ymaxA, yminB, ymaxB
+\pgfkeys{/twopanel/.is family, /twopanel/.cd, width/.initial=\textwidth, heightA/.initial=3.4cm, heightB/.initial=3.4cm,
+  x/.initial=Year, ya/.initial=Citations, yb/.initial=diffMedian5, ylabelA/.initial={}, ylabelB/.initial={}, xlabel/.initial={},
+  typeB/.initial=bar, barwidth/.initial=3pt, xtickdistance/.initial=10, peaks/.is if=tppeaks}
+\newif\iftppeaks
+\newcommand{\TwoPanelPlot}[2][]{%
+  \tppeaksfalse\pgfkeys{/twopanel/.cd,#1}\tplmeta{#2}%
+  \pgfkeysgetvalue{/twopanel/x}\tpx \pgfkeysgetvalue{/twopanel/ya}\tpya \pgfkeysgetvalue{/twopanel/yb}\tpyb
+  \pgfkeysgetvalue{/twopanel/typeB}\tptype \def\tpbar{bar}
+  \begin{tikzpicture}
+  \begin{groupplot}[group style={group size=1 by 2, vertical sep=0.3cm, x descriptions at=edge bottom},
+    width=\pgfkeysvalueof{/twopanel/width}, xmin=\mv{#2}{xmin}, xmax=\mv{#2}{xmax}, axis lines=left,
+    xtick distance=\pgfkeysvalueof{/twopanel/xtickdistance}, xticklabel style={/pgf/number format/1000 sep={}},
+    ymajorgrids, grid style={cGrid}, table/col sep=tab]
+  \nextgroupplot[height=\pgfkeysvalueof{/twopanel/heightA}, ylabel={\pgfkeysvalueof{/twopanel/ylabelA}}, ymin=0, ymax=\mv{#2}{ymaxA}]
+    \addplot[ybar, bar width=\pgfkeysvalueof{/twopanel/barwidth}, fill=cBlue!60, draw=none] table[x expr=\thisrow{\tpx}, y expr=\thisrow{\tpya}] {\pgfdatadir/#2.dat};
+  \nextgroupplot[height=\pgfkeysvalueof{/twopanel/heightB}, ylabel={\pgfkeysvalueof{/twopanel/ylabelB}}, xlabel={\pgfkeysvalueof{/twopanel/xlabel}},
+    ymin=\mv{#2}{yminB}, ymax=\mv{#2}{ymaxB}, clip=false]
+    \ifx\tptype\tpbar
+      \addplot[ybar, bar width=\pgfkeysvalueof{/twopanel/barwidth}, fill=cOrange!80, draw=none] table[x expr=\thisrow{\tpx}, y expr=\thisrow{\tpyb}] {\pgfdatadir/#2.dat};
+    \else
+      \addplot[cOrange, thick, mark=*, mark size=1.4pt] table[x expr=\thisrow{\tpx}, y expr=\thisrow{\tpyb}] {\pgfdatadir/#2.dat};
+    \fi
+    \draw[cMuted] (axis cs:\mv{#2}{xmin},0) -- (axis cs:\mv{#2}{xmax},0);
+    \iftppeaks
+      \addplot[cMuted, densely dotted, empty line=jump] table[x=x, y=y] {\pgfdatadir/#2_peaklines.dat};
+      \addplot[only marks, mark=none, nodes near coords={\pgfplotspointmeta}, point meta=explicit symbolic,
+        every node near coord/.append style={font=\scriptsize, anchor=south, text=cInk, inner sep=1pt}]
+        table[x=Year, y=ylab, meta=label] {\pgfdatadir/#2_peaks.dat};
+    \fi
+  \end{groupplot}
+  \end{tikzpicture}}

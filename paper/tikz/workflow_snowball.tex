@@ -1,0 +1,34 @@
+% Low-level workflow: snowballing (Wohlin, 2014) with openalexR -- planned extension of stage 1.
+\begin{tikzpicture}[
+  execute at begin picture={\hyphenpenalty=10000},
+  font=\scriptsize,
+  proc/.style={draw=#1!70!black, fill=#1!10, rounded corners=2pt, line width=0.6pt, minimum height=0.6cm,
+               text width=2.6cm, align=center, inner sep=2pt},
+  dec/.style={draw=cOrange!80!black, fill=cOrange!8, diamond, aspect=2.2, line width=0.6pt, inner sep=0.5pt,
+              text width=1.45cm, align=center, font=\tiny},
+  arr/.style={-{Stealth[length=4.5pt]}, line width=0.7pt, draw=black!60},
+  lab/.style={font=\tiny, text=black!70},
+]
+  \node[proc=cBlue] (seed) at (0,0) {Start set\\{\tiny seed papers + most locally cited}};
+  \node[proc=cBlue] (back) at (-1.65,-1.35) {Backward\\{\tiny references: \texttt{oa\_fetch(cited\_by=)}}};
+  \node[proc=cBlue] (fwd)  at (1.65,-1.35)  {Forward\\{\tiny citing works: \texttt{oa\_fetch(cites=)}}};
+  \node[proc=cAqua] (cand) at (0,-2.7) {Candidates\\{\tiny remove already examined}};
+  \node[proc=cAqua] (crit) at (0,-3.8) {Basic criteria\\{\tiny 2015--2024, language, type}};
+  \node[proc=cAqua] (ta)   at (0,-4.9) {Title, venue, abstract};
+  \node[dec] (inc) at (0,-6.25) {included on full text?};
+  \node[proc=cYellow] (add) at (4.8,-6.25) {Add to set\\{\tiny becomes a seed}};
+  \node[dec] (new) at (4.8,-3.8) {new papers in this iteration?};
+  \node[proc=cViolet] (stop) at (4.8,-1.35) {Stop; merge with corpus\\{\tiny \texttt{mergeDbSources()}}};
+  \node[proc=cMuted] (rej) at (-3.0,-6.25) {Excluded\\{\tiny logged with reason}};
+
+  \draw[arr] (seed) -- (back); \draw[arr] (seed) -- (fwd);
+  \draw[arr] (back) -- (cand); \draw[arr] (fwd) -- (cand);
+  \draw[arr] (cand) -- (crit); \draw[arr] (crit) -- (ta); \draw[arr] (ta) -- (inc);
+  \draw[arr] (inc) -- node[lab, above] {yes} (add);
+  \draw[arr] (inc) -- node[lab, above] {no} (rej);
+  \draw[arr] (add) -- (new);
+  \draw[arr] (new) -- node[lab, right] {no} (stop);
+  \draw[arr] (new.east) -- ++(0.55,0) |- node[lab, pos=0.2, right] {yes: next iteration} ([yshift=2pt]seed.east);
+  \node[font=\tiny, text=black!60, align=left, anchor=north west, text width=3.0cm] at (-4.6,0.35)
+    {one iteration = backward + forward on every included paper (Wohlin, 2014); each round's date is logged.};
+\end{tikzpicture}

@@ -29,7 +29,7 @@ Tested with Python 3.13 in a virtual environment:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt    # pandas 3.0.5, numpy 2.5.3, matplotlib 3.11.2, networkx 3.7, adjustText 1.4.0
+pip install -r requirements.txt    # pandas 3.0.5, numpy 2.5.3 (screening and checks)
 ```
 
 Conda alternative with the same versions: `conda env create -f environment.yml && conda activate marl-biblio`.
@@ -46,8 +46,9 @@ The `Makefile` uses `.venv/bin/python` automatically when the virtual environmen
 ## Reproducibility measures
 
 * **Seeds.** `config/params.yml` sets `seed: 2026`. Every Louvain or k-means run in R is seeded with it.
-  The Python label placement (adjustText) uses a fixed iteration budget instead of its default one-second
-  time limit, so the figures do not depend on machine speed.
+  Figure labels are placed by a deterministic search in `08_pgfplots_data.R`, so the figures do not depend
+  on machine speed.
+* **OpenRefine.** The cleaning is the replayable history `openrefine/operations.json` (OpenRefine 3.8.7).
 * **Relative paths.** R uses `here::here()`, Python uses the location of the script; nothing refers to a
   user directory.
 * **Reference values.** `make check` compares 14 key numbers with `config/reference_values.csv`.

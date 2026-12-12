@@ -1,0 +1,18 @@
+% Class "scatterlabel": labelled points in a 2-D map, coloured by cluster (factorial analysis).
+% data <name>.dat: x, y, ci, label, anchor, dx, dy; meta: xmin, xmax, ymin, ymax
+\pgfkeys{/scatterlabel/.is family, /scatterlabel/.cd, width/.initial=\columnwidth, height/.initial=0.8\columnwidth,
+  xlabel/.initial={Dim 1}, ylabel/.initial={Dim 2}}
+\newcommand{\ScatterLabelPlot}[2][]{%
+  \pgfkeys{/scatterlabel/.cd,#1}\tplmeta{#2}%
+  \begin{tikzpicture}
+  \begin{axis}[width=\pgfkeysvalueof{/scatterlabel/width}, height=\pgfkeysvalueof{/scatterlabel/height},
+    xmin=\mv{#2}{xmin}, xmax=\mv{#2}{xmax}, ymin=\mv{#2}{ymin}, ymax=\mv{#2}{ymax}, axis lines=left, clip=false,
+    xlabel={\pgfkeysvalueof{/scatterlabel/xlabel}}, ylabel={\pgfkeysvalueof{/scatterlabel/ylabel}}, table/col sep=tab, colormap name=clusters, colormap access=piecewise const]
+    \draw[cGrid, dashed] (axis cs:0,\mv{#2}{ymin}) -- (axis cs:0,\mv{#2}{ymax});
+    \draw[cGrid, dashed] (axis cs:\mv{#2}{xmin},0) -- (axis cs:\mv{#2}{xmax},0);
+    \addplot[scatter, only marks, mark=*, mark size=2.2pt, point meta=\thisrow{ci}, point meta min=0, point meta max=10,
+      scatter/use mapped color={draw=white, fill=mapped color}] table[x=x, y=y] {\pgfdatadir/#2.dat};
+    \addplot[only marks, mark=none, placed labels, every node near coord/.append style={font=\scriptsize}]
+      table[x=x, y=y, meta=label] {\pgfdatadir/#2.dat};
+  \end{axis}
+  \end{tikzpicture}}

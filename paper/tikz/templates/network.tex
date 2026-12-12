@@ -1,0 +1,32 @@
+% Class "network": nodes at given positions, edges as straight segments (arrows when directed), labels placed by R.
+% data <name>_nodes.dat: x, y (both in [0,1]), size (pt), ci
+%      <name>_edges.dat: x, y, u, v, w           (segment from (x,y) to (x+u, y+v))
+%      <name>_labels.dat: x, y, label, anchor, dx, dy
+%      meta: W, H (plot size in pt used by R to place the labels); for a time axis: xticks, xticklabels, xmin, xmax
+%     \NetworkPlot[directed, timeaxis]{hist}
+\pgfkeys{/network/.is family, /network/.cd, width/.initial={}, height/.initial={}, directed/.is if=nwdirected,
+  timeaxis/.is if=nwtime, labelfont/.initial=\tiny, edgecolor/.initial=cMuted, edgeopacity/.initial=0.35, nodeopacity/.initial=0.9}
+\newif\ifnwdirected \newif\ifnwtime
+\newcommand{\NetworkPlot}[2][]{%
+  \nwdirectedfalse\nwtimefalse\tplmeta{#2}\pgfkeys{/network/.cd,width=\mv{#2}{W}pt, height=\mv{#2}{H}pt,#1}%
+  \ifnwtime\pgfplotsset{nw xaxis/.style={axis x line=bottom, xmin=\mv{#2}{xmin}, xmax=\mv{#2}{xmax}, xtick/.expanded={\mv{#2}{xticks}},
+      xticklabels/.expanded={\mv{#2}{xticklabels}}, xmajorgrids, grid style={cGrid!60}}}%
+  \else\pgfplotsset{nw xaxis/.style={xmin=-0.02, xmax=1.02, hide x axis}}\fi
+  \begin{tikzpicture}
+  \begin{axis}[scale only axis, width=\pgfkeysvalueof{/network/width}, height=\pgfkeysvalueof{/network/height},
+    ymin=-0.04, ymax=1.04, hide y axis, clip=false, table/col sep=tab, colormap name=clusters, colormap access=piecewise const, nw xaxis]
+    \ifnwdirected
+      \addplot[quiver={u=\thisrow{u}, v=\thisrow{v}, every arrow/.append style={-{Stealth[length=3.2pt, width=2.6pt]}}},
+        draw=\pgfkeysvalueof{/network/edgecolor}, draw opacity=\pgfkeysvalueof{/network/edgeopacity}, line width=0.45pt] table[x=x, y=y] {\pgfdatadir/#2_edges.dat};
+    \else
+      \addplot[quiver={u=\thisrow{u}, v=\thisrow{v}}, draw=\pgfkeysvalueof{/network/edgecolor}, draw opacity=\pgfkeysvalueof{/network/edgeopacity},
+        line width=0.35pt] table[x=x, y=y] {\pgfdatadir/#2_edges.dat};
+    \fi
+    \addplot[scatter, only marks, mark=*, point meta=\thisrow{ci}, point meta min=0, point meta max=10,
+      visualization depends on={\thisrow{size} \as \ms}, scatter/@pre marker code/.append style={/tikz/mark size=\ms},
+      scatter/use mapped color={draw=white, fill=mapped color}, fill opacity=\pgfkeysvalueof{/network/nodeopacity}]
+      table[x=x, y=y] {\pgfdatadir/#2_nodes.dat};
+    \addplot[only marks, mark=none, placed labels, every node near coord/.append style={font=\pgfkeysvalueof{/network/labelfont}, fill opacity=0.65}]
+      table[x=x, y=y, meta=label] {\pgfdatadir/#2_labels.dat};
+  \end{axis}
+  \end{tikzpicture}}

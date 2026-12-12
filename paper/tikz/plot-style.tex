@@ -1,6 +1,6 @@
 % Colours and pgfplots style shared by main.tex and the standalone figure build
-\providecommand{\pgfdatadir}{../outputs/pgfplots}  % data files written by scripts/python/09_pgfplots_data.py
-% palette (validated categorical order, light surface)
+\providecommand{\pgfdatadir}{../outputs/pgfplots}  % data files written by scripts/R/08_pgfplots_data.R
+% palette (categorical order, light surface)
 \definecolor{cBlue}{HTML}{2A78D6}
 \definecolor{cOrange}{HTML}{EB6834}
 \definecolor{cAqua}{HTML}{1BAF7A}
@@ -9,6 +9,11 @@
 \definecolor{cInk}{HTML}{222222}
 \definecolor{cMuted}{HTML}{666666}
 \definecolor{cGrid}{HTML}{D9D9D6}
+% cluster colours cC0 ... cC9 (one per community or theme) and cC10 (neutral)
+\colorlet{cC0}{cBlue}\colorlet{cC1}{cOrange}\colorlet{cC2}{cAqua}\colorlet{cC3}{cYellow}\colorlet{cC4}{cViolet}
+\definecolor{cC5}{HTML}{D63F7E}\definecolor{cC6}{HTML}{8A6A4B}\definecolor{cC7}{HTML}{39B5D6}
+\definecolor{cC8}{HTML}{9AAE2A}\definecolor{cC9}{HTML}{A0A0A0}\definecolor{cC10}{HTML}{8C8C8C}
+\pgfplotsset{colormap={clusters}{rgb255=(42,120,214) rgb255=(235,104,52) rgb255=(27,175,122) rgb255=(237,161,0) rgb255=(98,80,214) rgb255=(214,63,126) rgb255=(138,106,75) rgb255=(57,181,214) rgb255=(154,174,42) rgb255=(160,160,160) rgb255=(140,140,140)}}
 
 \pgfplotsset{every axis/.append style={font=\scriptsize, tick label style={font=\scriptsize}, label style={font=\scriptsize}, axis line style={cMuted}, tick style={cMuted}}}
-
+\input{tikz/templates/templates}

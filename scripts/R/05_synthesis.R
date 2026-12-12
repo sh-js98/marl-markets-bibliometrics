@@ -1,6 +1,6 @@
 # Step 5 - The SYNTHESIS analyses of biblioshiny, run with the parameters of config/params.yml.
 # Every result is written as plain CSV to outputs/exports/ so that the figures can be redrawn
-# (scripts/python/08_figures.py, paper/) without running R again.
+# (scripts/R/08_pgfplots_data.R, paper/tikz/) without running the analyses again.
 source(here::here("scripts/R/_common.R"))
 M <- load_corpus()
 set.seed(P$seed)
@@ -55,8 +55,23 @@ nets$cocit_sources <- export_network(quiet(networkPlot(N, normalize = p$normaliz
 # 8 historiograph (citation links inside the corpus)
 H <- histNetwork(M, min.citations = 1, sep = ";", verbose = FALSE)
 write.csv(H$histData, file.path(dir_exp, "hist_data.csv"), row.names = FALSE)
-NM <- H$NetMatrix; e <- which(as.matrix(NM) > 0, arr.ind = TRUE)
-write.csv(data.frame(citing = rownames(NM)[e[, 1]], cited = colnames(NM)[e[, 2]]), file.path(dir_exp, "hist_links.csv"), row.names = FALSE)
+# The citation links are rebuilt with the matching rule of histNetwork() for WoS data (first author, year, source
+# and DOI of each reference against the same key of every document): its NetMatrix drops the links of documents
+# without a DOI, because their key ends in a space that cocMatrix() trims away.
+Ms <- metaTagExtraction(M, Field = "SR")
+key <- paste(Ms$SR_FULL, "DOI", toupper(ifelse(is.na(Ms$DI), "", Ms$DI)))
+links <- do.call(rbind, lapply(seq_len(nrow(Ms)), function(i) {
+  r <- trimws(strsplit(Ms$CR[i], ";")[[1]]); if (!length(r)) return(NULL)
+  el <- strsplit(r, ",", fixed = TRUE)
+  au <- trimws(gsub("[ ]{2,}", "", gsub("\\.", " ", vapply(el, `[`, "", 1))))
+  py <- trimws(vapply(el, function(x) if (length(x) > 1) x[2] else "", "")); so <- trimws(vapply(el, function(x) if (length(x) > 2) x[3] else "", ""))
+  di <- trimws(vapply(strsplit(r, "DOI", fixed = TRUE), function(x) if (length(x) > 1) x[2] else "", ""))
+  hit <- match(paste(paste(au, py, so, sep = ", "), "DOI", di), key)
+  hit <- unique(hit[!is.na(hit) & hit != i])
+  if (length(hit)) data.frame(citing = key[i], cited = key[hit])
+}))
+stopifnot(all(links$cited %in% H$histData$Paper), nrow(links) == sum(H$histData$LCS))
+write.csv(links, file.path(dir_exp, "hist_links.csv"), row.names = FALSE)
 
 ## Social structure and research fronts ----------------------------------
 # 9 collaboration: authors and countries

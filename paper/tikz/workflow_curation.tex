@@ -1,0 +1,54 @@
+% Low-level workflow: curation and conversion (stage 2 of the high-level workflow).
+\begin{tikzpicture}[
+  execute at begin picture={\hyphenpenalty=10000},
+  font=\scriptsize,
+  file/.style={draw=black!55, fill=white, line width=0.5pt, minimum height=0.62cm, text width=2.6cm, align=center,
+               inner sep=2pt, tape, tape bend top=none},
+  proc/.style={draw=#1!70!black, fill=#1!10, rounded corners=2pt, line width=0.6pt, minimum height=0.62cm,
+               text width=2.45cm, align=center, inner sep=2pt},
+  op/.style={draw=cAqua!70!black, fill=white, rounded corners=1.5pt, line width=0.5pt, text width=3.1cm,
+             align=left, inner sep=2pt, font=\tiny},
+  arr/.style={-{Stealth[length=4.5pt]}, line width=0.7pt, draw=black!60},
+]
+  % ---------- top row: export -> screening -> TSV for OpenRefine
+  \node[file] (raw) at (0,0) {Scopus exports\\\texttt{scopus\_Q0/1/2.csv}};
+  \node[proc=cBlue] (scr) at (3.2,0) {\texttt{01\_screen.py}\\decisions by EID};
+  \node[proc=cAqua] (to) at (6.4,0) {\texttt{scopus\_to\_refine()}\\R};
+  \node[file] (in) at (9.7,0) {\texttt{corpus\_for\_refine.tsv}\\one column per tag};
+  \foreach \a/\b in {raw/scr, scr/to, to/in} \draw[arr] (\a) -- (\b);
+
+  % ---------- OpenRefine, stacked under the input file
+  \node[op, below=0.62cm of in] (o1) {\textbf{1} split multi-valued cells (``\texttt{; }'', C1 ``\texttt{ | }'')};
+  \node[op, below=2pt of o1] (o2) {\textbf{2} trim, collapse spaces; keywords lower case};
+  \node[op, below=2pt of o2] (o3) {\textbf{3} cluster: fingerprint, 2-gram, Levenshtein};
+  \node[op, below=2pt of o3] (o4) {\textbf{4} thesaurus mass-edit; AU follows AF};
+  \node[op, below=2pt of o4] (o5) {\textbf{5} join cells back with ``\texttt{; }''};
+  \node[font=\tiny\bfseries, text=cAqua!70!black, anchor=south] (ot) at ([yshift=1pt]o1.north) {OpenRefine 3.8, per field};
+  \begin{scope}[on background layer]
+    \node[draw=cAqua, fill=cAqua!6, rounded corners=4pt, line width=0.8pt, inner sep=3pt, fit=(ot)(o1)(o5)] (OR) {};
+  \end{scope}
+  \node[file, below=0.5cm of OR] (out) {\texttt{corpus\_refined.tsv}\\exported by OpenRefine};
+  \draw[arr] (in) -- (OR);
+  \draw[arr] (OR) -- (out);
+  \node[font=\tiny, text=black!65, align=left, anchor=west] at ([xshift=4pt]OR.east)
+    {fields:\\DE, ID keywords\\AU, AF authors\\C1 affiliations\\[3pt]history saved as\\\texttt{operations.json}};
+
+  % ---------- bottom row: writer -> WoS text -> bibliometrix
+  \node[proc=cAqua] (wr) at (6.4,0 |- out) {\texttt{refine\_to\_wos()}\\R};
+  \node[file] (txt) at (3.2,0 |- out) {\texttt{corpus\_refined.txt}\\WoS field-tagged text};
+  \node[proc=cYellow] (c2d) at (0,0 |- out) {\texttt{convert2df}\\\texttt{dbsource = "wos"}};
+  \foreach \a/\b in {out/wr, wr/txt, txt/c2d} \draw[arr] (\a) -- (\b);
+  \node[proc=cYellow, below=0.55cm of c2d] (chk) {round-trip check\\vs.\ direct Scopus import};
+  \node[file, right=0.6cm of chk] (M) {\texttt{M.rds}: 140 documents};
+  \draw[arr] (c2d) -- (chk);
+  \draw[arr] (chk) -- (M);
+
+  % ---------- writer rules, in the free space
+  \node[draw=black!25, fill=black!3, rounded corners=3pt, text width=7.2cm, align=left, font=\tiny, inner sep=4pt,
+        anchor=north west] at ([yshift=-0.55cm]raw.south west)
+    {\textbf{Writer rules (\texttt{refine\_to\_wos})}\\
+     header \texttt{FN}, \texttt{VR}; each record \texttt{PT J} \ldots\ \texttt{ER}; file ends with \texttt{EF}\\
+     AU, AF, CR: one value per line, 3-space continuation\\
+     DE, ID: inline, separated by ``\texttt{; }''; C1: one address per line, ending with ``.''\\
+     Scopus references rewritten as \texttt{AUTHOR I, YEAR, SOURCE, V, P, DOI};\\ references to corpus documents in the canonical form \texttt{AU, PY, J9, V, P, DOI}};
+\end{tikzpicture}

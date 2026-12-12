@@ -1,0 +1,23 @@
+% Class "hbar": ranked horizontal bars, optionally stacked in two parts.
+% data <name>.dat: rank, label, <x> [, <x2>]          \HBarPlot[x=docs, xlabel={Documents}]{sources}
+\pgfkeys{/hbar/.is family, /hbar/.cd, width/.initial=\columnwidth, height/.initial=5cm, x/.initial=docs, x2/.initial={},
+  xlabel/.initial={}, color/.initial=cBlue, color2/.initial=cOrange, legend/.initial={}, legend2/.initial={}}
+\newcommand{\HBarPlot}[2][]{%
+  \pgfkeys{/hbar/.cd,#1}%
+  \pgfkeysgetvalue{/hbar/x}\hbx \pgfkeysgetvalue{/hbar/x2}\hbxx
+  \begin{tikzpicture}
+  \begin{axis}[xbar stacked, bar width=6pt, width=\pgfkeysvalueof{/hbar/width}, height=\pgfkeysvalueof{/hbar/height},
+    y dir=reverse, ytick=data, yticklabels from table={\pgfdatadir/#2.dat}{label}, table/col sep=tab,
+    xmin=0, enlarge y limits=0.06, enlarge x limits={upper, value=0.12}, axis lines=left, xmajorgrids, grid style={cGrid},
+    y tick label style={font=\scriptsize, text=cInk}, xlabel={\pgfkeysvalueof{/hbar/xlabel}},
+    legend style={draw=none, font=\scriptsize, at={(0.98,0.03)}, anchor=south east, legend cell align=left}, reverse legend=false]
+    \addplot[fill=\pgfkeysvalueof{/hbar/color}, draw=none] table[x expr=\thisrow{\hbx}, y=rank] {\pgfdatadir/#2.dat};
+    \ifx\hbxx\empty\else
+      \addplot[fill=\pgfkeysvalueof{/hbar/color2}, draw=none,
+        nodes near coords={\pgfmathprintnumber{\pgfplotspointmeta}}, point meta=explicit,
+        every node near coord/.append style={font=\scriptsize, text=cInk, anchor=west}]
+        table[x expr=\thisrow{\hbxx}, y=rank, meta expr=\thisrow{\hbx}+\thisrow{\hbxx}] {\pgfdatadir/#2.dat};
+      \legend{\pgfkeysvalueof{/hbar/legend},\pgfkeysvalueof{/hbar/legend2}}
+    \fi
+  \end{axis}
+  \end{tikzpicture}}

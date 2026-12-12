@@ -10,7 +10,7 @@ source("site/_setup.R")
 The investigation follows the Search → Appraisal → Analysis → Synthesis cycle on which biblioshiny is
 organised (Aria & Cuccurullo, 2017), with a final *Selection* step that turns the maps into a reading list.
 
-![Workflow. The dashed arrow is the feedback loop: a cluster that reveals a missing term sends the search back for a new version.](../outputs/figures/tikz_workflow.png){#fig-workflow}
+![Workflow. The dashed arrow is the feedback loop: a cluster that reveals a missing term sends the search back for a new version.](../outputs/figures/tikz_workflow_high.png){#fig-workflow}
 
 ## Search
 
@@ -79,7 +79,7 @@ rules (E1 not a financial market, E2 single agent, E3 not about trading agents).
 
 ::: {.columns}
 ::: {.column width="48%"}
-![PRISMA 2020 flow diagram, drawn from `outputs/tables/prisma_counts.csv`.](../outputs/figures/fig_prisma.png){#fig-prisma}
+![PRISMA 2020 flow diagram, drawn from `outputs/tables/prisma_counts.csv`.](../outputs/figures/tikz_fig_prisma.png){#fig-prisma}
 :::
 ::: {.column width="4%"}
 :::
@@ -138,15 +138,26 @@ rm_ <- tab("reference_matching.csv")
 th <- read.csv("config/thesaurus.csv")
 ```
 
-* **Import.** `convert2df()` reads the three kept exports; they are merged, and a `SETS` field records which
-  queries found each document. Duplicates are removed by Scopus identifier and by normalised title.
-* **Reference matching.** `applyReferenceMatching(threshold = 0.9)` merges spelling variants of the same cited
-  work (Gode and Sunder 1993 had 10, Fama 1970 had 11): `r fmt(rm_$distinct_references[1])` →
+* **Conversion tools.** `scopus_to_refine()` (also `wos_to_refine()` for a Web of Science export) turns the three
+  kept exports into one table, one row per document and one column per WoS field tag; duplicates found by two
+  queries become one row whose `ZQ` field lists the queries. `refine_to_wos()` writes the refined table as Web of
+  Science plaintext, which `convert2df(dbsource = "wos", format = "plaintext")` reads. The check against the direct
+  Scopus import is in `outputs/tables/conversion_check.csv` (identical main information; three more local citations).
+* **OpenRefine.** Keywords (DE, ID), authors (AU, AF) and addresses (C1) are split, trimmed, clustered
+  (fingerprint, 2-gram, Levenshtein), mass-edited with the thesaurus and joined again, through the HTTP API of
+  OpenRefine 3.8. The history is [`openrefine/operations.json`](https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/openrefine/operations.json)
+  (replay it with *Undo/Redo → Apply*); every change is listed in `outputs/tables/openrefine_edits.csv`.
+
+![Low-level workflow of the curation.](../outputs/figures/tikz_workflow_curation.png){#fig-curation}
+
+* **Reference matching.** `applyReferenceMatching(threshold = 0.9)` merges variants of the same cited
+  work (first author, year, ISO 4 journal, volume, page): `r fmt(rm_$distinct_references[1])` →
   **`r fmt(rm_$distinct_references[2])`** distinct cited works. Fragments shorter than 25 characters are removed.
 * **Keyword thesaurus.** `r length(unique(th$canonical))` synonym groups (`r nrow(th)` variants) in
   [`config/thesaurus.csv`](https://github.com/sh-js98/marl-markets-bibliometrics/blob/main/config/thesaurus.csv) merge
   author-keyword spellings, for example *MARL* and *multiagent reinforcement learning* into
-  *multi-agent reinforcement learning*. Generic terms (*commerce*, *investments*, ...) are removed.
+  *multi-agent reinforcement learning*; OpenRefine applies it to the data, and the analyses use it again.
+  Generic terms (*commerce*, *investments*, ...) are removed.
 * **Seed.** Community detection is randomised; every run uses `seed: 2026` from `config/params.yml`.
 
 ## Analyses chosen and why

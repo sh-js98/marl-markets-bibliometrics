@@ -1,0 +1,1142 @@
+[
+  {
+    "op": "core/multivalued-cell-split",
+    "columnName": "DE",
+    "keyColumnName": "PT",
+    "mode": "separator",
+    "separator": "; ",
+    "regex": false,
+    "description": "Split multi-valued cells in column DE"
+  },
+  {
+    "op": "core/multivalued-cell-split",
+    "columnName": "ID",
+    "keyColumnName": "PT",
+    "mode": "separator",
+    "separator": "; ",
+    "regex": false,
+    "description": "Split multi-valued cells in column ID"
+  },
+  {
+    "op": "core/multivalued-cell-split",
+    "columnName": "AU",
+    "keyColumnName": "PT",
+    "mode": "separator",
+    "separator": "; ",
+    "regex": false,
+    "description": "Split multi-valued cells in column AU"
+  },
+  {
+    "op": "core/multivalued-cell-split",
+    "columnName": "AF",
+    "keyColumnName": "PT",
+    "mode": "separator",
+    "separator": "; ",
+    "regex": false,
+    "description": "Split multi-valued cells in column AF"
+  },
+  {
+    "op": "core/multivalued-cell-split",
+    "columnName": "C1",
+    "keyColumnName": "PT",
+    "mode": "separator",
+    "separator": " | ",
+    "regex": false,
+    "description": "Split multi-valued cells in column C1"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "DE",
+    "expression": "grel:value.replace(/\\s+/, \" \").trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column DE using expression grel:value.replace(/\\s+/, \" \").trim()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "ID",
+    "expression": "grel:value.replace(/\\s+/, \" \").trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column ID using expression grel:value.replace(/\\s+/, \" \").trim()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "AU",
+    "expression": "grel:value.replace(/\\s+/, \" \").trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column AU using expression grel:value.replace(/\\s+/, \" \").trim()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "AF",
+    "expression": "grel:value.replace(/\\s+/, \" \").trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column AF using expression grel:value.replace(/\\s+/, \" \").trim()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "C1",
+    "expression": "grel:value.replace(/\\s+/, \" \").trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column C1 using expression grel:value.replace(/\\s+/, \" \").trim()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "DE",
+    "expression": "grel:value.toLowercase().replace(/[\\u2010\\u2011\\u2013]/, \"-\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column DE using expression grel:value.toLowercase().replace(/[\\u2010\\u2011\\u2013]/, \"-\")"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "ID",
+    "expression": "grel:value.toLowercase().replace(/[\\u2010\\u2011\\u2013]/, \"-\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column ID using expression grel:value.toLowercase().replace(/[\\u2010\\u2011\\u2013]/, \"-\")"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "DE",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "multiagent system"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "multi-agent system"
+      },
+      {
+        "from": [
+          "crypto-currency"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cryptocurrency"
+      },
+      {
+        "from": [
+          "agentbased modelling"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based modelling"
+      },
+      {
+        "from": [
+          "multiagent"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "multi-agent"
+      }
+    ],
+    "description": "Mass edit cells in column DE"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "DE",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "deep q-network"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "deep q network"
+      },
+      {
+        "from": [
+          "multi agent"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "multi-agent"
+      },
+      {
+        "from": [
+          "high frequency trading"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "high-frequency trading"
+      },
+      {
+        "from": [
+          "agent based modelling"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based modelling"
+      },
+      {
+        "from": [
+          "agent based models"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based models"
+      },
+      {
+        "from": [
+          "agent based simulation"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based simulation"
+      },
+      {
+        "from": [
+          "agent based modeling"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based modeling"
+      }
+    ],
+    "description": "Mass edit cells in column DE"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "DE",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "agent-based models",
+          "agents-based model"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based model"
+      },
+      {
+        "from": [
+          "agents-based model"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based model"
+      },
+      {
+        "from": [
+          "zero-intelligence trader"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zero-intelligence traders"
+      },
+      {
+        "from": [
+          "continuous double auctions"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "continuous double auction"
+      },
+      {
+        "from": [
+          "financial market"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "financial markets"
+      },
+      {
+        "from": [
+          "fat tails"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "fat tail"
+      },
+      {
+        "from": [
+          "limit order books"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limit order book"
+      },
+      {
+        "from": [
+          "behavioural finance"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "behavioral finance"
+      },
+      {
+        "from": [
+          "agent-based modeling"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based modelling"
+      },
+      {
+        "from": [
+          "agent-based models"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based model"
+      },
+      {
+        "from": [
+          "stock market"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "stock markets"
+      },
+      {
+        "from": [
+          "artificial stock markets"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "artificial stock market"
+      },
+      {
+        "from": [
+          "market simulations"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "market simulation"
+      },
+      {
+        "from": [
+          "artificial financial market"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "artificial financial markets"
+      },
+      {
+        "from": [
+          "social network"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "social networks"
+      },
+      {
+        "from": [
+          "portfolio optimization"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "portfolio optimisation"
+      },
+      {
+        "from": [
+          "market makers"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "market maker"
+      },
+      {
+        "from": [
+          "multi-agent system"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "multi-agent systems"
+      }
+    ],
+    "description": "Mass edit cells in column DE"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "ID",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "reinforcement, psychology"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "reinforcement (psychology)"
+      },
+      {
+        "from": [
+          "cryptocurrency"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "crypto-currency"
+      },
+      {
+        "from": [
+          "making decision"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "decision making"
+      }
+    ],
+    "description": "Mass edit cells in column ID"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "ID",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "deep q-network"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "deep q network"
+      },
+      {
+        "from": [
+          "machine-learning"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "machine learning"
+      }
+    ],
+    "description": "Mass edit cells in column ID"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "ID",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "reinforcement learnings"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "reinforcement learning"
+      },
+      {
+        "from": [
+          "uncertainty quantifications"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "uncertainty quantification."
+      },
+      {
+        "from": [
+          "investment"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "investments"
+      },
+      {
+        "from": [
+          "algorithms"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "algorithm"
+      },
+      {
+        "from": [
+          "portfolio management"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "portfolio managements"
+      },
+      {
+        "from": [
+          "financial market"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "financial markets"
+      },
+      {
+        "from": [
+          "risks management"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "risk management"
+      },
+      {
+        "from": [
+          "learning algorithm"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "learning algorithms"
+      }
+    ],
+    "description": "Mass edit cells in column ID"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "DE",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "marl",
+          "multiagent reinforcement learning",
+          "multi-agent reinforcement learning (marl)",
+          "multi-agent deep reinforcement learning",
+          "multiagent deep reinforcement learning",
+          "deep multi-agent reinforcement learning"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "multi-agent reinforcement learning"
+      },
+      {
+        "from": [
+          "reinforcement learning (rl)",
+          "rl"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "reinforcement learning"
+      },
+      {
+        "from": [
+          "deep reinforcement learning (drl)",
+          "drl"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "deep reinforcement learning"
+      },
+      {
+        "from": [
+          "agent-based models",
+          "agent-based modeling",
+          "agent-based modelling",
+          "agent based modeling",
+          "agent based model",
+          "agent-based simulation",
+          "agent-based simulations",
+          "abm",
+          "agent based simulation",
+          "agent-based computational economics",
+          "agent-based"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based model"
+      },
+      {
+        "from": [
+          "multi-agent system",
+          "multiagent systems",
+          "multiagent system",
+          "multi-agent",
+          "mas",
+          "multi agent systems",
+          "multi-agent simulation"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "multi-agent systems"
+      },
+      {
+        "from": [
+          "limit order books",
+          "order book"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limit order book"
+      },
+      {
+        "from": [
+          "high frequency trading",
+          "hft"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "high-frequency trading"
+      },
+      {
+        "from": [
+          "financial market"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "financial markets"
+      },
+      {
+        "from": [
+          "stock market"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "stock markets"
+      },
+      {
+        "from": [
+          "artificial stock markets",
+          "artificial financial market",
+          "artificial market",
+          "artificial markets"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "artificial stock market"
+      },
+      {
+        "from": [
+          "behavioural finance"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "behavioral finance"
+      },
+      {
+        "from": [
+          "manipulation",
+          "price manipulation"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "market manipulation"
+      },
+      {
+        "from": [
+          "heterogeneous agent models",
+          "heterogeneous agents",
+          "heterogeneous beliefs"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "heterogeneous agent model"
+      },
+      {
+        "from": [
+          "q learning",
+          "deep q-learning",
+          "deep q-network",
+          "dqn"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "q-learning"
+      },
+      {
+        "from": [
+          "market maker",
+          "market makers"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "market making"
+      },
+      {
+        "from": [
+          "automated trading",
+          "algorithmic trading strategies"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "algorithmic trading"
+      },
+      {
+        "from": [
+          "tacit collusion",
+          "algorithmic collusion",
+          "pseudo collusion"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "collusion"
+      }
+    ],
+    "description": "Mass edit cells in column DE"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "ID",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "marl",
+          "multiagent reinforcement learning",
+          "multi-agent reinforcement learning (marl)",
+          "multi-agent deep reinforcement learning",
+          "multiagent deep reinforcement learning",
+          "deep multi-agent reinforcement learning"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "multi-agent reinforcement learning"
+      },
+      {
+        "from": [
+          "reinforcement learning (rl)",
+          "rl"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "reinforcement learning"
+      },
+      {
+        "from": [
+          "deep reinforcement learning (drl)",
+          "drl"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "deep reinforcement learning"
+      },
+      {
+        "from": [
+          "agent-based models",
+          "agent-based modeling",
+          "agent-based modelling",
+          "agent based modeling",
+          "agent based model",
+          "agent-based simulation",
+          "agent-based simulations",
+          "abm",
+          "agent based simulation",
+          "agent-based computational economics",
+          "agent-based"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agent-based model"
+      },
+      {
+        "from": [
+          "multi-agent system",
+          "multiagent systems",
+          "multiagent system",
+          "multi-agent",
+          "mas",
+          "multi agent systems",
+          "multi-agent simulation"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "multi-agent systems"
+      },
+      {
+        "from": [
+          "limit order books",
+          "order book"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limit order book"
+      },
+      {
+        "from": [
+          "high frequency trading",
+          "hft"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "high-frequency trading"
+      },
+      {
+        "from": [
+          "financial market"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "financial markets"
+      },
+      {
+        "from": [
+          "stock market"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "stock markets"
+      },
+      {
+        "from": [
+          "artificial stock markets",
+          "artificial financial market",
+          "artificial market",
+          "artificial markets"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "artificial stock market"
+      },
+      {
+        "from": [
+          "behavioural finance"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "behavioral finance"
+      },
+      {
+        "from": [
+          "manipulation",
+          "price manipulation"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "market manipulation"
+      },
+      {
+        "from": [
+          "heterogeneous agent models",
+          "heterogeneous agents",
+          "heterogeneous beliefs"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "heterogeneous agent model"
+      },
+      {
+        "from": [
+          "q learning",
+          "deep q-learning",
+          "deep q-network",
+          "dqn"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "q-learning"
+      },
+      {
+        "from": [
+          "market maker",
+          "market makers"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "market making"
+      },
+      {
+        "from": [
+          "automated trading",
+          "algorithmic trading strategies"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "algorithmic trading"
+      },
+      {
+        "from": [
+          "tacit collusion",
+          "algorithmic collusion",
+          "pseudo collusion"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "collusion"
+      }
+    ],
+    "description": "Mass edit cells in column ID"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "AF",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "Wellman, Michael P"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Wellman, Michael P."
+      },
+      {
+        "from": [
+          "Usha Devi, N.S.S.S.N."
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Devi, N.S.S.S.N. Usha"
+      }
+    ],
+    "description": "Mass edit cells in column AF"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "AF",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "Lee, Raymond S.T."
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Lee, Raymond S. T."
+      },
+      {
+        "from": [
+          "Weilman, Michael P."
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Wellman, Michael P."
+      },
+      {
+        "from": [
+          "Vyetrenko, Svitlana S"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Vyetrenko, Svitlana"
+      }
+    ],
+    "description": "Mass edit cells in column AF"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "AU",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "Weilman, MP"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Wellman, MP"
+      },
+      {
+        "from": [
+          "Usha Devi, NSSSN"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Devi, NSSSNU"
+      },
+      {
+        "from": [
+          "Vyetrenko, SS"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Vyetrenko, S"
+      }
+    ],
+    "description": "Mass edit cells in column AU"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "C1",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "[Jennings, NR] Departments of Computing and Electrical and Electronic Engineering, Imperial College London, London, United Kingdom"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "[Jennings, NR] Departments of Computing and Electrical and Electronic Engineering, Imperial College London, United Kingdom"
+      },
+      {
+        "from": [
+          "[Polukarov, M] Department of Informatics, Kings College London, United Kingdom"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "[Polukarov, M] Department of Informatics, King's College London, London, United Kingdom"
+      },
+      {
+        "from": [
+          "UMR 8129, Département des Études Cognitives, École Normale Supérieure, Institut Jean-Nicod, 29 rue d’Ulm, Paris, 75005, France"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Département des Études Cognitives, Institut Jean-Nicod, UMR 8129, École Normale Supérieure, 29 rue d’Ulm, Paris, 75005, France"
+      },
+      {
+        "from": [
+          "[Pruna, RT] School of Electronics & Computer Science, University of Southampton, United Kingdom"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "[Pruna, RT] School of Electronics & Computer Science, University of Southampton, Southampton, United Kingdom"
+      },
+      {
+        "from": [
+          "[Hirano, M; Izumi, K] The University of Tokyo, School of Engineering, Tokyo, Japan"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "[Hirano, M; Izumi, K] School of Engineering, The University of Tokyo, Tokyo, Japan"
+      },
+      {
+        "from": [
+          "Center for Cognition and Decision Making, Department of Psychology, NU University Higher School of Economics, 8 Myasnitskaya st, Moscow, 101000, Russian Federation"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "Department of Psychology, Center for Cognition and Decision Making, NU University Higher School of Economics, 8 Myasnitskaya st, Moscow, 101000, Russian Federation"
+      },
+      {
+        "from": [
+          "[Lussange, J] Group for Neural Theory, Laboratoire des Neurosciences Cognitives et Computationnelles, INSERM U960, Département des Études Cognitives, École Normale Supérieure, 29 rue d’Ulm, Paris, 75005, France"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "[Lussange, J] Group for Neural Theory, Département des Études Cognitives, Laboratoire des Neurosciences Cognitives et Computationnelles, INSERM U960, École Normale Supérieure, 29 rue d’Ulm, Paris, 75005, France"
+      }
+    ],
+    "description": "Mass edit cells in column C1"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "C1",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "[Chen, C-T] Department of Computer Science, National Yang Ming Chiao Tung University, 1001 University Road, Hsinchu, 30010, Taiwan"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "[Chen, C-T] Department of Computer Science, National Yang Ming Chiao Tung University, 1001 University Road, Hsinchu, 300, Taiwan"
+      }
+    ],
+    "description": "Mass edit cells in column C1"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "DE",
+    "keyColumnName": "PT",
+    "separator": "; ",
+    "description": "Join multi-valued cells in column DE"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "ID",
+    "keyColumnName": "PT",
+    "separator": "; ",
+    "description": "Join multi-valued cells in column ID"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "AU",
+    "keyColumnName": "PT",
+    "separator": "; ",
+    "description": "Join multi-valued cells in column AU"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "AF",
+    "keyColumnName": "PT",
+    "separator": "; ",
+    "description": "Join multi-valued cells in column AF"
+  },
+  {
+    "op": "core/multivalued-cell-join",
+    "columnName": "C1",
+    "keyColumnName": "PT",
+    "separator": " | ",
+    "description": "Join multi-valued cells in column C1"
+  }
+]

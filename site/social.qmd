@@ -12,29 +12,31 @@ source("site/_setup.R")
 Documents that cite the same works are coupled (Kessler, 1963). The coupling map groups the corpus into
 research fronts and places them by centrality and by local citation impact.
 
-![Coupling map of documents (cited references, local impact, Louvain). Bubble area: number of documents in the front. Redrawn in pgfplots.](../outputs/figures/tikz_coupling_map.png){#fig-coupling width=70%}
+![Coupling map of documents (cited references, local impact, Louvain). Bubble area: number of documents in the front. Drawn by a pgfplots template.](../outputs/figures/tikz_fig_coupling.png){#fig-coupling width=70%}
 
 ```{r}
 #| label: tbl-fronts
 #| tbl-cap: "Research fronts. Central documents are the members with the highest normalised local citation score."
-cpl <- read.csv("outputs/pgfplots/coupling.dat", sep = "\t")
+cpl <- ex("coupling_clusters.csv")
+lab <- unlist(yaml::read_yaml("config/figure_labels.yml")$coupling_fronts)[as.character(cpl$group)]
 cd <- ex("coupling_docs.csv")
 top <- sapply(cpl$group, function(g) { d <- cd[cd$Cluster == g, ]; d <- d[order(-d$NormalizedLocalCitationScore), ]
-  paste(tools::toTitleCase(tolower(sub(",.*?, (\\d{4}),.*", " \\1", head(d$documents, 4)))), collapse = "; ") })
-kable(data.frame(Front = cpl$label, Documents = cpl$freq, Centrality = cpl$centrality, Impact = cpl$impact, `Central documents` = top, check.names = FALSE),
+  paste(tools::toTitleCase(tolower(sub("^([^,]+), (\\d{4}),.*", "\\1 \\2", head(d$documents, 4)))), collapse = "; ") })
+kable(data.frame(Front = lab, Documents = cpl$freq, Centrality = cpl$centrality, Impact = cpl$impact, `Central documents` = top, check.names = FALSE),
       digits = 2, row.names = FALSE)
 ```
 
 **Findings.** C1 *MARL trading and portfolios* is the largest front with high impact. C2 *behavioural ABMs* is
 central but has the lowest impact of the large fronts. C3 *manipulation and spoofing* is the Michigan front.
-**C4 *cognitive RL market models*** (Lussange, Gutkin and colleagues) is small, seven documents, but has the highest
+**C5 *learning-agent market models*** (Lussange, Gutkin and colleagues, with the calibrated models of Mansurov
+et al. and Fratrič et al.) is small, nine documents, but has the highest
 impact and centrality: learning agents with a cognitive grounding, studied at the level of the whole market.
 It is the closest existing front to the planned research; Cont and Xiong (2024) and Cartea et al. (2022) provide
 the collusion side.
 
 ## Collaboration network
 
-![Collaboration network of the most productive authors (Louvain, modularity 0.778). Groups are named after their two most connected authors.](../outputs/figures/fig_collab.png){#fig-collab}
+![Collaboration network of the most productive authors (Louvain, modularity 0.778). Groups are named after their two most connected authors.](../outputs/figures/tikz_fig_collab.png){#fig-collab}
 
 ```{r}
 #| label: tbl-groups

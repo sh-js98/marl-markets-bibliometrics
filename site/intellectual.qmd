@@ -12,7 +12,7 @@ source("site/_setup.R")
 RPYS counts the cited references by publication year and highlights the years whose count exceeds the
 five-year median (Marx et al., 2014). The peaks point to the works that founded a field.
 
-![RPYS, 1960–2015 (later years always exceed the median and are left out). Top: cited references per year. Bottom: deviation from the five-year median, with the landmark works behind each peak.](../outputs/figures/tikz_rpys.png){#fig-rpys}
+![RPYS, 1960–2015 (later years always exceed the median and are left out). Top: cited references per year. Bottom: deviation from the five-year median, with the landmark works behind each peak.](../outputs/figures/tikz_fig_rpys.png){#fig-rpys}
 
 ```{r}
 #| label: tbl-rpys
@@ -33,7 +33,7 @@ Reinforcement learning enters the knowledge base only as a method, through Sutto
 
 ## Co-citation of references
 
-![Co-citation network of the 40 most cited references (Louvain, modularity 0.199).](../outputs/figures/fig_cocit.png){#fig-cocit}
+![Co-citation network of the 40 most cited references (Louvain, modularity 0.170).](../outputs/figures/tikz_fig_cocit.png){#fig-cocit}
 
 ```{r}
 #| label: tbl-cocit
@@ -46,10 +46,10 @@ cl$Cluster <- c("1 ABM foundations, stylised facts, RL methods", "2 Heterogeneou
 kable(cl, row.names = FALSE)
 ```
 
-Cluster 1 combines the agent-based foundations with the RL methods, and also contains two works on how humans
-learn from rewards (Lefebvre et al. 2017; Momennejad et al. 2017), brought in by the Lussange et al. papers,
-the only line that grounds trading agents in models of human learning. Cluster 2 is the classic
-heterogeneous-agent school (Chiarella, Brock and Hommes, Levy, Lux, Beja and Goldman, Grossman and Stiglitz).
+Cluster 1 combines the agent-based foundations (Fama, Cont, Lux and Marchesi, Gode and Sunder, Farmer and Foley)
+with the RL methods (Watkins, Mnih et al., Silver et al., Schulman et al.) and the RL market-making papers of
+Spooner et al. and Ganesh et al. Cluster 2 is the classic heterogeneous-agent school (Chiarella, Brock and Hommes,
+Lux, Alfarano et al., Beja and Goldman, Day and Huang, LeBaron, Kyle).
 
 ## Co-cited sources
 
@@ -65,7 +65,7 @@ remain separate nodes, a limitation of source extraction from Scopus references.
 
 ## Historiograph
 
-![Historiograph: documents with at least two local citations and the documents citing them; arrows from citing to cited; colour gives the query set.](../outputs/figures/fig_hist.png){#fig-hist}
+![Historiograph: documents with at least two local citations and the documents citing them; arrows from citing to cited; colour gives the query set.](../outputs/figures/tikz_fig_hist.png){#fig-hist}
 
 ```{r}
 #| label: tbl-lcs
@@ -78,4 +78,4 @@ Two lineages dominate. The **manipulation line** starts with Wang and Wellman's 
 through strategic spoofing, adversarial detection and Mizuta's learning manipulator to the 2023–2024 benchmark
 manipulation studies. The **simulator line** runs from Karpe et al. (2020) and Lee et al. (2020) to ABIDES-Gym,
 RL-based market simulators and Lussange et al. (2021), the most locally cited document (9 local citations).
-The cognition set (Q2) contributes only two nodes, neither cited by the simulator line.
+The cognition set (Q2) contributes few nodes (Dieci and He; Mahfouz et al.), none cited by the simulator line.

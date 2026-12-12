@@ -6,6 +6,7 @@ suppressPackageStartupMessages({
   library(yaml)
   library(bibliometrix)
   library(igraph)
+  library(dplyr)       # applyReferenceMatching() on WoS-format references calls dplyr::cur_group_id() unqualified
 })
 
 # Scopus records contain accented names (Martínez, Fratrič). In a non-UTF-8 locale R writes them as

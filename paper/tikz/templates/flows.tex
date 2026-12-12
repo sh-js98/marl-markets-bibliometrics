@@ -1,0 +1,50 @@
+% Class "flows": alluvial diagram of columns of stacked boxes joined by bands (thematic evolution, three-field plot).
+% data <name>_nodes.dat: x, y, h, label, ci, side    (x = left edge of the box column; y = top, downwards; h = height)
+%      <name>_links.dat: x0, y0, h0, x1, y1, h1, ci, value   (band from the box column at x0 to the one at x1)
+%      meta: colw (box width in x units)
+%     \FlowPlot[xunit=1.15cm, yunit=6cm, values, titles={0/Cited references, 3.4/Authors}]{threefield}
+\pgfkeys{/flows/.is family, /flows/.cd, xunit/.initial=1cm, yunit/.initial=6cm, opacity/.initial=0.32, titles/.initial={},
+  titlefile/.initial={}, values/.is if=flvalues, labelfont/.initial=\scriptsize}
+\newif\ifflvalues
+\newcommand{\flowget}[3]{\pgfplotstablegetelem{#1}{#2}\of#3\let\flv\pgfplotsretval}
+\newcommand{\FlowPlot}[2][]{%
+  \flvaluesfalse\pgfkeys{/flows/.cd,#1}\tplmeta{#2}%
+  \pgfplotstableread[col sep=tab]{\pgfdatadir/#2_links.dat}\flowL
+  \pgfplotstableread[col sep=tab]{\pgfdatadir/#2_nodes.dat}\flowN
+  \pgfmathsetmacro\fcw{\mv{#2}{colw}}%
+  \begin{tikzpicture}[x=\pgfkeysvalueof{/flows/xunit}, y=-\pgfkeysvalueof{/flows/yunit}]
+    \pgfplotstablegetrowsof{\flowL}\pgfmathtruncatemacro\fln{\pgfplotsretval-1}%
+    \ifnum\fln>-1
+    \foreach \i in {0,...,\fln}{%
+      \flowget{\i}{x0}{\flowL}\let\fxa\flv \flowget{\i}{y0}{\flowL}\let\fya\flv \flowget{\i}{h0}{\flowL}\let\fha\flv
+      \flowget{\i}{x1}{\flowL}\let\fxb\flv \flowget{\i}{y1}{\flowL}\let\fyb\flv \flowget{\i}{h1}{\flowL}\let\fhb\flv
+      \flowget{\i}{ci}{\flowL}\let\fci\flv \flowget{\i}{value}{\flowL}\let\fval\flv
+      \pgfmathsetmacro\fxs{\fxa+\fcw}\pgfmathsetmacro\fxm{(\fxs+\fxb)/2}%
+      \pgfmathsetmacro\fyae{\fya+\fha}\pgfmathsetmacro\fybe{\fyb+\fhb}%
+      \fill[cC\fci, opacity=\pgfkeysvalueof{/flows/opacity}] (\fxs,\fya) .. controls (\fxm,\fya) and (\fxm,\fyb) .. (\fxb,\fyb)
+        -- (\fxb,\fybe) .. controls (\fxm,\fybe) and (\fxm,\fyae) .. (\fxs,\fyae) -- cycle;
+      \ifflvalues\pgfmathsetmacro\fyc{\fyb+\fhb/2}%
+        \node[font=\tiny, text=cInk, anchor=east, inner sep=1pt] at (\fxb-0.05,\fyc) {\pgfmathprintnumber[fixed, precision=2]{\fval}};\fi
+    }\fi
+    \pgfplotstablegetrowsof{\flowN}\pgfmathtruncatemacro\fnn{\pgfplotsretval-1}%
+    \foreach \i in {0,...,\fnn}{%
+      \flowget{\i}{x}{\flowN}\let\fx\flv \flowget{\i}{y}{\flowN}\let\fy\flv \flowget{\i}{h}{\flowN}\let\fh\flv
+      \flowget{\i}{ci}{\flowN}\let\fci\flv \flowget{\i}{label}{\flowN}\let\flab\flv \flowget{\i}{side}{\flowN}\let\fside\flv
+      \pgfmathsetmacro\fxe{\fx+\fcw}\pgfmathsetmacro\fye{\fy+\fh}\pgfmathsetmacro\fyc{\fy+\fh/2}%
+      \fill[cC\fci, draw=white, line width=0.4pt] (\fx,\fy) rectangle (\fxe,\fye);
+      \def\fleft{left}%
+      \ifx\fside\fleft \node[font=\pgfkeysvalueof{/flows/labelfont}, text=cInk, anchor=east, inner sep=1.5pt] at (\fx,\fyc) {\flab};
+      \else \node[font=\pgfkeysvalueof{/flows/labelfont}, text=cInk, anchor=west, inner sep=1.5pt, fill=white, fill opacity=0.7, text opacity=1] at (\fxe,\fyc) {\flab};\fi
+    }
+    \pgfkeysgetvalue{/flows/titles}\fttl
+    \ifx\fttl\empty\else
+      \foreach \tx/\tt in \fttl {\node[font=\small\bfseries, text=cInk, anchor=south] at (\tx+\fcw/2,-0.02) {\tt};}
+    \fi
+    \pgfkeysgetvalue{/flows/titlefile}\ftf
+    \ifx\ftf\empty\else
+      \pgfplotstableread[col sep=tab]{\pgfdatadir/\ftf.dat}\flowT
+      \pgfplotstablegetrowsof{\flowT}\pgfmathtruncatemacro\ftn{\pgfplotsretval-1}%
+      \foreach \i in {0,...,\ftn}{\flowget{\i}{x}{\flowT}\let\tx\flv \flowget{\i}{label}{\flowT}\let\tt\flv \flowget{\i}{n}{\flowT}\let\tn\flv
+        \node[font=\small, text=cInk, anchor=south, align=center] at (\tx+\fcw/2,-0.02) {\textbf{\tt}\\[-1pt]{\scriptsize\tn\ documents}};}
+    \fi
+  \end{tikzpicture}}
